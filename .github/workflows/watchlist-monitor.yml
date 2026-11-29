@@ -291,3 +291,93 @@ jobs:
                   raise SystemExit(f"IEX {kind}: no usable AAPL record returned.")
               print(f"IEX {kind}: received a usable AAPL record.")
           PY
+      - name: Estimate AAPL buying pressure over five minutes
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from datetime import datetime, timedelta
+          from urllib.error import HTTPError
+          from urllib.parse import urlencode
+          from urllib.request import Request, urlopen
+
+          symbol = "AAPL"
+          start = "2026-11-25T15:00:00Z"
+          end = "2026-11-25T15:05:00Z"
+          headers = {
+              "APCA-API-KEY-ID": os.environ["APCA_API_KEY_ID"],
+              "APCA-API-SECRET-KEY": os.environ["APCA_API_SECRET_KEY"],
+          }
+
+          def timestamp(value):
+              return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+          def fetch_records(kind, window_start):
+              params = {
+                  "symbols": symbol,
+                  "feed": "iex",
+                  "start": window_start,
+                  "end": end,
+                  "limit": 10000,
+              }
+              records = []
+              while True:
+                  url = f"https://data.alpaca.markets/v2/stocks/{kind}?{urlencode(params)}"
+                  try:
+                      with urlopen(Request(url, headers=headers), timeout=15) as response:
+                          data = json.load(response)
+                  except HTTPError as error:
+                      raise SystemExit(f"IEX {kind}: HTTP {error.code}") from None
+                  records.extend((data.get(kind) or {}).get(symbol, []))
+                  token = data.get("next_page_token")
+                  if not token:
+                      return records
+                  params["page_token"] = token
+
+          trades = fetch_records("trades", start)
+          quotes = fetch_records("quotes", "2026-11-25T14:59:55Z")
+          if not trades or not quotes:
+              raise SystemExit("Replay requires both AAPL trades and quotes.")
+
+          # Preserve feed order for records with the same timestamp.
+          quotes = [(timestamp(quote["t"]), quote) for quote in quotes]
+          cutoff = timestamp(end)
+          max_quote_age = timedelta(seconds=5)
+          quote_index = 0
+          last_quote = None
+          buyer_shares = seller_shares = unclassified_shares = 0
+
+          for trade in trades:
+              trade_time = timestamp(trade["t"])
+              if trade_time >= cutoff:
+                  break
+              while quote_index < len(quotes) and quotes[quote_index][0] < trade_time:
+                  last_quote = quotes[quote_index]
+                  quote_index += 1
+
+              size = trade["s"]
+              if last_quote is None or trade_time - last_quote[0] > max_quote_age:
+                  unclassified_shares += size
+                  continue
+
+              quote = last_quote[1]
+              bid, ask = quote["bp"], quote["ap"]
+              if 0 < bid < ask and trade["p"] >= ask:
+                  buyer_shares += size
+              elif 0 < bid < ask and trade["p"] <= bid:
+                  seller_shares += size
+              else:
+                  unclassified_shares += size
+
+          total = buyer_shares + seller_shares + unclassified_shares
+          if not total:
+              raise SystemExit("No AAPL shares traded in the replay window.")
+
+          print("AAPL IEX replay | Nov 25, 2026 | 10:00–10:05 a.m. Eastern")
+          print(f"Estimated buyer-initiated shares: {buyer_shares:,} of {total:,} traded")
+          print(f"Estimated seller-initiated shares: {seller_shares:,}")
+          print(f"Unclassified shares: {unclassified_shares:,}")
+          PY
