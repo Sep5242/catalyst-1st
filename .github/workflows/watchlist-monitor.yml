@@ -380,4 +380,35 @@ jobs:
           print(f"Estimated buyer-initiated shares: {buyer_shares:,} of {total:,} traded")
           print(f"Estimated seller-initiated shares: {seller_shares:,}")
           print(f"Unclassified shares: {unclassified_shares:,}")
+          from bisect import bisect_left
+
+          quote_times = [quote_time for quote_time, _ in quotes]
+          missing = stale = invalid = between = 0
+
+          for trade in trades:
+              trade_time = timestamp(trade["t"])
+              if trade_time >= cutoff:
+                  break
+
+              index = bisect_left(quote_times, trade_time) - 1
+              size = trade["s"]
+              if index < 0:
+                  missing += size
+                  continue
+              quote_time, quote = quotes[index]
+              if trade_time - quote_time > max_quote_age:
+                  stale += size
+                  continue
+
+              bid, ask = quote["bp"], quote["ap"]
+              if not 0 < bid < ask:
+                  invalid += size
+              elif bid < trade["p"] < ask:
+                  between += size
+
+          assert missing + stale + invalid + between == unclassified_shares
+          print(f"Shares with no earlier quote: {missing:,}")
+          print(f"Shares with a quote older than five seconds: {stale:,}")
+          print(f"Shares with an invalid bid/ask: {invalid:,}")
+          print(f"Shares traded between the bid and ask: {between:,}")
           PY
