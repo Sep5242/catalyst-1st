@@ -220,7 +220,13 @@ jobs:
           else:
               message["Subject"] = f"Catalyst 1st | {ticker} | SETUP MET"
               intro = f"Watchlist Monitor setup met for {ticker}."
-
+          if is_test and ticker.upper() == "AAPL":
+              intro = (
+                  "Historical replay — November 25, 2026, 10:00–10:05 a.m. Eastern.\n"
+                  "An estimated 26,392 of 48,736 AAPL shares traded under buying "
+                  "pressure on IEX (54%).\n\n"
+                  "The session figures below are sample data for the delivery test."
+              )
           message.set_content(
               f"{intro}\n"
               f"IEX bar time: {os.environ['ALERT_BAR_TIME']}\n"
