@@ -285,6 +285,11 @@ def analyze(filing):
                     share_details = financing_share_details(prose, release_text)
                     if share_details:
                         event["what_changed"] += " " + share_details
+                        if share_details.startswith("Common shares outstanding after closing:"):
+                            event["what_to_check"] = (
+                                "Confirm how many shares were sold in the private "
+                                "placement and at what price per share."
+                            )
                 result["financing_event"] = event
         if filing.get("form") in {"8-K", "8-K/A"}:
             financing = private_financing_readout(prose)
