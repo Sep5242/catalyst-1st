@@ -411,4 +411,39 @@ jobs:
           print(f"Shares with a quote older than five seconds: {stale:,}")
           print(f"Shares with an invalid bid/ask: {invalid:,}")
           print(f"Shares traded between the bid and ask: {between:,}")
+          from decimal import Decimal
+
+          closer_to_ask = closer_to_bid = at_midpoint = 0
+
+          for trade in trades:
+              trade_time = timestamp(trade["t"])
+              if trade_time >= cutoff:
+                  break
+
+              index = bisect_left(quote_times, trade_time) - 1
+              if index < 0:
+                  continue
+              quote_time, quote = quotes[index]
+              if trade_time - quote_time > max_quote_age:
+                  continue
+
+              bid, ask = quote["bp"], quote["ap"]
+              price = trade["p"]
+              if not 0 < bid < price < ask:
+                  continue
+
+              twice_price = 2 * Decimal(str(price))
+              bid_plus_ask = Decimal(str(bid)) + Decimal(str(ask))
+              if twice_price > bid_plus_ask:
+                  closer_to_ask += trade["s"]
+              elif twice_price < bid_plus_ask:
+                  closer_to_bid += trade["s"]
+              else:
+                  at_midpoint += trade["s"]
+
+          assert closer_to_ask + closer_to_bid + at_midpoint == between
+          print(f"Midpoint method | Estimated buyer-initiated shares: {buyer_shares + closer_to_ask:,} of {total:,}")
+          print(f"Midpoint method | Estimated seller-initiated shares: {seller_shares + closer_to_bid:,}")
+          print(f"Midpoint method | Still unclassified: {missing + stale + invalid + at_midpoint:,}")
+          print(f"Shares traded exactly halfway between bid and ask: {at_midpoint:,}")
           PY
