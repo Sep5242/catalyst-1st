@@ -244,3 +244,50 @@ jobs:
 
           print("iCloud accepted the watchlist email for delivery.")
           PY
+  iex_data_check:
+    name: Check AAPL trades and quotes
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.ticker == 'AAPL' && !inputs.send_test_email }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verify both IEX data endpoints
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from urllib.error import HTTPError
+          from urllib.parse import urlencode
+          from urllib.request import Request, urlopen
+
+          query = urlencode({
+              "symbols": "AAPL",
+              "feed": "iex",
+              "start": "2026-11-25T15:00:00Z",
+              "end": "2026-11-25T15:05:00Z",
+              "limit": 1,
+          })
+          headers = {
+              "APCA-API-KEY-ID": os.environ["APCA_API_KEY_ID"],
+              "APCA-API-SECRET-KEY": os.environ["APCA_API_SECRET_KEY"],
+          }
+
+          checks = {
+              "trades": {"t", "p", "s"},
+              "quotes": {"t", "bp", "ap"},
+          }
+          for kind, required_fields in checks.items():
+              url = f"https://data.alpaca.markets/v2/stocks/{kind}?{query}"
+              try:
+                  with urlopen(Request(url, headers=headers), timeout=15) as response:
+                      data = json.load(response)
+              except HTTPError as error:
+                  raise SystemExit(f"IEX {kind}: HTTP {error.code}") from None
+
+              records = (data.get(kind) or {}).get("AAPL") or []
+              if not records or not required_fields.issubset(records[0]):
+                  raise SystemExit(f"IEX {kind}: no usable AAPL record returned.")
+              print(f"IEX {kind}: received a usable AAPL record.")
+          PY
