@@ -189,7 +189,122 @@ jobs:
           ALERT_VOLUME_CUTOFF=10:30 AM Eastern (sample)
           ALERT_BAR_TIME=Sample data
           EOF
+      - name: Estimate buyer-initiated IEX shares
+        if: ${{ github.event_name == 'schedule' && env.ALERT_TICKER != '' }}
+        continue-on-error: true
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from datetime import datetime, timedelta, timezone
+          from decimal import Decimal
+          from time import monotonic
+          from urllib.parse import urlencode
+          from urllib.request import Request, urlopen
+          from zoneinfo import ZoneInfo
 
+          ticker = os.environ["ALERT_TICKER"]
+          eastern = ZoneInfo("America/New_York")
+          bar_time = datetime.strptime(
+              os.environ["ALERT_BAR_TIME"].rsplit(" ", 1)[0],
+              "%Y-%m-%d %I:%M %p",
+          ).replace(tzinfo=eastern)
+          completed_through = datetime.now(timezone.utc).replace(
+              second=0, microsecond=0
+          )
+          end = min(
+              bar_time.astimezone(timezone.utc) + timedelta(minutes=1),
+              completed_through,
+          )
+          start = end - timedelta(minutes=5)
+          if start.astimezone(eastern) < bar_time.replace(hour=9, minute=30):
+              raise SystemExit("The five-minute window starts before market open.")
+
+          headers = {
+              "APCA-API-KEY-ID": os.environ["APCA_API_KEY_ID"],
+              "APCA-API-SECRET-KEY": os.environ["APCA_API_SECRET_KEY"],
+          }
+          deadline = monotonic() + 25
+
+          def fetch_records(kind, first_time):
+              params = {
+                  "symbols": ticker,
+                  "feed": "iex",
+                  "start": first_time.isoformat(),
+                  "end": end.isoformat(),
+                  "limit": 10000,
+                  "sort": "asc",
+              }
+              records = []
+              while True:
+                  remaining = deadline - monotonic()
+                  if remaining <= 0:
+                      raise SystemExit("IEX share-count request timed out.")
+                  url = f"https://data.alpaca.markets/v2/stocks/{kind}?{urlencode(params)}"
+                  with urlopen(Request(url, headers=headers), timeout=min(8, remaining)) as response:
+                      data = json.load(response, parse_float=Decimal)
+                  records.extend((data.get(kind) or {}).get(ticker) or [])
+                  token = data.get("next_page_token")
+                  if not token:
+                      return records
+                  params["page_token"] = token
+
+          def timestamp(value):
+              return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+          max_quote_age = timedelta(seconds=5)
+          trades = fetch_records("trades", start)
+          quotes = iter(
+              (timestamp(quote["t"]), quote)
+              for quote in fetch_records("quotes", start - max_quote_age)
+          )
+          next_quote = next(quotes, None)
+          last_quote = None
+          buy = sell = total = 0
+
+          for trade in trades:
+              trade_time = timestamp(trade["t"])
+              if trade_time >= end:
+                  break
+              while next_quote is not None and next_quote[0] < trade_time:
+                  last_quote = next_quote
+                  next_quote = next(quotes, None)
+
+              size = trade["s"]
+              total += size
+              if last_quote is None or trade_time - last_quote[0] > max_quote_age:
+                  continue
+              quote = last_quote[1]
+              bid, ask = quote["bp"], quote["ap"]
+              if not 0 < bid < ask:
+                  continue
+
+              twice_price = 2 * trade["p"]
+              bid_plus_ask = bid + ask
+              if twice_price > bid_plus_ask:
+                  buy += size
+              elif twice_price < bid_plus_ask:
+                  sell += size
+
+          end_label = end.astimezone(eastern).strftime("%I:%M %p %Z")
+          if total and buy + sell:
+              summary = (
+                  f"An estimated {buy:,} of {total:,} {ticker} shares were "
+                  f"buyer-initiated on IEX in the five minutes ending {end_label}. "
+                  f"{total - buy - sell:,} shares were unclassified."
+              )
+          else:
+              summary = (
+                  f"IEX recorded {total:,} {ticker} shares in the five minutes "
+                  f"ending {end_label}. A buying-pressure estimate was unavailable."
+              )
+
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env_file:
+              env_file.write(f"ALERT_IEX_BUYING_PRESSURE={summary}\n")
+          PY
       - name: Email qualifying watchlist setup
         if: ${{ env.ALERT_TICKER != '' }}
         env:
@@ -237,7 +352,12 @@ jobs:
               f"Run: {os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}"
               f"/actions/runs/{os.environ['GITHUB_RUN_ID']}\n"
           )
-
+          if not is_test:
+              buying_pressure = os.environ.get(
+                  "ALERT_IEX_BUYING_PRESSURE",
+                  "Five-minute IEX buying-pressure estimate unavailable.",
+              )
+              message.set_content(f"{buying_pressure}\n\n{message.get_content()}")
           try:
               with smtplib.SMTP("smtp.mail.me.com", 587, timeout=15) as smtp:
                   smtp.starttls(context=ssl.create_default_context())
