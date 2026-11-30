@@ -4,6 +4,7 @@ import csv
 import json
 import os
 import re
+from statistics import mean
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.error import HTTPError
@@ -102,9 +103,106 @@ def read_snapshot(ticker, record, market_open, now, previous_date):
     turnover = shares * (today.get("vw") or price)
     return {
         "ticker": ticker, "price": price, "gain_pct": round(change, 2),
+        "prior_close": previous["c"], "near_high": price / (today.get("h") or price),
         "iex_shares": shares, "iex_dollar_volume": round(turnover), "bar_at": at.isoformat(),
         "prior_session_volume_pct": round(100 * shares / previous["v"], 1) if previous.get("v") else None,
     }
+
+
+def early_bars(tickers, start, cutoff):
+    headers = {
+        "APCA-API-KEY-ID": os.environ["APCA_API_KEY_ID"],
+        "APCA-API-SECRET-KEY": os.environ["APCA_API_SECRET_KEY"],
+    }
+    bars = {ticker: {} for ticker in tickers}
+    for offset in range(0, len(tickers), 40):
+        params = {"symbols": ",".join(tickers[offset:offset + 40]), "feed": "iex",
+                  "timeframe": "5Min", "start": start.isoformat(), "end": cutoff.isoformat(),
+                  "limit": 10000, "adjustment": "raw"}
+        while True:
+            page = json.loads(download("https://data.alpaca.markets/v2/stocks/bars?" + urlencode(params), headers))
+            for ticker, rows in (page.get("bars") or {}).items():
+                for row in rows:
+                    at = datetime.fromisoformat(row["t"]).astimezone(EASTERN)
+                    bars[ticker][at] = row
+            token = page.get("next_page_token")
+            if not token:
+                break
+            params["page_token"] = token
+    return bars
+
+
+def breakout_signal(bars, current_open, cutoff, sessions, prior_close):
+    interval = timedelta(minutes=5)
+    range_times = [cutoff - n * interval for n in range(7, 0, -1)]
+    if range_times[0] < current_open or any(at not in bars for at in range_times):
+        return None, False
+    recent = [bars[at] for at in range_times]
+    elapsed = cutoff - current_open
+    samples = []
+    for past_open, past_close in sessions[:-1]:
+        past_cutoff = past_open + elapsed
+        times = [past_cutoff - n * interval for n in (3, 2, 1)]
+        if past_cutoff <= past_close and all(at in bars for at in times):
+            samples.append(sum(bars[at]["v"] for at in times))
+    if len(samples) < 5 or not sum(samples):
+        return None, False
+    baseline = mean(samples)
+    shares = sum(bar["v"] for bar in recent[-3:])
+    ratio = shares / baseline
+    trigger = max(bar["h"] for bar in recent[:-1])
+    candle = recent[-1]
+    close = candle["c"]
+    gain = 100 * (close / prior_close - 1)
+    if not -1 <= gain <= 5 or close <= candle["o"] or not trigger * 0.995 <= close <= trigger * 1.008:
+        return None, True
+    if close > trigger and ratio >= 1.30:
+        status = "Buy alert"
+    elif close <= trigger and ratio >= 1.10:
+        status = "Building toward breakout"
+    else:
+        return None, True
+    return {"status": status, "price": close, "gain_pct": round(gain, 2),
+            "trigger": trigger, "relative_volume": round(ratio, 3), "shares": shares,
+            "usual_shares": round(baseline), "observed_at": cutoff.isoformat()}, True
+
+
+def scan_breakouts(by_index, pool, sessions, now, filings, previous):
+    market_open = sessions[-1][0]
+    cutoff = now.replace(minute=now.minute // 5 * 5, second=0, microsecond=0)
+    if now - cutoff < timedelta(minutes=1):
+        cutoff -= timedelta(minutes=5)
+    shortlist = {}
+    for name, symbols in by_index.items():
+        shortlist[name] = sorted(symbols & pool.keys(), key=lambda ticker: (
+            -pool[ticker]["near_high"], -pool[ticker]["iex_dollar_volume"], ticker
+        ))[:24]
+    tickers = sorted({ticker for group in shortlist.values() for ticker in group})
+    checked = set()
+    signals = {}
+    history = previous.get("early_history", {}) if previous.get("session_date") == now.date().isoformat() else {}
+    if tickers and cutoff >= market_open + timedelta(minutes=35):
+        bars = early_bars(tickers, sessions[0][0], cutoff)
+        for ticker in tickers:
+            signal, comparable = breakout_signal(bars[ticker], market_open, cutoff, sessions, pool[ticker]["prior_close"])
+            if comparable:
+                checked.add(ticker)
+            if not signal:
+                continue
+            first = history.setdefault(ticker, {"first_flagged_at": signal["observed_at"]})
+            if signal["status"] == "Buy alert":
+                first.setdefault("first_buy_at", signal["observed_at"])
+            signals[ticker] = {**signal, **first, "ticker": ticker, "filing": filings.get(ticker)}
+    results = {}
+    for name, tickers in shortlist.items():
+        ranked = sorted((signals[ticker] for ticker in tickers if ticker in signals), key=lambda row: (
+            row["status"] != "Buy alert", -row["relative_volume"], row["ticker"]
+        ))
+        results[name] = {"screened": len(tickers), "compared": len(set(tickers) & checked),
+                         "signals": ranked[:8], "total_signals": len(ranked)}
+        print(f"{name} early breakout checks: {results[name]['compared']}/{len(tickers)} comparable, "
+              f"{len(ranked)} signals, {sum(row['status'] == 'Buy alert' for row in ranked)} buy alerts.")
+    return results, history
 
 
 def main():
@@ -121,27 +219,34 @@ def main():
     filings = recent_filings(now.date())
     covered = set()
     movers = {}
+    early_pool = {}
     for ticker, snapshot in snapshots(universe):
         result = read_snapshot(ticker, snapshot, market_open, datetime.now(EASTERN), sessions[-2][0].date())
         if result is None:
             continue
         covered.add(ticker)
+        if -1 <= result["gain_pct"] <= 5 and result["iex_dollar_volume"] >= 100000:
+            early_pool[ticker] = result
         if result["gain_pct"] >= 2 and result["iex_dollar_volume"] >= 100000:
             result["filing"] = filings.get(ticker)
             movers[ticker] = result
     if not covered:
         raise RuntimeError("No fresh IEX snapshots were available.")
+    output = DATA / "index-opportunities.json"
+    previous = json.loads(output.read_text()) if output.exists() else {}
+    early, history = scan_breakouts(by_index, early_pool, sessions, now, filings, previous)
     indexes = []
     for name, symbols in by_index.items():
         ranked = sorted((movers[ticker] for ticker in symbols & movers.keys()),
                         key=lambda row: (-row["gain_pct"], -row["iex_dollar_volume"], row["ticker"]))
         item = {"name": name, "source": UNIVERSES[name][0], "symbols": len(symbols),
-                "covered": len(symbols & covered), "qualified": len(ranked), "movers": ranked[:8]}
+                "covered": len(symbols & covered), "qualified": len(ranked), "movers": ranked[:8], "early": early[name]}
         indexes.append(item)
         print(f"{name}: {item['covered']}/{item['symbols']} fresh IEX snapshots, {item['qualified']} movers.")
-    (DATA / "index-opportunities.json").write_text(
-        json.dumps({"generated_at": now.isoformat(), "unique_symbols": len(universe), "indexes": indexes}, indent=2) + "\n"
-    )
+    output.write_text(json.dumps({
+        "generated_at": now.isoformat(), "unique_symbols": len(universe), "indexes": indexes,
+        "session_date": now.date().isoformat(), "early_history": history,
+    }, indent=2) + "\n")
 
 
 if __name__ == "__main__":
