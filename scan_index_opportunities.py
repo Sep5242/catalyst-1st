@@ -187,6 +187,9 @@ def scan_breakouts(by_index, pool, sessions, now, filings, previous):
     start = datetime.fromisoformat(last_cutoff) + interval if last_cutoff else cutoff - 2 * interval
     start = max(start, market_open + 7 * interval)
     cutoffs = [start + i * interval for i in range((cutoff - start) // interval + 1)]
+    if last_cutoff and not cutoffs:
+        print("No new completed five-minute bar slots. Keeping the current breakout cards.")
+        return {item["name"]: item["early"] for item in previous["indexes"]}, history, last_cutoff
     if tickers and cutoffs:
         bars = early_bars(tickers, sessions[0][0], cutoff)
         for ticker in tickers:
@@ -202,7 +205,7 @@ def scan_breakouts(by_index, pool, sessions, now, filings, previous):
                 if signal["status"] == "Buy alert":
                     first.setdefault("first_buy_at", signal["observed_at"])
                 existing = signals.get(ticker)
-                if existing and existing["status"] == "Buy alert" and signal["status"] != "Buy alert":
+                if existing and existing["status"] == "Buy alert":
                     continue
                 signals[ticker] = {**signal, **first, "ticker": ticker, "filing": filings.get(ticker),
                                    "detected_at": now.isoformat(), "caught_up": evaluated_at < cutoff}
