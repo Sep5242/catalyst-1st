@@ -180,19 +180,32 @@ def scan_breakouts(by_index, pool, sessions, now, filings, previous):
     tickers = sorted({ticker for group in shortlist.values() for ticker in group})
     checked = set()
     signals = {}
-    history = previous.get("early_history", {}) if previous.get("session_date") == now.date().isoformat() else {}
-    if tickers and cutoff >= market_open + timedelta(minutes=35):
+    same_session = previous.get("session_date") == now.date().isoformat()
+    history = previous.get("early_history", {}) if same_session else {}
+    last_cutoff = previous.get("early_checked_through") if same_session else None
+    interval = timedelta(minutes=5)
+    start = datetime.fromisoformat(last_cutoff) + interval if last_cutoff else cutoff - 2 * interval
+    start = max(start, market_open + 7 * interval)
+    cutoffs = [start + i * interval for i in range((cutoff - start) // interval + 1)]
+    if tickers and cutoffs:
         bars = early_bars(tickers, sessions[0][0], cutoff)
         for ticker in tickers:
-            signal, comparable = breakout_signal(bars[ticker], market_open, cutoff, sessions, pool[ticker]["prior_close"])
-            if comparable:
-                checked.add(ticker)
-            if not signal:
-                continue
-            first = history.setdefault(ticker, {"first_flagged_at": signal["observed_at"]})
-            if signal["status"] == "Buy alert":
-                first.setdefault("first_buy_at", signal["observed_at"])
-            signals[ticker] = {**signal, **first, "ticker": ticker, "filing": filings.get(ticker)}
+            for evaluated_at in cutoffs:
+                signal, comparable = breakout_signal(
+                    bars[ticker], market_open, evaluated_at, sessions, pool[ticker]["prior_close"]
+                )
+                if comparable:
+                    checked.add(ticker)
+                if not signal:
+                    continue
+                first = history.setdefault(ticker, {"first_flagged_at": signal["observed_at"]})
+                if signal["status"] == "Buy alert":
+                    first.setdefault("first_buy_at", signal["observed_at"])
+                existing = signals.get(ticker)
+                if existing and existing["status"] == "Buy alert" and signal["status"] != "Buy alert":
+                    continue
+                signals[ticker] = {**signal, **first, "ticker": ticker, "filing": filings.get(ticker),
+                                   "detected_at": now.isoformat(), "caught_up": evaluated_at < cutoff}
     results = {}
     for name, tickers in shortlist.items():
         ranked = sorted((signals[ticker] for ticker in tickers if ticker in signals), key=lambda row: (
@@ -202,7 +215,8 @@ def scan_breakouts(by_index, pool, sessions, now, filings, previous):
                          "signals": ranked[:8], "total_signals": len(ranked)}
         print(f"{name} early breakout checks: {results[name]['compared']}/{len(tickers)} comparable, "
               f"{len(ranked)} signals, {sum(row['status'] == 'Buy alert' for row in ranked)} buy alerts.")
-    return results, history
+    print(f"Evaluated {len(cutoffs) if tickers else 0} completed five-minute bar slots through {cutoff:%H:%M %Z}.")
+    return results, history, cutoff.isoformat() if tickers and cutoffs else last_cutoff
 
 
 def main():
@@ -235,7 +249,7 @@ def main():
         raise RuntimeError("No fresh IEX snapshots were available.")
     output = DATA / "index-opportunities.json"
     previous = json.loads(output.read_text()) if output.exists() else {}
-    early, history = scan_breakouts(by_index, early_pool, sessions, now, filings, previous)
+    early, history, checked_through = scan_breakouts(by_index, early_pool, sessions, now, filings, previous)
     indexes = []
     for name, symbols in by_index.items():
         ranked = sorted((movers[ticker] for ticker in symbols & movers.keys()),
@@ -247,6 +261,7 @@ def main():
     output.write_text(json.dumps({
         "generated_at": now.isoformat(), "unique_symbols": len(universe), "indexes": indexes,
         "session_date": now.date().isoformat(), "early_history": history,
+        "early_checked_through": checked_through,
     }, indent=2) + "\n")
 
 
