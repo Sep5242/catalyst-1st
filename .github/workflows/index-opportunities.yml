@@ -44,13 +44,23 @@ jobs:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
         run: python3 scan_index_opportunities.py
+      - name: Deliver new index alerts to Gmail
+        if: github.event_name == 'schedule' && steps.index_scan.outcome == 'success'
+        env:
+          ALERT_SMTP_USERNAME: ${{ secrets.ALERT_SMTP_USERNAME }}
+          ALERT_SMTP_PASSWORD: ${{ secrets.ALERT_SMTP_PASSWORD }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+        run: |
+          if git diff --quiet -- data/index-opportunities.json; then exit 0; fi
+          python3 send_index_alerts.py
       - name: Publish the opportunity snapshot
-        if: steps.index_scan.outcome == 'success'
+        if: ${{ !cancelled() && steps.index_scan.outcome == 'success' }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           if [ ! -f data/index-opportunities.json ]; then exit 0; fi
           git add data/index-opportunities.json
+          if [ -f data/index-alert-delivery.json ]; then git add data/index-alert-delivery.json; fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Refresh index opportunity scan'
           for attempt in 1 2 3; do
