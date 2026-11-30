@@ -175,7 +175,7 @@ def scan_breakouts(by_index, pool, sessions, now, filings, previous):
     shortlist = {}
     for name, symbols in by_index.items():
         shortlist[name] = sorted(symbols & pool.keys(), key=lambda ticker: (
-            -pool[ticker]["near_high"], -pool[ticker]["iex_dollar_volume"], ticker
+            -pool[ticker]["iex_dollar_volume"], -pool[ticker]["near_high"], ticker
         ))[:24]
     tickers = sorted({ticker for group in shortlist.values() for ticker in group})
     checked = set()
@@ -225,7 +225,8 @@ def main():
         if result is None:
             continue
         covered.add(ticker)
-        if -1 <= result["gain_pct"] <= 5 and result["iex_dollar_volume"] >= 100000:
+        if (-1 <= result["gain_pct"] <= 5 and result["iex_dollar_volume"] >= 100000
+                and result["near_high"] >= 0.97):
             early_pool[ticker] = result
         if result["gain_pct"] >= 2 and result["iex_dollar_volume"] >= 100000:
             result["filing"] = filings.get(ticker)
