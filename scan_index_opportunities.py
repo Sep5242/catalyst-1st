@@ -215,7 +215,7 @@ def scan_breakouts(by_index, pool, sessions, now, filings, previous):
             row["status"] != "Buy alert", -row["relative_volume"], row["ticker"]
         ))
         results[name] = {"screened": len(tickers), "compared": len(set(tickers) & checked),
-                         "signals": ranked[:8], "total_signals": len(ranked)}
+                         "signals": ranked[:8], "email_candidates": ranked, "total_signals": len(ranked)}
         print(f"{name} early breakout checks: {results[name]['compared']}/{len(tickers)} comparable, "
               f"{len(ranked)} signals, {sum(row['status'] == 'Buy alert' for row in ranked)} buy alerts.")
     print(f"Evaluated {len(cutoffs) if tickers else 0} completed five-minute bar slots through {cutoff:%H:%M %Z}.")
