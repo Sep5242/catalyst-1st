@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T14:40:48.948184+00:00",
+  "generated_at": "2026-11-30T22:22:29.799026+00:00",
   "source": "SEC EDGAR daily indexes and public submissions API",
   "scope": "Recent 8-K and 6-K filings from SEC-mapped exchange listings, plus watchlist history",
   "index_dates": [
@@ -9,6 +9,20 @@
     "2026-11-23"
   ],
   "filings": [
+    {
+      "ticker": "NNE",
+      "tickers": [
+        "NNE"
+      ],
+      "company": "Nano Nuclear Energy Inc.",
+      "form": "10-K",
+      "filed": "2026-11-30",
+      "report_date": "2026-09-30",
+      "accession": "0001493152-26-054644",
+      "url": "https://www.sec.gov/Archives/edgar/data/1923891/000149315226054644/form10-k.htm",
+      "description": "10-K",
+      "discovery": false
+    },
     {
       "ticker": "LFS",
       "tickers": [
@@ -471,20 +485,6 @@
       "report_date": "2026-11-24",
       "accession": "0001493152-26-054508",
       "url": "https://www.sec.gov/Archives/edgar/data/885462/000149315226054508/form8-k.htm",
-      "description": "8-K",
-      "discovery": true
-    },
-    {
-      "ticker": "VVOS",
-      "tickers": [
-        "VVOS"
-      ],
-      "company": "Vivos Therapeutics, Inc.",
-      "form": "8-K",
-      "filed": "2026-11-27",
-      "report_date": "2026-11-20",
-      "accession": "0001493152-26-054507",
-      "url": "https://www.sec.gov/Archives/edgar/data/1716166/000149315226054507/form8-k.htm",
       "description": "8-K",
       "discovery": true
     },
@@ -1895,10 +1895,7 @@
     {
       "ticker": "OPEN",
       "tickers": [
-        "OPEN",
-        "OPENL",
-        "OPENW",
-        "OPENZ"
+        "OPEN"
       ],
       "company": "Opendoor Technologies Inc.",
       "form": "8-K",
@@ -2385,12 +2382,12 @@
       "discovery": true
     },
     {
-      "ticker": "BKHA",
+      "ticker": "VESI",
       "tickers": [
+        "VESI",
         "BKHA",
         "BKHAR",
-        "BKHAU",
-        "VESI"
+        "BKHAU"
       ],
       "company": "Vesicor Therapeutics Holdings, Inc.",
       "form": "8-K",
@@ -3414,8 +3411,9 @@
       "discovery": true
     },
     {
-      "ticker": "PBK",
+      "ticker": "POWB",
       "tickers": [
+        "POWB",
         "PBK"
       ],
       "company": "POWERBANK Corp",
@@ -3796,10 +3794,9 @@
     {
       "ticker": "OPHI",
       "tickers": [
-        "OPHI",
-        "CLGN"
+        "OPHI"
       ],
-      "company": "CollPlant Biotechnologies Ltd",
+      "company": "OptiPhi Computing Ltd.",
       "form": "6-K",
       "filed": "2026-11-25",
       "report_date": "2026-11-25",
@@ -4151,20 +4148,6 @@
       "accession": "0001213900-26-124057",
       "url": "https://www.sec.gov/Archives/edgar/data/1969401/000121390026124057/ea0313366-6k_linkage.htm",
       "description": "REPORT OF FOREIGN PRIVATE ISSUER",
-      "discovery": true
-    },
-    {
-      "ticker": "HCTI",
-      "tickers": [
-        "HCTI"
-      ],
-      "company": "Healthcare Triangle, Inc.",
-      "form": "8-K",
-      "filed": "2026-11-25",
-      "report_date": "2026-11-24",
-      "accession": "0001213900-26-123975",
-      "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390026123975/ea0313550-8k_healthcare.htm",
-      "description": "CURRENT REPORT",
       "discovery": true
     },
     {
@@ -6836,8 +6819,9 @@
       "discovery": true
     },
     {
-      "ticker": "PBK",
+      "ticker": "POWB",
       "tickers": [
+        "POWB",
         "PBK"
       ],
       "company": "POWERBANK Corp",
@@ -7694,10 +7678,9 @@
     {
       "ticker": "OPHI",
       "tickers": [
-        "OPHI",
-        "CLGN"
+        "OPHI"
       ],
-      "company": "CollPlant Biotechnologies Ltd",
+      "company": "OptiPhi Computing Ltd.",
       "form": "6-K",
       "filed": "2026-11-24",
       "report_date": "2026-11-24",
@@ -10890,20 +10873,6 @@
       "discovery": true
     },
     {
-      "ticker": "SAFX",
-      "tickers": [
-        "SAFX"
-      ],
-      "company": "XCF Global, Inc.",
-      "form": "8-K",
-      "filed": "2026-11-23",
-      "report_date": "2026-11-18",
-      "accession": "0001493152-26-053814",
-      "url": "https://www.sec.gov/Archives/edgar/data/2019793/000149315226053814/form8-k.htm",
-      "description": "8-K",
-      "discovery": true
-    },
-    {
       "ticker": "KAPA",
       "tickers": [
         "KAPA"
@@ -11639,6 +11608,21 @@
       "discovery": true
     },
     {
+      "ticker": "QSPC",
+      "tickers": [
+        "QSPC",
+        "QSPC-WT"
+      ],
+      "company": "Quantum Space, Inc.",
+      "form": "8-K",
+      "filed": "2026-11-23",
+      "report_date": "2026-11-20",
+      "accession": "0001213900-26-123273",
+      "url": "https://www.sec.gov/Archives/edgar/data/2145371/000121390026123273/ea0313194-8k_quantum.htm",
+      "description": "CURRENT REPORT",
+      "discovery": true
+    },
+    {
       "ticker": "FTFT",
       "tickers": [
         "FTFT"
@@ -11851,10 +11835,10 @@
       "discovery": true
     },
     {
-      "ticker": "MACI",
+      "ticker": "EVRL",
       "tickers": [
-        "MACI",
         "EVRL",
+        "MACI",
         "EVRLW",
         "MACIU",
         "MACIW"
@@ -12724,8 +12708,9 @@
       "discovery": true
     },
     {
-      "ticker": "EBMT",
+      "ticker": "OBMT",
       "tickers": [
+        "OBMT",
         "EBMT"
       ],
       "company": "Opportunity Bancorp, Inc.",
@@ -12998,7 +12983,7 @@
       "tickers": [
         "CWT"
       ],
-      "company": "CALIFORNIA WATER SERVICE GROUP",
+      "company": "Watermark Utilities",
       "form": "8-K",
       "filed": "2026-11-23",
       "report_date": "2026-11-23",
@@ -13218,20 +13203,6 @@
       "accession": "0001104659-26-130865",
       "url": "https://www.sec.gov/Archives/edgar/data/1927719/000110465926130865/tm2630298d1_6k.htm",
       "description": "FORM 6-K",
-      "discovery": true
-    },
-    {
-      "ticker": "PLCE",
-      "tickers": [
-        "PLCE"
-      ],
-      "company": "Childrens Place, Inc.",
-      "form": "8-K",
-      "filed": "2026-11-23",
-      "report_date": "2026-11-22",
-      "accession": "0001104659-26-130861",
-      "url": "https://www.sec.gov/Archives/edgar/data/1041859/000110465926130861/tm2629801d2_8k.htm",
-      "description": "FORM 8-K",
       "discovery": true
     },
     {
@@ -14541,20 +14512,6 @@
       "report_date": "2026-07-10",
       "accession": "0001819810-26-000104",
       "url": "https://www.sec.gov/Archives/edgar/data/1819810/000181981026000104/rdw-20260710.htm",
-      "description": "8-K",
-      "discovery": false
-    },
-    {
-      "ticker": "NNE",
-      "tickers": [
-        "NNE"
-      ],
-      "company": "Nano Nuclear Energy Inc.",
-      "form": "8-K",
-      "filed": "2026-06-25",
-      "report_date": "2026-06-25",
-      "accession": "0001493152-26-030124",
-      "url": "https://www.sec.gov/Archives/edgar/data/1923891/000149315226030124/form8-k.htm",
       "description": "8-K",
       "discovery": false
     }

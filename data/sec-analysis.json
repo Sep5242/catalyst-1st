@@ -1,8 +1,67 @@
 {
-  "generated_at": "2026-11-30T14:50:08.919876+00:00",
+  "generated_at": "2026-11-30T22:32:43.692642+00:00",
   "method": "Rule-based phrase screening; not AI interpretation",
   "disclaimer": "Signals require manual verification in the SEC filing.",
   "filings": [
+    {
+      "ticker": "NNE",
+      "tickers": [
+        "NNE"
+      ],
+      "company": "Nano Nuclear Energy Inc.",
+      "form": "10-K",
+      "filed": "2026-11-30",
+      "report_date": "2026-09-30",
+      "accession": "0001493152-26-054644",
+      "url": "https://www.sec.gov/Archives/edgar/data/1923891/000149315226054644/form10-k.htm",
+      "description": "10-K",
+      "discovery": false,
+      "status": "Analyzed",
+      "signals": [
+        {
+          "category": "Negative",
+          "phrase": "going concern",
+          "mentions": 6,
+          "points": -5,
+          "excerpts": [
+            "sufficient funding when needed, our financial condition, results of operations, cash flows and ability to continue as a going concern could be materially and adversely affected. moreover, we may encounter unforeseen expenses, difficulties, complications",
+            "ded could have a material adverse effect on our company and results of operations and could cause our business to fail. going concern assessment as part of issuing our consolidated financial statements, we evaluated whether there were any conditions and",
+            " evaluated whether there were any conditions and events that raise substantial doubt about our ability to continue as a going concern over the twelve months after the date the consolidated financial statements included in this report are issued. we have"
+          ]
+        },
+        {
+          "category": "Negative",
+          "phrase": "material weakness",
+          "mentions": 1,
+          "points": -4,
+          "excerpts": [
+            "l reporting included obtaining an understanding of internal control over financial reporting, assessing the risk that a material weakness exists, and testing and evaluating the design and operating effectiveness of internal control based on the assessed ris"
+          ]
+        },
+        {
+          "category": "Negative",
+          "phrase": "public offering",
+          "mentions": 10,
+          "points": -3,
+          "excerpts": [
+            " a securities law lawsuit which was dismissed but is on appeal relating to our public statements made since our initial public offering. our reputation may be damaged if the plaintiff\u2019s appeal is successful. moreover, we may become subject to similar or o",
+            " a securities law lawsuit which was dismissed but is on appeal relating to our public statements made since our initial public offering. our reputation may be damaged if the plaintiff\u2019s appeal is successful. moreover, we may become subject to similar or o",
+            "on stock has been and may continue to be volatile, and you could lose all or part of your investment. since our initial public offering in may 2024, the market for our common stock has been very volatile, including significant increases and decreases in t"
+          ]
+        },
+        {
+          "category": "Negative",
+          "phrase": "substantial doubt",
+          "mentions": 1,
+          "points": -5,
+          "excerpts": [
+            " of issuing our consolidated financial statements, we evaluated whether there were any conditions and events that raise substantial doubt about our ability to continue as a going concern over the twelve months after the date the consolidated financial state"
+          ]
+        }
+      ],
+      "score": -17,
+      "classification": "Potential negative"
+    },
     {
       "ticker": "LFS",
       "tickers": [
@@ -639,34 +698,6 @@
       "signals": [],
       "score": 0,
       "classification": "No rule-based signal"
-    },
-    {
-      "ticker": "VVOS",
-      "tickers": [
-        "VVOS"
-      ],
-      "company": "Vivos Therapeutics, Inc.",
-      "form": "8-K",
-      "filed": "2026-11-27",
-      "report_date": "2026-11-20",
-      "accession": "0001493152-26-054507",
-      "url": "https://www.sec.gov/Archives/edgar/data/1716166/000149315226054507/form8-k.htm",
-      "description": "8-K",
-      "discovery": true,
-      "status": "Analyzed",
-      "signals": [
-        {
-          "category": "Negative",
-          "phrase": "going concern",
-          "mentions": 1,
-          "points": -5,
-          "excerpts": [
-            "nancial condition and liquidity; (v) the company does not have sufficient cash to fund its operations and continue as a going concern; and (vi) the other risks described in the company\u2019s filings with the sec, including its most recent annual report on f"
-          ]
-        }
-      ],
-      "score": -5,
-      "classification": "Potential negative"
     },
     {
       "ticker": "ASBP",
@@ -2534,10 +2565,7 @@
     {
       "ticker": "OPEN",
       "tickers": [
-        "OPEN",
-        "OPENL",
-        "OPENW",
-        "OPENZ"
+        "OPEN"
       ],
       "company": "Opendoor Technologies Inc.",
       "form": "8-K",
@@ -3160,12 +3188,12 @@
       "classification": "No rule-based signal"
     },
     {
-      "ticker": "BKHA",
+      "ticker": "VESI",
       "tickers": [
+        "VESI",
         "BKHA",
         "BKHAR",
-        "BKHAU",
-        "VESI"
+        "BKHAU"
       ],
       "company": "Vesicor Therapeutics Holdings, Inc.",
       "form": "8-K",
@@ -4549,8 +4577,9 @@
       "classification": "No rule-based signal"
     },
     {
-      "ticker": "PBK",
+      "ticker": "POWB",
       "tickers": [
+        "POWB",
         "PBK"
       ],
       "company": "POWERBANK Corp",
@@ -5068,10 +5097,9 @@
     {
       "ticker": "OPHI",
       "tickers": [
-        "OPHI",
-        "CLGN"
+        "OPHI"
       ],
-      "company": "CollPlant Biotechnologies Ltd",
+      "company": "OptiPhi Computing Ltd.",
       "form": "6-K",
       "filed": "2026-11-25",
       "report_date": "2026-11-25",
@@ -5551,24 +5579,6 @@
       "accession": "0001213900-26-124057",
       "url": "https://www.sec.gov/Archives/edgar/data/1969401/000121390026124057/ea0313366-6k_linkage.htm",
       "description": "REPORT OF FOREIGN PRIVATE ISSUER",
-      "discovery": true,
-      "status": "Analyzed",
-      "signals": [],
-      "score": 0,
-      "classification": "No rule-based signal"
-    },
-    {
-      "ticker": "HCTI",
-      "tickers": [
-        "HCTI"
-      ],
-      "company": "Healthcare Triangle, Inc.",
-      "form": "8-K",
-      "filed": "2026-11-25",
-      "report_date": "2026-11-24",
-      "accession": "0001213900-26-123975",
-      "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390026123975/ea0313550-8k_healthcare.htm",
-      "description": "CURRENT REPORT",
       "discovery": true,
       "status": "Analyzed",
       "signals": [],
@@ -9206,8 +9216,9 @@
       "classification": "Potential positive"
     },
     {
-      "ticker": "PBK",
+      "ticker": "POWB",
       "tickers": [
+        "POWB",
         "PBK"
       ],
       "company": "POWERBANK Corp",
@@ -10388,10 +10399,9 @@
     {
       "ticker": "OPHI",
       "tickers": [
-        "OPHI",
-        "CLGN"
+        "OPHI"
       ],
-      "company": "CollPlant Biotechnologies Ltd",
+      "company": "OptiPhi Computing Ltd.",
       "form": "6-K",
       "filed": "2026-11-24",
       "report_date": "2026-11-24",
@@ -14759,24 +14769,6 @@
       "classification": "No rule-based signal"
     },
     {
-      "ticker": "SAFX",
-      "tickers": [
-        "SAFX"
-      ],
-      "company": "XCF Global, Inc.",
-      "form": "8-K",
-      "filed": "2026-11-23",
-      "report_date": "2026-11-18",
-      "accession": "0001493152-26-053814",
-      "url": "https://www.sec.gov/Archives/edgar/data/2019793/000149315226053814/form8-k.htm",
-      "description": "8-K",
-      "discovery": true,
-      "status": "Analyzed",
-      "signals": [],
-      "score": 0,
-      "classification": "No rule-based signal"
-    },
-    {
       "ticker": "KAPA",
       "tickers": [
         "KAPA"
@@ -15797,6 +15789,25 @@
       "classification": "No rule-based signal"
     },
     {
+      "ticker": "QSPC",
+      "tickers": [
+        "QSPC",
+        "QSPC-WT"
+      ],
+      "company": "Quantum Space, Inc.",
+      "form": "8-K",
+      "filed": "2026-11-23",
+      "report_date": "2026-11-20",
+      "accession": "0001213900-26-123273",
+      "url": "https://www.sec.gov/Archives/edgar/data/2145371/000121390026123273/ea0313194-8k_quantum.htm",
+      "description": "CURRENT REPORT",
+      "discovery": true,
+      "status": "Analyzed",
+      "signals": [],
+      "score": 0,
+      "classification": "No rule-based signal"
+    },
+    {
       "ticker": "FTFT",
       "tickers": [
         "FTFT"
@@ -16083,10 +16094,10 @@
       "classification": "No rule-based signal"
     },
     {
-      "ticker": "MACI",
+      "ticker": "EVRL",
       "tickers": [
-        "MACI",
         "EVRL",
+        "MACI",
         "EVRLW",
         "MACIU",
         "MACIW"
@@ -17256,8 +17267,9 @@
       "classification": "No rule-based signal"
     },
     {
-      "ticker": "EBMT",
+      "ticker": "OBMT",
       "tickers": [
+        "OBMT",
         "EBMT"
       ],
       "company": "Opportunity Bancorp, Inc.",
@@ -17625,7 +17637,7 @@
       "tickers": [
         "CWT"
       ],
-      "company": "CALIFORNIA WATER SERVICE GROUP",
+      "company": "Watermark Utilities",
       "form": "8-K",
       "filed": "2026-11-23",
       "report_date": "2026-11-23",
@@ -17930,24 +17942,6 @@
       ],
       "score": 2,
       "classification": "Potential positive"
-    },
-    {
-      "ticker": "PLCE",
-      "tickers": [
-        "PLCE"
-      ],
-      "company": "Childrens Place, Inc.",
-      "form": "8-K",
-      "filed": "2026-11-23",
-      "report_date": "2026-11-22",
-      "accession": "0001104659-26-130861",
-      "url": "https://www.sec.gov/Archives/edgar/data/1041859/000110465926130861/tm2629801d2_8k.htm",
-      "description": "FORM 8-K",
-      "discovery": true,
-      "status": "Analyzed",
-      "signals": [],
-      "score": 0,
-      "classification": "No rule-based signal"
     },
     {
       "ticker": "DWTX",
@@ -19966,24 +19960,6 @@
       "report_date": "2026-07-10",
       "accession": "0001819810-26-000104",
       "url": "https://www.sec.gov/Archives/edgar/data/1819810/000181981026000104/rdw-20260710.htm",
-      "description": "8-K",
-      "discovery": false,
-      "status": "Analyzed",
-      "signals": [],
-      "score": 0,
-      "classification": "No rule-based signal"
-    },
-    {
-      "ticker": "NNE",
-      "tickers": [
-        "NNE"
-      ],
-      "company": "Nano Nuclear Energy Inc.",
-      "form": "8-K",
-      "filed": "2026-06-25",
-      "report_date": "2026-06-25",
-      "accession": "0001493152-26-030124",
-      "url": "https://www.sec.gov/Archives/edgar/data/1923891/000149315226030124/form8-k.htm",
       "description": "8-K",
       "discovery": false,
       "status": "Analyzed",
