@@ -30,6 +30,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
+      - name: Install the exchange calendar
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.send_test_email) }}
+        run: python3 -m pip install exchange-calendars==4.11.3
+
       - name: Check the latest Alpaca IEX minute bar
         if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.send_test_email) }}
         env:
@@ -108,27 +112,23 @@ jobs:
           now = datetime.now(eastern.tzinfo)
           today = now.date()
           history_start = today - timedelta(days=77)
-          calendar_request = Request(
-              "https://paper-api.alpaca.markets/v3/calendar/IEX?"
-              + urlencode({"start": history_start.isoformat(), "end": today.isoformat()}),
-              headers=dict(request.header_items()),
+          from exchange_calendars import get_calendar
+
+          calendar = get_calendar(
+              "XNYS", start=history_start - timedelta(days=7), end=today + timedelta(days=7)
           )
-          try:
-              with urlopen(calendar_request, timeout=20) as response:
-                  calendar = json.load(response)
-              sessions = {
-                  datetime.fromisoformat(row["date"]).date(): (
-                      datetime.fromisoformat(f"{row['date']}T{row['open']}").replace(tzinfo=eastern.tzinfo),
-                      datetime.fromisoformat(f"{row['date']}T{row['close']}").replace(tzinfo=eastern.tzinfo),
-                  )
-                  for row in calendar
-              }
-          except HTTPError as error:
-              raise SystemExit(f"Alpaca v3 IEX market calendar returned HTTP {error.code}.") from None
-          except (URLError, TimeoutError) as error:
-              raise SystemExit(f"Alpaca market calendar request failed: {type(error).__name__}.") from None
-          except (KeyError, TypeError, ValueError) as error:
-              raise SystemExit(f"Alpaca market calendar response could not be parsed: {type(error).__name__}.") from None
+          sessions = {
+              day.date(): (
+                  calendar.session_open(day).to_pydatetime().astimezone(eastern.tzinfo),
+                  calendar.session_close(day).to_pydatetime().astimezone(eastern.tzinfo),
+              )
+              for day in calendar.sessions_in_range(history_start.isoformat(), today.isoformat())
+          }
+          print(f"NYSE regular-session calendar: {len(sessions)} sessions loaded.")
+          early_closes = [(day, close) for day, (_, close) in sessions.items() if close.hour < 16]
+          if early_closes:
+              day, close = early_closes[-1]
+              print(f"Most recent early close: {day} at {close:%I:%M %p %Z}.")
 
           session = sessions.get(today)
           cutoff = eastern.replace(minute=eastern.minute // 5 * 5, second=0, microsecond=0)
