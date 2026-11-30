@@ -1,0 +1,42 @@
+name: SEC Opportunity Monitor
+
+on:
+  schedule:
+    - cron: '41,56 9 * * 1-5'
+      timezone: America/New_York
+    - cron: '11,26,41,56 10-15 * * 1-5'
+      timezone: America/New_York
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sec-opportunity-monitor
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the exchange calendar
+        run: python3 -m pip install exchange-calendars==4.11.3
+      - name: Check recent filing candidates
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+        run: python3 scan_sec_opportunities.py
+      - name: Publish the opportunity snapshot
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/sec-opportunities.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Refresh SEC opportunity scan'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
