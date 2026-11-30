@@ -122,7 +122,8 @@ jobs:
                   calendar.session_open(day).to_pydatetime().astimezone(eastern.tzinfo),
                   calendar.session_close(day).to_pydatetime().astimezone(eastern.tzinfo),
               )
-              for day in calendar.sessions_in_range(history_start.isoformat(), today.isoformat())
+              for day in calendar.sessions
+              if history_start <= day.date() <= today
           }
           print(f"NYSE regular-session calendar: {len(sessions)} sessions loaded.")
           early_closes = [(day, close) for day, (_, close) in sessions.items() if close.hour < 16]
