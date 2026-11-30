@@ -30,6 +30,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
+      - name: Install the exchange calendar
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.send_test_email) }}
+        run: python3 -m pip install exchange-calendars==4.11.3
+
       - name: Check the latest Alpaca IEX minute bar
         if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.send_test_email) }}
         env:
@@ -105,13 +109,38 @@ jobs:
           from urllib.parse import urlencode
 
           rvol = None
-          market_open = eastern.replace(hour=9, minute=30, second=0, microsecond=0)
-          market_close = market_open + timedelta(hours=6, minutes=30)
-          cutoff = eastern.replace(minute=eastern.minute // 5 * 5, second=0, microsecond=0)
+          now = datetime.now(eastern.tzinfo)
+          today = now.date()
+          history_start = today - timedelta(days=77)
+          from exchange_calendars import get_calendar
 
-          if not market_open < cutoff <= market_close:
+          calendar = get_calendar(
+              "XNYS", start=history_start - timedelta(days=7), end=today + timedelta(days=7)
+          )
+          sessions = {
+              row.Index.date(): (
+                  row.open.to_pydatetime().astimezone(eastern.tzinfo),
+                  row.close.to_pydatetime().astimezone(eastern.tzinfo),
+              )
+              for row in calendar.schedule.itertuples()
+              if history_start <= row.Index.date() <= today
+          }
+          print(f"NYSE regular-session calendar: {len(sessions)} sessions loaded.")
+          early_closes = [(day, close) for day, (_, close) in sessions.items() if close.hour < 16]
+          if early_closes:
+              day, close = early_closes[-1]
+              print(f"Most recent early close: {day} at {close:%I:%M %p %Z}.")
+
+          session = sessions.get(today)
+          cutoff = eastern.replace(minute=eastern.minute // 5 * 5, second=0, microsecond=0)
+          if session is None:
+              print("Relative volume: no regular trading session today.")
+          elif eastern.date() != today or not session[0] <= eastern < session[1] or now >= session[1]:
+              print("Relative volume: outside today's regular session or latest bar is from another session.")
+          elif cutoff <= session[0]:
               print("Relative volume: waiting for a completed regular-session five-minute bar.")
           else:
+              market_open, _ = session
               params = {
                   "symbols": ticker,
                   "timeframe": "5Min",
@@ -146,8 +175,11 @@ jobs:
               current = volumes[cutoff.date()]
               baseline = [
                   sum(volumes[day][slot] for slot in slots)
-                  for day in sorted(volumes)
-                  if day < cutoff.date() and all(slot in volumes[day] for slot in slots)
+                  for day, (day_open, day_close) in sorted(sessions.items())
+                  if day < today
+                  and day_open.time() <= slots[0]
+                  and cutoff.time() <= day_close.time()
+                  and all(slot in volumes[day] for slot in slots)
               ][-20:]
 
               if len(baseline) < 20 or not sum(baseline) or not all(slot in current for slot in slots):
