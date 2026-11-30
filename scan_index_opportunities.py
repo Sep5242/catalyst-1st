@@ -6,6 +6,7 @@ import os
 import re
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
@@ -45,11 +46,25 @@ def snapshots(symbols):
         "APCA-API-KEY-ID": os.environ["APCA_API_KEY_ID"],
         "APCA-API-SECRET-KEY": os.environ["APCA_API_SECRET_KEY"],
     }
-    tickers = sorted(symbols)
-    for start in range(0, len(tickers), 100):
-        params = urlencode({"symbols": ",".join(tickers[start:start + 100]), "feed": "iex"})
-        data = json.loads(download("https://data.alpaca.markets/v2/stocks/snapshots?" + params, headers))
+    def fetch_batch(batch):
+        params = urlencode({"symbols": ",".join(batch), "feed": "iex"})
+        try:
+            data = json.loads(download("https://data.alpaca.markets/v2/stocks/snapshots?" + params, headers))
+        except HTTPError as error:
+            if error.code not in (400, 414):
+                raise
+            if len(batch) == 1:
+                print(f"IEX rejected symbol {batch[0]} (HTTP {error.code}).")
+                return
+            middle = len(batch) // 2
+            yield from fetch_batch(batch[:middle])
+            yield from fetch_batch(batch[middle:])
+            return
         yield from data.items()
+
+    tickers = sorted(symbols)
+    for start in range(0, len(tickers), 50):
+        yield from fetch_batch(tickers[start:start + 50])
 
 
 def recent_filings(today):
@@ -107,7 +122,7 @@ def main():
     covered = set()
     movers = {}
     for ticker, snapshot in snapshots(universe):
-        result = read_snapshot(ticker, snapshot, market_open, now, sessions[-2][0].date())
+        result = read_snapshot(ticker, snapshot, market_open, datetime.now(EASTERN), sessions[-2][0].date())
         if result is None:
             continue
         covered.add(ticker)
