@@ -1,0 +1,97 @@
+name: Early Breakout Replay
+
+on:
+  workflow_dispatch:
+    inputs:
+      ticker:
+        description: Stock ticker
+        default: MA
+        required: true
+      session:
+        description: Market session date (YYYY-MM-DD)
+        default: '2026-11-24'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install exchange-calendars==4.11.3
+      - name: Replay completed 5-minute bars
+        env:
+          TICKER: ${{ inputs.ticker }}
+          SESSION: ${{ inputs.session }}
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          from datetime import date, timedelta
+          from urllib.parse import urlencode
+          from scan_index_opportunities import EASTERN, breakout_signal, download, early_bars, get_calendar
+
+          ticker = os.environ['TICKER'].strip().upper()
+          if not re.fullmatch(r'[A-Z][A-Z0-9.]{0,11}', ticker):
+              raise SystemExit('Enter a single stock ticker.')
+          day = date.fromisoformat(os.environ['SESSION'])
+          if day < date(2000, 1, 1):
+              raise SystemExit('Enter a recent market date.')
+          calendar = get_calendar('XNYS', start=day-timedelta(days=15), end=day+timedelta(days=7))
+          sessions = [(row.open.to_pydatetime().astimezone(EASTERN), row.close.to_pydatetime().astimezone(EASTERN))
+                      for row in calendar.schedule.itertuples() if row.Index.date() <= day]
+          opened, closed = sessions[-1]
+          if opened.date() != day:
+              raise SystemExit('No regular trading session on this date.')
+          previous_open, previous_close = sessions[-2]
+          headers = {name: os.environ[name.replace('-', '_')] for name in ('APCA-API-KEY-ID', 'APCA-API-SECRET-KEY')}
+          params = urlencode({'symbols': ticker, 'start': previous_open.date().isoformat(),
+                              'end': previous_close.isoformat(), 'timeframe': '1Day', 'feed': 'iex', 'adjustment': 'raw'})
+          daily = json.loads(download('https://data.alpaca.markets/v2/stocks/bars?' + params, headers))
+          prior = (daily.get('bars') or {}).get(ticker, [])
+          if len(prior) != 1 or not prior[0].get('c'):
+              raise SystemExit('Prior session IEX close unavailable.')
+          prior_close = prior[0]['c']
+          bars = early_bars([ticker], sessions[0][0], closed)[ticker]
+          print(f'{ticker} {day} Eastern | Prior IEX close {prior_close:.2f} | Historical single-ticker replay')
+          print('Scheduled slot assumes on-time starts. Historical shortlist membership was not reconstructed.')
+          step = timedelta(minutes=5)
+          cutoff = opened + 7 * step
+          comparable_count = signal_count = 0
+          first_buy = first_scheduled_buy = None
+          while cutoff <= closed:
+              signal, comparable = breakout_signal(bars, opened, cutoff, sessions, prior_close)
+              comparable_count += comparable
+              scheduled = cutoff.minute % 15 == 10 and cutoff + timedelta(minutes=3) < closed
+              if signal:
+                  signal_count += 1
+                  if signal['status'] == 'Buy alert':
+                      first_buy = first_buy or cutoff
+                      if scheduled:
+                          first_scheduled_buy = first_scheduled_buy or cutoff
+              if signal or (cutoff.hour == 10 and cutoff.minute <= 30):
+                  recent = [bars.get(cutoff - n * step) for n in (3, 2, 1)]
+                  prior_range = [bars.get(cutoff - n * step) for n in range(7, 1, -1)]
+                  last = recent[-1]
+                  level = max(bar['h'] for bar in prior_range) if all(prior_range) else None
+                  elapsed = cutoff - opened
+                  baseline = []
+                  for start, end in sessions[:-1]:
+                      past = [bars.get(start + elapsed - n * step) for n in (3, 2, 1)]
+                      if start + elapsed <= end and all(past):
+                          baseline.append(sum(bar['v'] for bar in past))
+                  average = sum(baseline) / len(baseline) if baseline else 0
+                  ratio = sum(bar['v'] for bar in recent) / average if all(recent) and average else None
+                  status = signal['status'] if signal else ('No signal' if comparable else 'Insufficient bars')
+                  close = f"{last['c']:.2f}" if last else '-'
+                  print(f'{cutoff:%H:%M} | close {close} | range high {level} | RVOL {round(ratio, 3) if ratio is not None else "-"} | {status} | scheduled={scheduled}')
+              cutoff += step
+          print(f'Comparable bars: {comparable_count}; signals: {signal_count}')
+          print(f'First buy alert: {first_buy}; first on a scheduled slot: {first_scheduled_buy}')
+          PY
