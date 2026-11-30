@@ -7,6 +7,11 @@ on:
     - cron: '2-57/5 10-15 * * 1-5'
       timezone: America/New_York
   workflow_dispatch:
+    inputs:
+      test_index_email:
+        description: Send labeled test index emails
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -22,14 +27,25 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: Send labeled test index alerts
+        if: github.event_name == 'workflow_dispatch' && inputs.test_index_email
+        env:
+          ALERT_SMTP_USERNAME: ${{ secrets.ALERT_SMTP_USERNAME }}
+          ALERT_SMTP_PASSWORD: ${{ secrets.ALERT_SMTP_PASSWORD }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+        run: python3 send_index_alerts.py --test
       - name: Install the exchange calendar
+        if: inputs.test_index_email != true
         run: python3 -m pip install exchange-calendars==4.11.3
       - name: Scan the three index lists
+        id: index_scan
+        if: inputs.test_index_email != true
         env:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
         run: python3 scan_index_opportunities.py
       - name: Publish the opportunity snapshot
+        if: steps.index_scan.outcome == 'success'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
