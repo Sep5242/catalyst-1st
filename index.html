@@ -1,4 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Catalyst 1st</title><style>*{box-sizing:border-box}body{margin:0;background:#0d1727;color:#edf5ff;font:16px system-ui,Arial}header{padding:24px 18px;background:#182a40}h1{margin:0;color:#72e2c3}p{color:#c1cfe0;line-height:1.5}main{max-width:1000px;margin:auto;padding:15px}nav{display:flex;gap:8px;overflow-x:auto;padding:12px 0}button{cursor:pointer;background:#28415d;color:white;border:1px solid #56718a;border-radius:9px;padding:12px;font:inherit}button.active,.primary{background:#087e72}section{background:#192c43;padding:18px;border-radius:12px;margin:12px 0}label{display:block;margin:12px 0;color:#e2eaf3}input,textarea,select{display:block;width:100%;background:#0d1727;color:white;border:1px solid #60748c;border-radius:8px;padding:11px;margin-top:6px;font:inherit}textarea{min-height:90px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 15px}.hidden{display:none}.card{background:#263b55;border-radius:9px;padding:14px;margin:12px 0;overflow-wrap:anywhere}.small{font-size:13px;color:#a8bdd1}.actions{display:flex;flex-wrap:wrap;gap:8px}</style></head><body><header><h1>CATALYST 1ST</h1><p>Find the catalyst. Study price and volume. Plan early entries with defined risk.</p><span class="small">SEC filing research and periodic IEX scans</span></header><main><nav><button class="active" data-tab="scan">Research</button><button data-tab="watch">Watchlist</button><button data-tab="journal">Journal</button><button data-tab="method">Strategy</button></nav><div id="scan"><section aria-labelledby="opportunity-heading">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Catalyst 1st</title><style>*{box-sizing:border-box}body{margin:0;background:#0d1727;color:#edf5ff;font:16px system-ui,Arial}header{padding:24px 18px;background:#182a40}h1{margin:0;color:#72e2c3}p{color:#c1cfe0;line-height:1.5}main{max-width:1000px;margin:auto;padding:15px}nav{display:flex;gap:8px;overflow-x:auto;padding:12px 0}button{cursor:pointer;background:#28415d;color:white;border:1px solid #56718a;border-radius:9px;padding:12px;font:inherit}button.active,.primary{background:#087e72}section{background:#192c43;padding:18px;border-radius:12px;margin:12px 0}label{display:block;margin:12px 0;color:#e2eaf3}input,textarea,select{display:block;width:100%;background:#0d1727;color:white;border:1px solid #60748c;border-radius:8px;padding:11px;margin-top:6px;font:inherit}textarea{min-height:90px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 15px}.hidden{display:none}.card{background:#263b55;border-radius:9px;padding:14px;margin:12px 0;overflow-wrap:anywhere}.small{font-size:13px;color:#a8bdd1}.actions{display:flex;flex-wrap:wrap;gap:8px}</style></head><body><header><h1>CATALYST 1ST</h1><p>Find the catalyst. Study price and volume. Plan early entries with defined risk.</p><span class="small">SEC filing research and periodic IEX scans</span></header><main><nav><button class="active" data-tab="scan">Research</button><button data-tab="watch">Watchlist</button><button data-tab="journal">Journal</button><button data-tab="method">Strategy</button></nav><div id="scan"><section aria-labelledby="index-scan-heading">
+  <h2 id="index-scan-heading">Index Opportunities</h2>
+  <label>Index<select id="scan-index" aria-describedby="index-scan-status"></select></label>
+  <p class="small" id="index-scan-status" role="status">Loading the latest index scan…</p>
+  <div id="index-scan-cards"></div>
+</section><section aria-labelledby="opportunity-heading">
   <h2 id="opportunity-heading">SEC Opportunities</h2>
   <p class="small" id="opportunity-status" role="status">Loading recent filing candidates…</p>
   <div id="opportunity-cards"></div>
@@ -57,6 +62,113 @@ async function refreshOpportunities() {
 
 refreshOpportunities();
 setInterval(refreshOpportunities, 120000);
+</script>
+<script>
+const indexSelect = document.getElementById('scan-index');
+const indexStatus = document.getElementById('index-scan-status');
+const indexCards = document.getElementById('index-scan-cards');
+let indexScan;
+
+function renderIndexScan() {
+  const index = indexScan.indexes.find(entry => entry.name === indexSelect.value);
+  if (!index) return;
+  indexStatus.textContent = 'Last scan ' + easternTime.format(new Date(indexScan.generated_at))
+    + ' · ' + shareCount.format(index.covered) + ' of ' + shareCount.format(index.symbols)
+    + ' ' + index.source + ' equities had fresh IEX data · ' + index.qualified + ' movers';
+  indexCards.replaceChildren();
+  if (!index.movers.length) {
+    node('p', 'No stocks met the +2% gain and $100,000 IEX volume filters.', indexCards);
+    return;
+  }
+  for (const mover of index.movers) {
+    const card = node('article', '', indexCards);
+    card.className = 'card';
+    node('h3', mover.ticker + ' · +' + mover.gain_pct.toFixed(2) + '%', card);
+    node('p', sharePrice.format(mover.price) + ' · ' + shareCount.format(mover.iex_shares)
+      + ' IEX shares · 
+<p><a href="sec-analysis.html">Open SEC Research</a></p><section id="sec-results" style="background:#182a40;color:white;padding:20px;margin:20px auto;max-width:960px;border-radius:12px">
+  <h2 style="color:#72e2c3">SEC Catalyst Scanner</h2>
+  <p>Recent SEC filings from our automated scanner</p>
+  <button onclick="loadSEC()">Refresh SEC Filings</button>
+  <div id="sec-list">Loading SEC filings...</div>
+</section>
+
+<script>
+async function loadSEC() {
+  const list = document.getElementById('sec-list');
+  list.textContent = 'Loading SEC filings...';
+  try {
+    const response = await fetch('./data/sec-catalysts.json?ts=' + Date.now());
+    if (!response.ok) throw new Error('Data unavailable');
+    const data = await response.json();
+    const filings = Array.isArray(data.filings) ? data.filings : [];
+    list.replaceChildren();
+    if (!filings.length) {
+      list.textContent = 'No filings found.';
+      return;
+    }
+    filings.forEach(f => {
+      const item = document.createElement('p');
+      const link = document.createElement('a');
+      link.textContent = `${f.ticker || 'Unknown'} — ${f.form || 'Filing'} — ${f.filed || ''}`;
+      if (typeof f.url === 'string' && /^https:\/\/www\.sec\.gov\//.test(f.url)) {
+        link.href = f.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        item.append(link);
+      } else {
+        item.textContent = link.textContent;
+      }
+      list.append(item);
+    });
+  } catch (error) {
+    list.textContent = 'Unable to load SEC filings.';
+  }
+}
+loadSEC();
+</script>
+  
+ + shareCount.format(mover.iex_dollar_volume) + ' estimated IEX dollar volume', card);
+    if (!mover.filing) {
+      node('p', 'No recent filing matched in the SEC scan.', card);
+      continue;
+    }
+    const filing = mover.filing;
+    const url = new URL(filing.url);
+    if (url.protocol === 'https:' && ['www.sec.gov', 'sec.gov'].includes(url.hostname)) {
+      const link = node('a', filing.form + ' filed ' + filing.date, card);
+      link.href = url.href;
+      link.style.color = '#acf5e0';
+    }
+    if (filing.signals.length) node('p', 'Filing signals: ' + filing.signals.join(', '), card);
+  }
+}
+
+async function refreshIndexScan() {
+  try {
+    const response = await fetch(
+      'https://raw.githubusercontent.com/Sep5242/catalyst-1st/main/data/index-opportunities.json',
+      {cache: 'no-store'}
+    );
+    if (!response.ok) throw new Error('Snapshot unavailable');
+    indexScan = await response.json();
+    const previous = indexSelect.value;
+    indexSelect.replaceChildren();
+    for (const index of indexScan.indexes) {
+      const option = node('option', index.name, indexSelect);
+      option.value = index.name;
+    }
+    indexSelect.value = indexScan.indexes.some(entry => entry.name === previous) ? previous : 'Russell 2000';
+    renderIndexScan();
+  } catch {
+    indexStatus.textContent = indexCards.childElementCount
+      ? 'Refresh unavailable. Showing the last loaded scan.' : 'Index scan unavailable. Retrying shortly.';
+  }
+}
+
+indexSelect.addEventListener('change', renderIndexScan);
+refreshIndexScan();
+setInterval(refreshIndexScan, 120000);
 </script>
 </body></html>
 <p><a href="sec-analysis.html">Open SEC Research</a></p><section id="sec-results" style="background:#182a40;color:white;padding:20px;margin:20px auto;max-width:960px;border-radius:12px">
