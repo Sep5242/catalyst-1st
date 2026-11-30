@@ -30,6 +30,11 @@ function renderEarlyBreakouts(index) {
     const flagged = signal.first_buy_at ? ' · First buy alert '
       + easternTime.format(new Date(signal.first_buy_at)) : '';
     node('p', 'First flagged ' + easternTime.format(new Date(signal.first_flagged_at)) + flagged, card);
+    if (signal.detected_at && signal.observed_at) {
+      const timing = 'Signal bar closed ' + easternTime.format(new Date(signal.observed_at))
+        + ' · Scan started ' + easternTime.format(new Date(signal.detected_at));
+      node('p', timing + (signal.caught_up ? ' · Earlier bar found on this scan' : ''), card);
+    }
     if (!signal.filing) continue;
     const filing = new URL(signal.filing.url);
     if (filing.protocol === 'https:' && ['www.sec.gov', 'sec.gov'].includes(filing.hostname)) {
