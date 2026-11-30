@@ -3,6 +3,43 @@ const indexStatus = document.getElementById('index-scan-status');
 const indexCards = document.getElementById('index-scan-cards');
 let indexScan;
 
+function renderEarlyBreakouts(index) {
+  node('h3', 'Early Breakouts', indexCards);
+  const early = index.early;
+  if (!early) {
+    node('p', 'Waiting for the first early-breakout scan.', indexCards);
+    return;
+  }
+  const coverage = node('p', early.compared + ' of ' + early.screened
+    + ' shortlisted stocks had comparable 5-minute IEX bars.', indexCards);
+  coverage.className = 'small';
+  if (!early.signals.length) {
+    node('p', 'No early breakout signals in this scan.', indexCards);
+    return;
+  }
+  for (const signal of early.signals) {
+    const card = node('article', '', indexCards);
+    card.className = 'card';
+    node('h4', signal.ticker + ' · ' + signal.status, card);
+    node('p', sharePrice.format(signal.price) + ' at the last completed bar · '
+      + (signal.gain_pct >= 0 ? '+' : '') + signal.gain_pct.toFixed(2) + '% from prior close', card);
+    node('p', signal.relative_volume.toFixed(2) + '× normal IEX volume for this 15-minute window · '
+      + shareCount.format(signal.shares) + ' shares vs. ' + shareCount.format(signal.usual_shares) + ' usual', card);
+    node('p', 'Breakout level ' + sharePrice.format(signal.trigger)
+      + ' · A close back below this level invalidates the breakout.', card);
+    const flagged = signal.first_buy_at ? ' · First buy alert '
+      + easternTime.format(new Date(signal.first_buy_at)) : '';
+    node('p', 'First flagged ' + easternTime.format(new Date(signal.first_flagged_at)) + flagged, card);
+    if (!signal.filing) continue;
+    const filing = new URL(signal.filing.url);
+    if (filing.protocol === 'https:' && ['www.sec.gov', 'sec.gov'].includes(filing.hostname)) {
+      const link = node('a', signal.filing.form + ' filed ' + signal.filing.date, card);
+      link.href = filing.href;
+      link.style.color = '#acf5e0';
+    }
+  }
+}
+
 function renderIndexScan() {
   const index = indexScan.indexes.find(entry => entry.name === indexSelect.value);
   if (!index) return;
@@ -10,6 +47,8 @@ function renderIndexScan() {
     + ' · ' + shareCount.format(index.covered) + ' of ' + shareCount.format(index.symbols)
     + ' ' + index.source + ' equities had fresh IEX data · ' + index.qualified + ' movers';
   indexCards.replaceChildren();
+  renderEarlyBreakouts(index);
+  node('h3', 'Biggest Movers', indexCards);
   if (!index.movers.length) {
     node('p', 'No stocks met the +2% gain and $100,000 IEX volume filters.', indexCards);
     return;
