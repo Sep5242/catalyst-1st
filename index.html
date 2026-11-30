@@ -85,50 +85,7 @@ function renderIndexScan() {
     card.className = 'card';
     node('h3', mover.ticker + ' · +' + mover.gain_pct.toFixed(2) + '%', card);
     node('p', sharePrice.format(mover.price) + ' · ' + shareCount.format(mover.iex_shares)
-      + ' IEX shares · 
-<p><a href="sec-analysis.html">Open SEC Research</a></p><section id="sec-results" style="background:#182a40;color:white;padding:20px;margin:20px auto;max-width:960px;border-radius:12px">
-  <h2 style="color:#72e2c3">SEC Catalyst Scanner</h2>
-  <p>Recent SEC filings from our automated scanner</p>
-  <button onclick="loadSEC()">Refresh SEC Filings</button>
-  <div id="sec-list">Loading SEC filings...</div>
-</section>
-
-<script>
-async function loadSEC() {
-  const list = document.getElementById('sec-list');
-  list.textContent = 'Loading SEC filings...';
-  try {
-    const response = await fetch('./data/sec-catalysts.json?ts=' + Date.now());
-    if (!response.ok) throw new Error('Data unavailable');
-    const data = await response.json();
-    const filings = Array.isArray(data.filings) ? data.filings : [];
-    list.replaceChildren();
-    if (!filings.length) {
-      list.textContent = 'No filings found.';
-      return;
-    }
-    filings.forEach(f => {
-      const item = document.createElement('p');
-      const link = document.createElement('a');
-      link.textContent = `${f.ticker || 'Unknown'} — ${f.form || 'Filing'} — ${f.filed || ''}`;
-      if (typeof f.url === 'string' && /^https:\/\/www\.sec\.gov\//.test(f.url)) {
-        link.href = f.url;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        item.append(link);
-      } else {
-        item.textContent = link.textContent;
-      }
-      list.append(item);
-    });
-  } catch (error) {
-    list.textContent = 'Unable to load SEC filings.';
-  }
-}
-loadSEC();
-</script>
-  
- + shareCount.format(mover.iex_dollar_volume) + ' estimated IEX dollar volume', card);
+      + ' IEX shares · $' + shareCount.format(mover.iex_dollar_volume) + ' estimated IEX dollar volume', card);
     if (!mover.filing) {
       node('p', 'No recent filing matched in the SEC scan.', card);
       continue;
