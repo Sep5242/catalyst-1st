@@ -105,13 +105,37 @@ jobs:
           from urllib.parse import urlencode
 
           rvol = None
-          market_open = eastern.replace(hour=9, minute=30, second=0, microsecond=0)
-          market_close = market_open + timedelta(hours=6, minutes=30)
-          cutoff = eastern.replace(minute=eastern.minute // 5 * 5, second=0, microsecond=0)
+          now = datetime.now(eastern.tzinfo)
+          today = now.date()
+          history_start = today - timedelta(days=77)
+          calendar_request = Request(
+              "https://paper-api.alpaca.markets/v2/calendar?"
+              + urlencode({"start": history_start.isoformat(), "end": today.isoformat()}),
+              headers=dict(request.header_items()),
+          )
+          try:
+              with urlopen(calendar_request, timeout=20) as response:
+                  calendar = json.load(response)
+              sessions = {
+                  datetime.fromisoformat(row["date"]).date(): (
+                      datetime.fromisoformat(f"{row['date']}T{row['open']}").replace(tzinfo=eastern.tzinfo),
+                      datetime.fromisoformat(f"{row['date']}T{row['close']}").replace(tzinfo=eastern.tzinfo),
+                  )
+                  for row in calendar
+              }
+          except (URLError, TimeoutError, KeyError, TypeError, ValueError):
+              raise SystemExit("Could not read the Alpaca market calendar.")
 
-          if not market_open < cutoff <= market_close:
+          session = sessions.get(today)
+          cutoff = eastern.replace(minute=eastern.minute // 5 * 5, second=0, microsecond=0)
+          if session is None:
+              print("Relative volume: no regular trading session today.")
+          elif eastern.date() != today or not session[0] <= eastern < session[1] or now >= session[1]:
+              print("Relative volume: outside today's regular session or latest bar is from another session.")
+          elif cutoff <= session[0]:
               print("Relative volume: waiting for a completed regular-session five-minute bar.")
           else:
+              market_open, _ = session
               params = {
                   "symbols": ticker,
                   "timeframe": "5Min",
@@ -146,8 +170,11 @@ jobs:
               current = volumes[cutoff.date()]
               baseline = [
                   sum(volumes[day][slot] for slot in slots)
-                  for day in sorted(volumes)
-                  if day < cutoff.date() and all(slot in volumes[day] for slot in slots)
+                  for day, (day_open, day_close) in sorted(sessions.items())
+                  if day < today
+                  and day_open.time() <= slots[0]
+                  and cutoff.time() <= day_close.time()
+                  and all(slot in volumes[day] for slot in slots)
               ][-20:]
 
               if len(baseline) < 20 or not sum(baseline) or not all(slot in current for slot in slots):
