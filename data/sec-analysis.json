@@ -1,8 +1,33 @@
 {
-  "generated_at": "2026-12-01T15:33:50.684858+00:00",
+  "generated_at": "2026-12-01T23:09:51.097421+00:00",
   "method": "Rule-based phrase screening; not AI interpretation",
   "disclaimer": "Signals require manual verification in the SEC filing.",
   "filings": [
+    {
+      "ticker": "NNE",
+      "tickers": [
+        "NNE"
+      ],
+      "company": "Nano Nuclear Energy Inc.",
+      "form": "8-K",
+      "filed": "2026-12-01",
+      "report_date": "2026-12-01",
+      "accession": "0001493152-26-054842",
+      "url": "https://www.sec.gov/Archives/edgar/data/1923891/000149315226054842/form8-k.htm",
+      "description": "8-K",
+      "discovery": false,
+      "status": "Analyzed",
+      "signals": [],
+      "score": 0,
+      "earnings_results": true,
+      "earnings_release_url": "https://www.sec.gov/Archives/edgar/data/1923891/000149315226054842/ex99-1.htm",
+      "earnings_readout": {
+        "reported": "",
+        "outlook": "\u25cb Expect to finalize a definitive agreement to procure fuel for the U. of I. project in the coming months and continue advancing discussions to secure graphite and additional reactor and balance-of-plant equipment throughout fiscal year 2027.",
+        "question": "How much of the reported growth came from acquisitions, and how much came from the existing business?"
+      },
+      "classification": "No rule-based signal"
+    },
     {
       "ticker": "ANDG",
       "tickers": [
@@ -20281,65 +20306,6 @@
       "signals": [],
       "score": 0,
       "classification": "No rule-based signal"
-    },
-    {
-      "ticker": "NNE",
-      "tickers": [
-        "NNE"
-      ],
-      "company": "Nano Nuclear Energy Inc.",
-      "form": "10-Q",
-      "filed": "2026-08-12",
-      "report_date": "2026-06-30",
-      "accession": "0001493152-26-037345",
-      "url": "https://www.sec.gov/Archives/edgar/data/1923891/000149315226037345/form10-q.htm",
-      "description": "10-Q",
-      "discovery": false,
-      "status": "Analyzed",
-      "signals": [
-        {
-          "category": "Negative",
-          "phrase": "going concern",
-          "mentions": 6,
-          "points": -5,
-          "excerpts": [
-            "0001 par value per share. liquidity these unaudited condensed consolidated financial statements have been prepared on a going concern basis, which assumes the realization of assets and settlement of liabilities in the normal course of business. at june ",
-            "of $ 40,067,076 , and negative cash flows from operations of $ 19,621,963 . the ability of the company to continue as a going concern is dependent on the company\u2019s ability to secure financing from capital markets or other sources, including investors, l",
-            "ext twelve months after the date the unaudited condensed consolidated financial statements are issued to conform to the going concern uncertainty period. during the nine months ended june 30, 2026, the company received approximately $ 2.5 million from e"
-          ]
-        },
-        {
-          "category": "Negative",
-          "phrase": "public offering",
-          "mentions": 7,
-          "points": -3,
-          "excerpts": [
-            "eriods presented. holders of common stock are entitled to one vote per share. issuance of common stock for cash initial public offering on may 7, 2024, the company consummated a firm commitment underwritten initial public offering (the \u201cipo offering\u201d) of ",
-            "n stock for cash initial public offering on may 7, 2024, the company consummated a firm commitment underwritten initial public offering (the \u201cipo offering\u201d) of an aggregate of 2,562,500 shares of common stock at a price of $ 4.00 per share (the \u201cipo offer",
-            " costs of $ 1,538,405 to additional paid-in capital during the year ended september 30, 2024. july 2024 firm commitment public offering on july 15, 2024, the company consummated a firm commitment underwritten follow-on public offering (the \u201cjuly 2024 foll"
-          ]
-        },
-        {
-          "category": "Negative",
-          "phrase": "at-the-market offering",
-          "mentions": 1,
-          "points": -3,
-          "excerpts": [
-            " proceeds received by the company in the private placement, and reimbursement of $ 150,000 in legal expenses. july 2025 at-the-market offering on july 25, 2025, the company entered into a sales agreement (\u201c2025 atm agreement\u201d) with td securities (usa) llc, ubs s"
-          ]
-        },
-        {
-          "category": "Negative",
-          "phrase": "substantial doubt",
-          "mentions": 1,
-          "points": -5,
-          "excerpts": [
-            "dited condensed consolidated financial statements, we evaluated whether there were any conditions and events that raise substantial doubt about our ability to continue as a going concern over the twelve months after the date the unaudited condensed consolid"
-          ]
-        }
-      ],
-      "score": -16,
-      "classification": "Potential negative"
     },
     {
       "ticker": "INTC",
