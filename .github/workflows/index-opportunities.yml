@@ -45,7 +45,7 @@ jobs:
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
         run: python3 scan_index_opportunities.py
       - name: Deliver new index alerts to Gmail
-        if: github.event_name == 'schedule' && steps.index_scan.outcome == 'success'
+        if: steps.index_scan.outcome == 'success'
         env:
           ALERT_SMTP_USERNAME: ${{ secrets.ALERT_SMTP_USERNAME }}
           ALERT_SMTP_PASSWORD: ${{ secrets.ALERT_SMTP_PASSWORD }}
