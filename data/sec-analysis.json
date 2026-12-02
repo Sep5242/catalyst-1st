@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T15:37:29.377008+00:00",
+  "generated_at": "2026-12-02T23:13:55.716986+00:00",
   "method": "Rule-based phrase screening; not AI interpretation",
   "disclaimer": "Signals require manual verification in the SEC filing.",
   "filings": [
@@ -4728,8 +4728,7 @@
     {
       "ticker": "VAL",
       "tickers": [
-        "VAL",
-        "VAL-WT"
+        "VAL"
       ],
       "company": "Valaris Ltd",
       "form": "8-K",
@@ -6635,11 +6634,10 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1160106/000165495426010218/a2573f.htm",
       "description": "TOTAL VOTING RIGHTS",
       "discovery": true,
-      "status": "Fetch error",
+      "status": "Analyzed",
       "signals": [],
       "score": 0,
-      "classification": "Not analyzed",
-      "error": "HTTP Error 504: Gateway Time-out"
+      "classification": "No rule-based signal"
     },
     {
       "ticker": "NWG",
@@ -11510,6 +11508,24 @@
       "report_date": "2026-11-30",
       "accession": "0001104659-26-132633",
       "url": "https://www.sec.gov/Archives/edgar/data/1108205/000110465926132633/tm2630534d1_8k.htm",
+      "description": "FORM 8-K",
+      "discovery": true,
+      "status": "Analyzed",
+      "signals": [],
+      "score": 0,
+      "classification": "No rule-based signal"
+    },
+    {
+      "ticker": "NLST",
+      "tickers": [
+        "NLST"
+      ],
+      "company": "NETLIST INC",
+      "form": "8-K",
+      "filed": "2026-11-30",
+      "report_date": "2026-11-29",
+      "accession": "0001104659-26-132631",
+      "url": "https://www.sec.gov/Archives/edgar/data/1282631/000110465926132631/tm2630611d1_8k.htm",
       "description": "FORM 8-K",
       "discovery": true,
       "status": "Analyzed",
