@@ -48,3 +48,42 @@ jobs:
 
           print(f"AAPL IEX | {bar['t']} | close ${bar['c']:.2f} | volume {bar['v']}")
           PY
+      - name: Install the WebSocket client
+        run: python3 -m pip install websockets==15.0.1
+      - name: Check live stock feed access
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+
+          from websockets.exceptions import WebSocketException
+          from websockets.sync.client import connect
+
+          credentials = {
+              "action": "auth",
+              "key": os.environ["APCA_API_KEY_ID"],
+              "secret": os.environ["APCA_API_SECRET_KEY"],
+          }
+
+          for feed in ("v2/iex", "v2/sip", "v1beta1/boats", "v1beta1/overnight"):
+              try:
+                  with connect(f"wss://stream.data.alpaca.markets/{feed}",
+                               open_timeout=5, close_timeout=2) as stream:
+                      stream.recv(timeout=5)
+                      stream.send(json.dumps(credentials))
+                      result = json.loads(stream.recv(timeout=5))[0]
+                      if result.get("T") != "success":
+                          print(f"{feed}: authentication failed (code {result.get('code', 'unknown')})")
+                          continue
+                      stream.send(json.dumps({"action": "subscribe", "bars": ["AAPL"]}))
+                      result = json.loads(stream.recv(timeout=5))[0]
+                      if "AAPL" in result.get("bars", []):
+                          print(f"{feed}: AAPL bar subscription confirmed")
+                      else:
+                          print(f"{feed}: bar subscription unconfirmed (code {result.get('code', 'unknown')})")
+              except (OSError, WebSocketException) as error:
+                  print(f"{feed}: connection check inconclusive ({type(error).__name__})")
+          PY
