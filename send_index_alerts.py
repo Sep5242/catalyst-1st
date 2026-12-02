@@ -14,6 +14,7 @@ DATA = Path(__file__).resolve().parent / "data"
 EASTERN = ZoneInfo("America/New_York")
 BUY = "Buy alert"
 WATCH = "Building toward breakout"
+MAX_LIVE_SIGNAL_AGE_SECONDS = 10 * 60
 
 
 def collect_signals(snapshot):
@@ -24,6 +25,11 @@ def collect_signals(snapshot):
             if status in (BUY, WATCH):
                 signals.setdefault((row["ticker"], status), row)
     return sorted(signals.values(), key=lambda row: (row["status"] != BUY, row["ticker"]))
+
+
+def live_signal_age_seconds(row, now):
+    observed = datetime.fromisoformat(row["observed_at"])
+    return (now - observed).total_seconds()
 
 
 def alert_message(row, sender, recipient, test):
@@ -60,7 +66,8 @@ def main():
     test = parser.parse_args().test
     state_path = DATA / "index-alert-delivery.json"
     sent = {}
-    session = datetime.now(EASTERN).date().isoformat()
+    now = datetime.now(EASTERN)
+    session = now.date().isoformat()
     if test:
         sample = {"ticker": "DELL", "price": 292.07, "trigger": 291.945, "relative_volume": 2.56,
                   "shares": 2564, "usual_shares": 1000, "observed_at": "2026-11-25T13:45:00-05:00",
@@ -77,6 +84,14 @@ def main():
         rows = collect_signals(snapshot)
         rows = [row for row in rows if row["status"] not in sent.get(row["ticker"], [])
                 and BUY not in sent.get(row["ticker"], [])]
+        fresh_rows = []
+        for row in rows:
+            age_seconds = live_signal_age_seconds(row, now)
+            if 0 <= age_seconds <= MAX_LIVE_SIGNAL_AGE_SECONDS:
+                fresh_rows.append(row)
+            else:
+                print(f"Skipped live email for {row['ticker']}: signal age {age_seconds:.0f}s.")
+        rows = fresh_rows
     if not rows:
         print("No new index alerts to email.")
         return
