@@ -1,103 +1,113 @@
 {
-  "generated_at": "2026-12-02T16:26:42.108366-05:00",
-  "sec_feed_at": "2026-12-02T15:37:29.377008+00:00",
-  "volume_through": null,
+  "generated_at": "2026-12-03T11:46:40.475975-05:00",
+  "sec_feed_at": "2026-12-03T15:53:01.106999+00:00",
+  "volume_through": "2026-12-03T11:45:00-05:00",
   "candidates": [
     {
-      "ticker": "MIRA",
-      "company": "MIRA PHARMACEUTICALS, INC.",
+      "ticker": "SIGA",
+      "company": "SIGA TECHNOLOGIES INC",
       "form": "8-K",
-      "filed": "2026-12-01",
-      "url": "https://www.sec.gov/Archives/edgar/data/1904286/000149315226054838/form8-k.htm",
+      "filed": "2026-12-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1010086/000114036126046463/ef20086917_8k.htm",
+      "score": 3,
+      "signals": [
+        "contract award"
+      ],
+      "status": "Incomplete current IEX volume"
+    },
+    {
+      "ticker": "CXM",
+      "company": "Sprinklr, Inc.",
+      "form": "8-K",
+      "filed": "2026-12-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1569345/000156934526000046/cxm-20261201.htm",
+      "score": 2,
+      "signals": [
+        "share repurchase"
+      ],
+      "price": 6.205,
+      "shares": 111139,
+      "relative_volume": 1.343,
+      "status": "Unusual volume"
+    },
+    {
+      "ticker": "VCIG",
+      "company": "VCI Global Ltd",
+      "form": "6-K",
+      "filed": "2026-12-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1930510/000121390026126000/ea0314102-6k_vciglobal.htm",
       "score": 2,
       "signals": [
         "strategic partnership"
       ],
-      "status": "Awaiting regular-session IEX volume"
+      "status": "Incomplete current IEX volume"
     },
     {
-      "ticker": "BLKB",
-      "company": "BLACKBAUD INC",
+      "ticker": "LFTO",
+      "company": "Liftoff Mobile, Inc.",
       "form": "8-K",
-      "filed": "2026-12-01",
-      "url": "https://www.sec.gov/Archives/edgar/data/1280058/000128005826000035/blkb-20261201.htm",
+      "filed": "2026-12-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1850351/000119312526485448/iron-20261130.htm",
       "score": 2,
       "signals": [
         "share repurchase"
       ],
-      "status": "Awaiting regular-session IEX volume"
+      "price": 25.23,
+      "shares": 64448,
+      "status": "Insufficient historical IEX volume"
     },
     {
-      "ticker": "AMBR",
-      "company": "Amber International Holding Ltd",
-      "form": "6-K",
-      "filed": "2026-12-01",
-      "url": "https://www.sec.gov/Archives/edgar/data/1697818/000110465926133082/tm2630983d1_6k.htm",
-      "score": 2,
-      "signals": [
-        "share repurchase"
-      ],
-      "status": "Awaiting regular-session IEX volume"
-    },
-    {
-      "ticker": "KRT",
-      "company": "Karat Packaging Inc.",
+      "ticker": "DIOD",
+      "company": "DIODES INC /DEL/",
       "form": "8-K",
-      "filed": "2026-11-30",
-      "url": "https://www.sec.gov/Archives/edgar/data/1758021/000175802126000040/krt-20261130.htm",
+      "filed": "2026-12-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/29002/000119312526485229/diod-20261202.htm",
       "score": 2,
       "signals": [
         "share repurchase"
       ],
-      "status": "Awaiting regular-session IEX volume"
+      "status": "Incomplete current IEX volume"
     },
     {
-      "ticker": "EMPD",
-      "company": "Empery Digital Inc.",
+      "ticker": "SHC",
+      "company": "Sotera Health Co",
       "form": "8-K",
-      "filed": "2026-11-30",
-      "url": "https://www.sec.gov/Archives/edgar/data/1829794/000168316826009174/empery_8k.htm",
+      "filed": "2026-12-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1822479/000110465926133603/tm2630930d1_8k.htm",
       "score": 2,
       "signals": [
         "share repurchase"
       ],
-      "status": "Awaiting regular-session IEX volume"
+      "price": 16.625,
+      "shares": 25986,
+      "relative_volume": 0.495,
+      "status": "Below 1.30\u00d7 volume"
     },
     {
-      "ticker": "SND",
-      "company": "Smart Sand, Inc.",
+      "ticker": "BUSE",
+      "company": "FIRST BUSEY CORP /NV/",
       "form": "8-K",
-      "filed": "2026-11-30",
-      "url": "https://www.sec.gov/Archives/edgar/data/1529628/000152962826000120/snd-20261125.htm",
+      "filed": "2026-12-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/314489/000031448926000079/buse-20261202.htm",
       "score": 2,
       "signals": [
         "share repurchase"
       ],
-      "status": "Awaiting regular-session IEX volume"
+      "price": 26.92,
+      "shares": 96012,
+      "status": "Insufficient historical IEX volume"
     },
     {
-      "ticker": "FSLR",
-      "company": "FIRST SOLAR, INC.",
+      "ticker": "BUSEP",
+      "company": "FIRST BUSEY CORP /NV/",
       "form": "8-K",
-      "filed": "2026-11-30",
-      "url": "https://www.sec.gov/Archives/edgar/data/1274494/000127449426000215/fslr-20261127.htm",
+      "filed": "2026-12-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/314489/000031448926000079/buse-20261202.htm",
       "score": 2,
       "signals": [
         "share repurchase"
       ],
-      "status": "Awaiting regular-session IEX volume"
-    },
-    {
-      "ticker": "SLMT",
-      "company": "Solmate Infrastructure PLC",
-      "form": "6-K",
-      "filed": "2026-11-30",
-      "url": "https://www.sec.gov/Archives/edgar/data/1939965/000121390026124701/ea0313846-6k_solmate.htm",
-      "score": 2,
-      "signals": [
-        "share repurchase"
-      ],
-      "status": "Awaiting regular-session IEX volume"
+      "status": "Incomplete current IEX volume"
     }
   ]
 }
