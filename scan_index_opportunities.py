@@ -164,7 +164,9 @@ def breakout_signal(bars, current_open, cutoff, sessions, prior_close):
         return None, True
     return {"status": status, "price": close, "gain_pct": round(gain, 2),
             "trigger": trigger, "relative_volume": round(ratio, 3), "shares": shares,
-            "usual_shares": round(baseline), "observed_at": cutoff.isoformat()}, True
+            "usual_shares": round(baseline), "observed_at": cutoff.isoformat(),
+            "chart_bars": [{key: bar[key] for key in ("t", "o", "h", "l", "c", "v")}
+                           for bar in recent]}, True
 
 
 def scan_breakouts(by_index, pool, sessions, now, filings, previous):
@@ -261,6 +263,14 @@ def main():
                 "covered": len(symbols & covered), "qualified": len(ranked), "movers": ranked[:8], "early": early[name]}
         indexes.append(item)
         print(f"{name}: {item['covered']}/{item['symbols']} fresh IEX snapshots, {item['qualified']} movers.")
+    charts = {}
+    for index in indexes:
+        for row in index["early"].get("email_candidates", index["early"]["signals"]):
+            candles = row.pop("chart_bars", None)
+            if candles:
+                charts[f"{row['ticker']}|{row['status']}|{row['observed_at']}"] = candles
+    if os.environ.get("RUNNER_TEMP"):
+        (Path(os.environ["RUNNER_TEMP"]) / "index-alert-candles.json").write_text(json.dumps(charts))
     output.write_text(json.dumps({
         "generated_at": now.isoformat(), "unique_symbols": len(universe), "indexes": indexes,
         "session_date": now.date().isoformat(), "early_history": history,
