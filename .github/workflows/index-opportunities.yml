@@ -8,6 +8,10 @@ on:
       timezone: America/New_York
   workflow_dispatch:
     inputs:
+      session_coverage:
+        description: Keep scanning every five minutes during the open session
+        type: boolean
+        default: false
       test_index_email:
         description: Send labeled test index emails
         type: boolean
@@ -24,7 +28,7 @@ jobs:
   scan:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - name: Send labeled test index alerts
@@ -37,34 +41,69 @@ jobs:
       - name: Install the exchange calendar
         if: inputs.test_index_email != true
         run: python3 -m pip install exchange-calendars==4.11.3
-      - name: Scan the three index lists
-        id: index_scan
+      - name: Scan and deliver during the market session
         if: inputs.test_index_email != true
         env:
+          SESSION_COVERAGE: ${{ github.event_name == 'schedule' || inputs.session_coverage }}
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
-        run: python3 scan_index_opportunities.py
-      - name: Deliver new index alerts to Gmail
-        if: steps.index_scan.outcome == 'success'
-        env:
           ALERT_SMTP_USERNAME: ${{ secrets.ALERT_SMTP_USERNAME }}
           ALERT_SMTP_PASSWORD: ${{ secrets.ALERT_SMTP_PASSWORD }}
           ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
         run: |
-          if git diff --quiet -- data/index-opportunities.json; then exit 0; fi
-          python3 send_index_alerts.py
-      - name: Publish the opportunity snapshot
-        if: ${{ !cancelled() && steps.index_scan.outcome == 'success' }}
-        run: |
+          close_epoch=$(python3 - <<'PY'
+          from datetime import datetime, timezone
+          from zoneinfo import ZoneInfo
+          from exchange_calendars import get_calendar
+          now = datetime.now(timezone.utc)
+          date = now.astimezone(ZoneInfo("America/New_York")).date().isoformat()
+          calendar = get_calendar("XNYS")
+          if calendar.is_session(date) and calendar.session_open(date) <= now < calendar.session_close(date):
+              print(int(calendar.session_close(date).timestamp()))
+          else:
+              print(0)
+          PY
+          )
+          if [ "$close_epoch" -eq 0 ]; then
+            echo "Outside regular market hours. No index scan performed."
+            exit 0
+          fi
+
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          if [ ! -f data/index-opportunities.json ]; then exit 0; fi
-          git add data/index-opportunities.json
-          if [ -f data/index-alert-delivery.json ]; then git add data/index-alert-delivery.json; fi
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'Refresh index opportunity scan'
-          for attempt in 1 2 3; do
+          deadline=$(( $(date +%s) + 345 * 60 ))
+          if [ "$close_epoch" -lt "$deadline" ]; then deadline=$close_epoch; fi
+          failed=0
+          while [ "$(date +%s)" -lt "$deadline" ]; do
+            started=$(date +%s)
+            echo "Starting index scan at $(TZ=America/New_York date +'%F %T %Z')."
             git pull --rebase origin main
-            if git push origin HEAD:main; then exit 0; fi
+            failed=0
+            if timeout 120s python3 scan_index_opportunities.py; then
+              if ! git diff --quiet -- data/index-opportunities.json; then
+                timeout 90s python3 send_index_alerts.py || failed=1
+                git add data/index-opportunities.json
+                if [ -f data/index-alert-delivery.json ]; then git add data/index-alert-delivery.json; fi
+                git commit -m 'Refresh index opportunity scan'
+                published=false
+                for attempt in 1 2 3; do
+                  git pull --rebase origin main
+                  if git push origin HEAD:main; then published=true; break; fi
+                done
+                if [ "$published" = false ]; then exit 1; fi
+              else
+                echo "No new index snapshot was produced."
+              fi
+            else
+              failed=1
+              git restore --worktree -- data/index-opportunities.json
+            fi
+            if [ "$failed" -ne 0 ]; then echo "::warning::Index scan or email delivery failed in this cycle."; fi
+            if [ "$SESSION_COVERAGE" != true ]; then break; fi
+            next=$(( (started - 120) / 300 * 300 + 420 ))
+            if [ "$next" -ge "$deadline" ]; then break; fi
+            echo "Next index scan at $(TZ=America/New_York date -d "@$next" +'%F %T %Z')."
+            delay=$(( next - $(date +%s) ))
+            if [ "$delay" -gt 0 ]; then sleep "$delay"; fi
           done
-          exit 1
+          exit "$failed"
