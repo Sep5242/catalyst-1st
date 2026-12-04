@@ -1,8 +1,97 @@
 {
-  "generated_at": "2026-12-03T16:25:13.458397-05:00",
-  "sec_feed_at": "2026-12-03T15:53:01.106999+00:00",
-  "volume_through": null,
+  "generated_at": "2026-12-04T10:40:35.607941-05:00",
+  "sec_feed_at": "2026-12-04T14:47:30.801337+00:00",
+  "volume_through": "2026-12-04T10:35:00-05:00",
   "candidates": [
+    {
+      "ticker": "SOLS",
+      "company": "Solstice Advanced Materials Inc.",
+      "form": "8-K",
+      "filed": "2026-12-03",
+      "url": "https://www.sec.gov/Archives/edgar/data/2064953/000206495326000102/sols-20261203.htm",
+      "score": 2,
+      "signals": [
+        "share repurchase"
+      ],
+      "status": "Incomplete current IEX volume"
+    },
+    {
+      "ticker": "IX",
+      "company": "ORIX CORP",
+      "form": "6-K",
+      "filed": "2026-12-03",
+      "url": "https://www.sec.gov/Archives/edgar/data/1070304/000119312526485849/d58270d6k.htm",
+      "score": 2,
+      "signals": [
+        "share repurchase"
+      ],
+      "status": "Incomplete current IEX volume"
+    },
+    {
+      "ticker": "IRS",
+      "company": "IRSA INVESTMENTS & REPRESENTATIONS INC",
+      "form": "6-K",
+      "filed": "2026-12-03",
+      "url": "https://www.sec.gov/Archives/edgar/data/933267/000093326726000090/form6k.htm",
+      "score": 2,
+      "signals": [
+        "share repurchase"
+      ],
+      "status": "Incomplete current IEX volume"
+    },
+    {
+      "ticker": "ALG",
+      "company": "ALAMO GROUP INC",
+      "form": "8-K",
+      "filed": "2026-12-03",
+      "url": "https://www.sec.gov/Archives/edgar/data/897077/000089707726000114/alg-20261201.htm",
+      "score": 2,
+      "signals": [
+        "share repurchase"
+      ],
+      "status": "Incomplete current IEX volume"
+    },
+    {
+      "ticker": "IDXX",
+      "company": "IDEXX LABORATORIES INC /DE",
+      "form": "8-K",
+      "filed": "2026-12-03",
+      "url": "https://www.sec.gov/Archives/edgar/data/874716/000087471626000154/idxx-20261203.htm",
+      "score": 2,
+      "signals": [
+        "share repurchase"
+      ],
+      "status": "Incomplete current IEX volume"
+    },
+    {
+      "ticker": "HAL",
+      "company": "HALLIBURTON CO",
+      "form": "8-K",
+      "filed": "2026-12-03",
+      "url": "https://www.sec.gov/Archives/edgar/data/45012/000004501226000080/hal-20261202.htm",
+      "score": 2,
+      "signals": [
+        "share repurchase"
+      ],
+      "price": 31.5,
+      "shares": 134854,
+      "relative_volume": 1.066,
+      "status": "Below 1.30\u00d7 volume"
+    },
+    {
+      "ticker": "HRB",
+      "company": "H&R BLOCK INC",
+      "form": "8-K",
+      "filed": "2026-12-03",
+      "url": "https://www.sec.gov/Archives/edgar/data/12659/000001265926000049/hrb-20261203.htm",
+      "score": 2,
+      "signals": [
+        "share repurchase"
+      ],
+      "price": 50.11,
+      "shares": 31428,
+      "status": "Insufficient historical IEX volume"
+    },
     {
       "ticker": "SIGA",
       "company": "SIGA TECHNOLOGIES INC",
@@ -13,91 +102,7 @@
       "signals": [
         "contract award"
       ],
-      "status": "Awaiting regular-session IEX volume"
-    },
-    {
-      "ticker": "CXM",
-      "company": "Sprinklr, Inc.",
-      "form": "8-K",
-      "filed": "2026-12-02",
-      "url": "https://www.sec.gov/Archives/edgar/data/1569345/000156934526000046/cxm-20261201.htm",
-      "score": 2,
-      "signals": [
-        "share repurchase"
-      ],
-      "status": "Awaiting regular-session IEX volume"
-    },
-    {
-      "ticker": "VCIG",
-      "company": "VCI Global Ltd",
-      "form": "6-K",
-      "filed": "2026-12-02",
-      "url": "https://www.sec.gov/Archives/edgar/data/1930510/000121390026126000/ea0314102-6k_vciglobal.htm",
-      "score": 2,
-      "signals": [
-        "strategic partnership"
-      ],
-      "status": "Awaiting regular-session IEX volume"
-    },
-    {
-      "ticker": "LFTO",
-      "company": "Liftoff Mobile, Inc.",
-      "form": "8-K",
-      "filed": "2026-12-02",
-      "url": "https://www.sec.gov/Archives/edgar/data/1850351/000119312526485448/iron-20261130.htm",
-      "score": 2,
-      "signals": [
-        "share repurchase"
-      ],
-      "status": "Awaiting regular-session IEX volume"
-    },
-    {
-      "ticker": "DIOD",
-      "company": "DIODES INC /DEL/",
-      "form": "8-K",
-      "filed": "2026-12-02",
-      "url": "https://www.sec.gov/Archives/edgar/data/29002/000119312526485229/diod-20261202.htm",
-      "score": 2,
-      "signals": [
-        "share repurchase"
-      ],
-      "status": "Awaiting regular-session IEX volume"
-    },
-    {
-      "ticker": "SHC",
-      "company": "Sotera Health Co",
-      "form": "8-K",
-      "filed": "2026-12-02",
-      "url": "https://www.sec.gov/Archives/edgar/data/1822479/000110465926133603/tm2630930d1_8k.htm",
-      "score": 2,
-      "signals": [
-        "share repurchase"
-      ],
-      "status": "Awaiting regular-session IEX volume"
-    },
-    {
-      "ticker": "BUSE",
-      "company": "FIRST BUSEY CORP /NV/",
-      "form": "8-K",
-      "filed": "2026-12-02",
-      "url": "https://www.sec.gov/Archives/edgar/data/314489/000031448926000079/buse-20261202.htm",
-      "score": 2,
-      "signals": [
-        "share repurchase"
-      ],
-      "status": "Awaiting regular-session IEX volume"
-    },
-    {
-      "ticker": "BUSEP",
-      "company": "FIRST BUSEY CORP /NV/",
-      "form": "8-K",
-      "filed": "2026-12-02",
-      "url": "https://www.sec.gov/Archives/edgar/data/314489/000031448926000079/buse-20261202.htm",
-      "score": 2,
-      "signals": [
-        "share repurchase"
-      ],
-      "status": "Awaiting regular-session IEX volume"
+      "status": "Incomplete current IEX volume"
     }
   ]
 }
