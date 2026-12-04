@@ -52,14 +52,15 @@ jobs:
           ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
         run: |
           close_epoch=$(python3 - <<'PY'
-          from datetime import datetime, timezone
+          from datetime import datetime, timedelta, timezone
           from zoneinfo import ZoneInfo
           from exchange_calendars import get_calendar
           now = datetime.now(timezone.utc)
-          date = now.astimezone(ZoneInfo("America/New_York")).date().isoformat()
-          calendar = get_calendar("XNYS")
-          if calendar.is_session(date) and calendar.session_open(date) <= now < calendar.session_close(date):
-              print(int(calendar.session_close(date).timestamp()))
+          date = now.astimezone(ZoneInfo("America/New_York")).date()
+          calendar = get_calendar("XNYS", start=date - timedelta(days=15), end=date + timedelta(days=7))
+          session = date.isoformat()
+          if calendar.is_session(session) and calendar.session_open(session) <= now < calendar.session_close(session):
+              print(int(calendar.session_close(session).timestamp()))
           else:
               print(0)
           PY
