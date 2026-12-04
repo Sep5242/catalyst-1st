@@ -60,12 +60,39 @@ def alert_message(row, sender, recipient, test):
     return message
 
 
+def scan_status_message(snapshot, signals, sender, recipient):
+    scanned = datetime.fromisoformat(snapshot["generated_at"]).astimezone(EASTERN)
+    indexes = snapshot["indexes"]
+    complete = bool(indexes) and all(index["early"]["compared"] > 0 for index in indexes)
+    if signals:
+        result = "SCAN COMPLETE | NO NEW LIVE ALERTS"
+        summary = "The scan found signals, but none qualified for a new email. Signals may have already been sent or aged out."
+    elif complete:
+        result = "SCAN COMPLETE | NO QUALIFYING SETUPS"
+        summary = "Catalyst 1st completed its index scan and found no setups that met the breakout or Buy alert rules among the stocks it evaluated."
+    else:
+        result = "SCAN STATUS | LIMITED MARKET DATA"
+        summary = "The scanner ran, but one or more indexes had no comparable bars. This scan could not fully evaluate breakout setups."
+    message = EmailMessage()
+    message["From"], message["To"] = sender, recipient
+    message["Subject"] = f"Catalyst 1st | {result}"
+    lines = [summary, f"Scan started: {scanned:%b %d, %Y %I:%M %p %Z}", ""]
+    for index in indexes:
+        early = index["early"]
+        lines.append(f"{index['name']}: {early['compared']} of {early['screened']} shortlisted stocks had comparable bars.")
+    lines.extend(["", "Research: https://sep5242.github.io/catalyst-1st/"])
+    message.set_content("\n".join(lines))
+    return message
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--test", action="store_true")
     test = parser.parse_args().test
     state_path = DATA / "index-alert-delivery.json"
     sent = {}
+    last_status_hour = None
+    status_hour = None
     now = datetime.now(EASTERN)
     session = now.date().isoformat()
     if test:
@@ -81,7 +108,9 @@ def main():
             state = json.loads(state_path.read_text())
             if state.get("session_date") == session:
                 sent = state["sent"]
-        rows = collect_signals(snapshot)
+                last_status_hour = state.get("last_status_hour")
+        signals = collect_signals(snapshot)
+        rows = signals
         rows = [row for row in rows if row["status"] not in sent.get(row["ticker"], [])
                 and BUY not in sent.get(row["ticker"], [])]
         fresh_rows = []
@@ -93,8 +122,14 @@ def main():
                 print(f"Skipped live email for {row['ticker']}: signal age {age_seconds:.0f}s.")
         rows = fresh_rows
     if not rows:
-        print("No new index alerts to email.")
-        return
+        scanned = datetime.fromisoformat(snapshot["generated_at"]).astimezone(EASTERN)
+        if scanned.hour * 60 + scanned.minute < 10 * 60 + 6:
+            print("Opening breakout evaluation is still warming up.")
+            return
+        status_hour = scanned.strftime("%Y-%m-%dT%H")
+        if status_hour == last_status_hour:
+            print("A scan status email was already sent this hour.")
+            return
     sender = os.environ["ALERT_SMTP_USERNAME"].strip()
     recipient = os.environ["ALERT_EMAIL_TO"].strip()
     password = os.environ["ALERT_SMTP_PASSWORD"].strip()
@@ -104,6 +139,10 @@ def main():
         with smtplib.SMTP("smtp.mail.me.com", 587, timeout=15) as smtp:
             smtp.starttls(context=ssl.create_default_context())
             smtp.login(sender, password)
+            if status_hour:
+                smtp.send_message(scan_status_message(snapshot, signals, sender, recipient))
+                print("iCloud accepted the index scan status email.")
+                last_status_hour = status_hour
             for row in rows:
                 stages = sent.get(row["ticker"], [])
                 if not test and BUY in stages:
@@ -112,7 +151,11 @@ def main():
                 print(f"iCloud accepted {row['status']} for {row['ticker']}.")
                 if not test:
                     sent.setdefault(row["ticker"], []).append(row["status"])
-                    state_path.write_text(json.dumps({"session_date": session, "sent": sent}, indent=2) + "\n")
+                    state_path.write_text(json.dumps({"session_date": session, "sent": sent,
+                                                      "last_status_hour": last_status_hour}, indent=2) + "\n")
+            if status_hour:
+                state_path.write_text(json.dumps({"session_date": session, "sent": sent,
+                                                  "last_status_hour": last_status_hour}, indent=2) + "\n")
     except smtplib.SMTPResponseException as error:
         raise SystemExit(f"iCloud SMTP returned status {error.smtp_code}.") from None
     except (smtplib.SMTPException, OSError):
