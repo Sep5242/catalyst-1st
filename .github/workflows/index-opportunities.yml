@@ -21,7 +21,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: index-opportunity-monitor
+  group: ${{ inputs.test_index_email && 'index-opportunity-monitor-test' || 'index-opportunity-monitor' }}
   cancel-in-progress: false
 
 jobs:
@@ -31,6 +31,8 @@ jobs:
     timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
+      - name: Install candlestick chart renderer
+        run: python3 -m pip install 'Pillow>=12,<13'
       - name: Send labeled test index alerts
         if: github.event_name == 'workflow_dispatch' && inputs.test_index_email
         env:
