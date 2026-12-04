@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T14:35:10.680085+00:00",
+  "generated_at": "2026-12-04T22:10:48.417447+00:00",
   "source": "SEC EDGAR daily indexes and public submissions API",
   "scope": "Recent 8-K and 6-K filings from SEC-mapped exchange listings, plus watchlist history",
   "index_dates": [
@@ -10,6 +10,21 @@
     "2026-11-27"
   ],
   "filings": [
+    {
+      "ticker": "OXY",
+      "tickers": [
+        "OXY",
+        "OXY-WT"
+      ],
+      "company": "OCCIDENTAL PETROLEUM CORP /DE/",
+      "form": "8-K",
+      "filed": "2026-12-04",
+      "report_date": "2026-12-03",
+      "accession": "0000950157-26-001314",
+      "url": "https://www.sec.gov/Archives/edgar/data/797468/000095015726001314/form8-k.htm",
+      "description": "",
+      "discovery": false
+    },
     {
       "ticker": "SOLS",
       "tickers": [
@@ -2158,6 +2173,20 @@
       "discovery": true
     },
     {
+      "ticker": "RACV",
+      "tickers": [
+        "RACV"
+      ],
+      "company": "Research Alliance Corp V",
+      "form": "8-K",
+      "filed": "2026-12-03",
+      "report_date": "2026-12-01",
+      "accession": "0001193125-26-487156",
+      "url": "https://www.sec.gov/Archives/edgar/data/2137779/000119312526487156/d59242d8k.htm",
+      "description": "8-K",
+      "discovery": true
+    },
+    {
       "ticker": "SFNC",
       "tickers": [
         "SFNC"
@@ -3291,9 +3320,7 @@
         "BIPF-PB",
         "BIPH",
         "BIPI",
-        "BIPJ",
-        "BIP-PA",
-        "BIP-PB"
+        "BIPJ"
       ],
       "company": "Brookfield Infrastructure Partners L.P.",
       "form": "6-K",
@@ -3444,6 +3471,20 @@
       "accession": "0001104659-26-134087",
       "url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926134087/tm2630942d1_8k.htm",
       "description": "FORM 8-K",
+      "discovery": true
+    },
+    {
+      "ticker": "BN",
+      "tickers": [
+        "BN"
+      ],
+      "company": "Brookfield Corp Ltd.",
+      "form": "6-K",
+      "filed": "2026-12-03",
+      "report_date": "2026-12-03",
+      "accession": "0001104659-26-134084",
+      "url": "https://www.sec.gov/Archives/edgar/data/2161815/000110465926134084/tm2630629d2_6k.htm",
+      "description": "FORM 6-K",
       "discovery": true
     },
     {
@@ -5035,8 +5076,9 @@
       "discovery": true
     },
     {
-      "ticker": "SLE",
+      "ticker": "SUPA",
       "tickers": [
+        "SUPA",
         "SLE"
       ],
       "company": "Superplanet, Inc.",
@@ -6091,8 +6133,9 @@
       "discovery": true
     },
     {
-      "ticker": "KCAC-UN",
+      "ticker": "NTH",
       "tickers": [
+        "NTH",
         "KCAC-UN",
         "KCAC-WT",
         "KCA-UN"
@@ -9234,8 +9277,9 @@
       "discovery": true
     },
     {
-      "ticker": "CCHH",
+      "ticker": "FDVS",
       "tickers": [
+        "FDVS",
         "CCHH"
       ],
       "company": "Foodverse Holding Ltd",
@@ -10425,7 +10469,7 @@
       "tickers": [
         "EHGO"
       ],
-      "company": "EShallGo Inc.",
+      "company": "Eshallgo International Inc",
       "form": "6-K",
       "filed": "2026-12-01",
       "report_date": "2026-12-01",
@@ -10733,8 +10777,8 @@
       "ticker": "CHMI",
       "tickers": [
         "CHMI",
-        "CHMI-PB",
-        "CHMI-PA"
+        "CHMI-PA",
+        "CHMI-PB"
       ],
       "company": "Cherry Hill Mortgage Investment Corp",
       "form": "8-K",
@@ -10840,6 +10884,20 @@
       "report_date": "2026-12-01",
       "accession": "0001104659-26-133440",
       "url": "https://www.sec.gov/Archives/edgar/data/1837429/000110465926133440/tm2630907d1_6k.htm",
+      "description": "FORM 6-K",
+      "discovery": true
+    },
+    {
+      "ticker": "BN",
+      "tickers": [
+        "BN"
+      ],
+      "company": "Brookfield Corp Ltd.",
+      "form": "6-K",
+      "filed": "2026-12-01",
+      "report_date": "2026-12-01",
+      "accession": "0001104659-26-133437",
+      "url": "https://www.sec.gov/Archives/edgar/data/2161815/000110465926133437/tm2630629d4_6k.htm",
       "description": "FORM 6-K",
       "discovery": true
     },
@@ -13235,8 +13293,9 @@
       "discovery": true
     },
     {
-      "ticker": "SLE",
+      "ticker": "SUPA",
       "tickers": [
+        "SUPA",
         "SLE"
       ],
       "company": "Superplanet, Inc.",
@@ -15103,9 +15162,7 @@
         "BIPF-PB",
         "BIPH",
         "BIPI",
-        "BIPJ",
-        "BIP-PA",
-        "BIP-PB"
+        "BIPJ"
       ],
       "company": "Brookfield Infrastructure Partners L.P.",
       "form": "6-K",
@@ -19146,21 +19203,6 @@
       "accession": "0001819810-26-000121",
       "url": "https://www.sec.gov/Archives/edgar/data/1819810/000181981026000121/rdw-20260805.htm",
       "description": "8-K",
-      "discovery": false
-    },
-    {
-      "ticker": "OXY",
-      "tickers": [
-        "OXY",
-        "OXY-WT"
-      ],
-      "company": "OCCIDENTAL PETROLEUM CORP /DE/",
-      "form": "10-Q",
-      "filed": "2026-08-05",
-      "report_date": "2026-06-30",
-      "accession": "0001628280-26-053388",
-      "url": "https://www.sec.gov/Archives/edgar/data/797468/000162828026053388/oxy-20260630.htm",
-      "description": "10-Q",
       "discovery": false
     },
     {

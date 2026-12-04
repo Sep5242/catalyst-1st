@@ -1,8 +1,27 @@
 {
-  "generated_at": "2026-12-04T14:47:30.801337+00:00",
+  "generated_at": "2026-12-04T22:19:58.352084+00:00",
   "method": "Rule-based phrase screening; not AI interpretation",
   "disclaimer": "Signals require manual verification in the SEC filing.",
   "filings": [
+    {
+      "ticker": "OXY",
+      "tickers": [
+        "OXY",
+        "OXY-WT"
+      ],
+      "company": "OCCIDENTAL PETROLEUM CORP /DE/",
+      "form": "8-K",
+      "filed": "2026-12-04",
+      "report_date": "2026-12-03",
+      "accession": "0000950157-26-001314",
+      "url": "https://www.sec.gov/Archives/edgar/data/797468/000095015726001314/form8-k.htm",
+      "description": "",
+      "discovery": false,
+      "status": "Analyzed",
+      "signals": [],
+      "score": 0,
+      "classification": "No rule-based signal"
+    },
     {
       "ticker": "SOLS",
       "tickers": [
@@ -2949,6 +2968,35 @@
       "classification": "No rule-based signal"
     },
     {
+      "ticker": "RACV",
+      "tickers": [
+        "RACV"
+      ],
+      "company": "Research Alliance Corp V",
+      "form": "8-K",
+      "filed": "2026-12-03",
+      "report_date": "2026-12-01",
+      "accession": "0001193125-26-487156",
+      "url": "https://www.sec.gov/Archives/edgar/data/2137779/000119312526487156/d59242d8k.htm",
+      "description": "8-K",
+      "discovery": true,
+      "status": "Analyzed",
+      "signals": [
+        {
+          "category": "Negative",
+          "phrase": "public offering",
+          "mentions": 2,
+          "points": -3,
+          "excerpts": [
+            ", the registration statement on form s-1 (file no. 333-299912) (the \u201c registration statement \u201d) relating to the initial public offering (\u201c ipo \u201d) of research alliance corporation v (the \u201c company \u201d) was declared effective by the securities and exchange co",
+            "were issued pursuant to section 4(a)(2) of the securities act of 1933, as amended, as the transaction did not involve a public offering. item 5.02. departure of directors or certain officers; election of directors; appointment of certain officers; compens"
+          ]
+        }
+      ],
+      "score": -3,
+      "classification": "Potential negative"
+    },
+    {
       "ticker": "SFNC",
       "tickers": [
         "SFNC"
@@ -4509,9 +4557,7 @@
         "BIPF-PB",
         "BIPH",
         "BIPI",
-        "BIPJ",
-        "BIP-PA",
-        "BIP-PB"
+        "BIPJ"
       ],
       "company": "Brookfield Infrastructure Partners L.P.",
       "form": "6-K",
@@ -4723,6 +4769,24 @@
         "outlook": "Kroger raised its full-year adjusted net earnings per diluted share guidance and reaffirmed its full-year 2026 identical sales without fuel guidance.",
         "question": "How did operating cash flow compare with the reported result?"
       },
+      "classification": "No rule-based signal"
+    },
+    {
+      "ticker": "BN",
+      "tickers": [
+        "BN"
+      ],
+      "company": "Brookfield Corp Ltd.",
+      "form": "6-K",
+      "filed": "2026-12-03",
+      "report_date": "2026-12-03",
+      "accession": "0001104659-26-134084",
+      "url": "https://www.sec.gov/Archives/edgar/data/2161815/000110465926134084/tm2630629d2_6k.htm",
+      "description": "FORM 6-K",
+      "discovery": true,
+      "status": "Analyzed",
+      "signals": [],
+      "score": 0,
       "classification": "No rule-based signal"
     },
     {
@@ -6928,8 +6992,9 @@
       "classification": "No rule-based signal"
     },
     {
-      "ticker": "SLE",
+      "ticker": "SUPA",
       "tickers": [
+        "SUPA",
         "SLE"
       ],
       "company": "Superplanet, Inc.",
@@ -8315,8 +8380,9 @@
       "classification": "No rule-based signal"
     },
     {
-      "ticker": "KCAC-UN",
+      "ticker": "NTH",
       "tickers": [
+        "NTH",
         "KCAC-UN",
         "KCAC-WT",
         "KCA-UN"
@@ -12557,8 +12623,9 @@
       "classification": "Potential negative"
     },
     {
-      "ticker": "CCHH",
+      "ticker": "FDVS",
       "tickers": [
+        "FDVS",
         "CCHH"
       ],
       "company": "Foodverse Holding Ltd",
@@ -14146,7 +14213,7 @@
       "tickers": [
         "EHGO"
       ],
-      "company": "EShallGo Inc.",
+      "company": "Eshallgo International Inc",
       "form": "6-K",
       "filed": "2026-12-01",
       "report_date": "2026-12-01",
@@ -14542,8 +14609,8 @@
       "ticker": "CHMI",
       "tickers": [
         "CHMI",
-        "CHMI-PB",
-        "CHMI-PA"
+        "CHMI-PA",
+        "CHMI-PB"
       ],
       "company": "Cherry Hill Mortgage Investment Corp",
       "form": "8-K",
@@ -14677,6 +14744,24 @@
       "report_date": "2026-12-01",
       "accession": "0001104659-26-133440",
       "url": "https://www.sec.gov/Archives/edgar/data/1837429/000110465926133440/tm2630907d1_6k.htm",
+      "description": "FORM 6-K",
+      "discovery": true,
+      "status": "Analyzed",
+      "signals": [],
+      "score": 0,
+      "classification": "No rule-based signal"
+    },
+    {
+      "ticker": "BN",
+      "tickers": [
+        "BN"
+      ],
+      "company": "Brookfield Corp Ltd.",
+      "form": "6-K",
+      "filed": "2026-12-01",
+      "report_date": "2026-12-01",
+      "accession": "0001104659-26-133437",
+      "url": "https://www.sec.gov/Archives/edgar/data/2161815/000110465926133437/tm2630629d4_6k.htm",
       "description": "FORM 6-K",
       "discovery": true,
       "status": "Analyzed",
@@ -17921,8 +18006,9 @@
       "classification": "Potential negative"
     },
     {
-      "ticker": "SLE",
+      "ticker": "SUPA",
       "tickers": [
+        "SUPA",
         "SLE"
       ],
       "company": "Superplanet, Inc.",
@@ -20523,9 +20609,7 @@
         "BIPF-PB",
         "BIPH",
         "BIPI",
-        "BIPJ",
-        "BIP-PA",
-        "BIP-PB"
+        "BIPJ"
       ],
       "company": "Brookfield Infrastructure Partners L.P.",
       "form": "6-K",
@@ -26138,36 +26222,6 @@
         "question": "How much of the reported growth came from acquisitions, and how much came from the existing business?"
       },
       "classification": "No rule-based signal"
-    },
-    {
-      "ticker": "OXY",
-      "tickers": [
-        "OXY",
-        "OXY-WT"
-      ],
-      "company": "OCCIDENTAL PETROLEUM CORP /DE/",
-      "form": "10-Q",
-      "filed": "2026-08-05",
-      "report_date": "2026-06-30",
-      "accession": "0001628280-26-053388",
-      "url": "https://www.sec.gov/Archives/edgar/data/797468/000162828026053388/oxy-20260630.htm",
-      "description": "10-Q",
-      "discovery": false,
-      "status": "Analyzed",
-      "signals": [
-        {
-          "category": "Positive",
-          "phrase": "share repurchase",
-          "mentions": 2,
-          "points": 2,
-          "excerpts": [
-            "part i, item 1a of the 2025 form 10-k. item 2. unregistered sales of equity securities and use of proceeds occidental's share repurchase activities for the six months ended june 30, 2026 were as follows: period total number of shares purchased (a) average ",
-            "that are not part of publicly announced plans or programs. (b) represents the value of shares remaining in occidental's share repurchase plan. in february 2023, occidental announced an authorization to repurchase up to $3.0 billion of occidental's shares o"
-          ]
-        }
-      ],
-      "score": 2,
-      "classification": "Potential positive"
     },
     {
       "ticker": "INTC",
