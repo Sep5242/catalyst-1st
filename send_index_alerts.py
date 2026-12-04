@@ -5,8 +5,11 @@ import json
 import os
 import smtplib
 import ssl
-from datetime import datetime
+from datetime import datetime, timedelta
 from email.message import EmailMessage
+from email.utils import make_msgid
+from html import escape
+from io import BytesIO
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -32,7 +35,76 @@ def live_signal_age_seconds(row, now):
     return (now - observed).total_seconds()
 
 
-def alert_message(row, sender, recipient, test):
+def candle_pattern(bars, trigger):
+    candle = bars[-1]
+    prior = bars[-2]
+    span = candle["h"] - candle["l"]
+    if candle["h"] > trigger >= candle["c"]:
+        return "Breakout level rejected"
+    if (prior["o"] > prior["c"] and candle["c"] > candle["o"]
+            and candle["o"] <= prior["c"] and candle["c"] >= prior["o"]):
+        return "Bullish engulfing"
+    if span > 0 and (candle["c"] - candle["o"]) / span >= 0.60 and (candle["h"] - candle["c"]) / span <= 0.20:
+        return "Strong bullish close"
+    return "No clear pattern"
+
+
+def render_candle_chart(row, bars, pattern, test):
+    from PIL import Image, ImageDraw, ImageFont
+
+    width, height = 760, 490
+    chart = Image.new("RGB", (width, height), "#101a2b")
+    draw = ImageDraw.Draw(chart)
+    title = ImageFont.load_default(size=26)
+    label = ImageFont.load_default(size=19)
+    small = ImageFont.load_default(size=16)
+    pale, muted, accent = "#f4f7fb", "#b8c6d9", "#ffd166"
+    source = "Illustrative candles" if test else "IEX data"
+    draw.text((24, 18), f"{row['ticker']}  |  {row['status']}  |  5 min", fill=pale, font=title)
+    draw.text((24, 53), f"{pattern}  |  {source}", fill=muted, font=label)
+    left, right, top, bottom = 68, 601, 96, 315
+    volume_top, volume_bottom = 350, 431
+    trigger = row["trigger"]
+    low = min(trigger, *(bar["l"] for bar in bars))
+    high = max(trigger, *(bar["h"] for bar in bars))
+    pad = max((high - low) * 0.08, 0.0001)
+    low, high = low - pad, high + pad
+    def price_y(price):
+        return round(bottom - (price - low) / (high - low) * (bottom - top))
+
+    step = (right - left) / len(bars)
+    signal_x = round(left + (len(bars) - 0.5) * step)
+    draw.rectangle((signal_x - 28, top, signal_x + 28, volume_bottom), fill="#253347")
+    for index in range(5):
+        price = low + (high - low) * index / 4
+        y = price_y(price)
+        draw.line((left, y, right, y), fill="#40516a")
+        draw.text((right + 9, y), f"{price:.2f}", fill=muted, font=small, anchor="lm")
+    max_volume = max(1, *(bar["v"] for bar in bars))
+    draw.text((left, 328), "Volume (shares)", fill=muted, font=small)
+    for index, bar in enumerate(bars):
+        x = round(left + (index + 0.5) * step)
+        color = "#63d6a1" if bar["c"] >= bar["o"] else "#ff8c89"
+        body_top, body_bottom = sorted((price_y(bar["o"]), price_y(bar["c"])))
+        draw.line((x, price_y(bar["h"]), x, price_y(bar["l"])), fill=color, width=3)
+        draw.rectangle((x - 12, body_top, x + 12, max(body_top + 2, body_bottom)),
+                       fill=color, outline=accent if index == len(bars) - 1 else color, width=2)
+        bar_height = round((volume_bottom - volume_top) * bar["v"] / max_volume)
+        draw.rectangle((x - 12, volume_bottom - bar_height, x + 12, volume_bottom), fill=color)
+        at = datetime.fromisoformat(bar["t"]).astimezone(EASTERN) + timedelta(minutes=5)
+        draw.text((x, 443), f"{at:%H:%M}", fill=muted, font=small, anchor="mt")
+    y = price_y(trigger)
+    for x in range(left, right, 15):
+        draw.line((x, y, min(x + 8, right), y), fill=accent, width=2)
+    draw.text((right + 8, 328), f"Level {trigger:.2f}", fill=accent, font=small)
+    draw.text((signal_x, 467), "Signal", fill=accent, font=small, anchor="mt")
+    draw.text((left, 467), "Bar close times (ET)", fill=muted, font=small)
+    output = BytesIO()
+    chart.save(output, format="PNG", optimize=True)
+    return output.getvalue()
+
+
+def alert_message(row, sender, recipient, test, bars=None):
     message = EmailMessage()
     message["From"], message["To"] = sender, recipient
     stage = "BUY ALERT" if row["status"] == BUY else "BREAKOUT HEADS-UP"
@@ -44,7 +116,7 @@ def alert_message(row, sender, recipient, test):
     observed = datetime.fromisoformat(row["observed_at"]).astimezone(EASTERN)
     detected = datetime.fromisoformat(row["detected_at"]).astimezone(EASTERN)
     lines = [
-        "Historical sample for delivery verification." if test else "Catalyst 1st index scanner signal.",
+        "Illustrative sample chart for delivery verification." if test else "Catalyst 1st index scanner signal.",
         f"Signal bar closed: {observed:%b %d, %Y %I:%M %p %Z}",
         f"Scan started: {detected:%b %d, %Y %I:%M %p %Z}",
         f"Price at signal: {row['price']:.2f} USD | Breakout level: {row['trigger']:.2f} USD",
@@ -56,7 +128,24 @@ def alert_message(row, sender, recipient, test):
     if row.get("filing"):
         lines.append(f"Related SEC filing: {row['filing']['url']}")
     lines.append("Research: https://sep5242.github.io/catalyst-1st/?v=completed-bars")
+    image = None
+    if bars:
+        try:
+            pattern = candle_pattern(bars, row["trigger"])
+            image = render_candle_chart(row, bars, pattern, test)
+            lines.append(f"Signal candle: {pattern}.")
+        except (ImportError, OSError, ValueError, KeyError, TypeError) as error:
+            print(f"Chart unavailable for {row['ticker']}: {type(error).__name__}.")
     message.set_content("\n".join(lines))
+    if image:
+        cid = make_msgid()
+        details = "<br>".join(escape(line) for line in lines)
+        message.add_alternative(
+            f'<html><body><p>{details}</p><img src="cid:{cid[1:-1]}" '
+            'alt="Five-minute candle chart with the signal candle highlighted" '
+            'width="760" style="width:100%;max-width:760px;height:auto"></body></html>', subtype="html")
+        message.get_body(preferencelist=("html",)).add_related(
+            image, maintype="image", subtype="png", cid=cid, filename="signal-candles.png", disposition="inline")
     return message
 
 
@@ -95,11 +184,32 @@ def main():
     status_hour = None
     now = datetime.now(EASTERN)
     session = now.date().isoformat()
+    charts = {}
+    if not test and os.environ.get("RUNNER_TEMP"):
+        chart_path = Path(os.environ["RUNNER_TEMP"]) / "index-alert-candles.json"
+        if chart_path.is_file():
+            try:
+                charts = json.loads(chart_path.read_text())
+            except (OSError, ValueError):
+                print("Could not read signal candles. Sending text alerts.")
     if test:
         sample = {"ticker": "DELL", "price": 292.07, "trigger": 291.945, "relative_volume": 2.56,
                   "shares": 2564, "usual_shares": 1000, "observed_at": "2026-11-25T13:45:00-05:00",
                   "detected_at": "2026-11-25T13:47:00-05:00"}
-        rows = [{**sample, "status": stage} for stage in (BUY, WATCH)]
+        sample_prices = [(291.00, 291.35, 290.95, 291.22), (291.22, 291.58, 291.12, 291.48),
+                         (291.48, 291.60, 291.35, 291.39), (291.39, 291.77, 291.31, 291.70),
+                         (291.70, 291.89, 291.63, 291.80), (291.80, 291.945, 291.49, 291.58)]
+        sample_volumes = [475, 611, 480, 510, 610, 710, 1244]
+        first_bar = datetime.fromisoformat(sample["observed_at"]) - timedelta(minutes=35)
+        for stage, last_close in ((BUY, 292.07), (WATCH, 291.88)):
+            prices = sample_prices + [(291.56, 292.10, 291.52, last_close)]
+            charts[f"DELL|{stage}|{sample['observed_at']}"] = [
+                dict(t=(first_bar + timedelta(minutes=5 * index)).isoformat(),
+                     o=prices_at[0], h=prices_at[1], l=prices_at[2], c=prices_at[3], v=sample_volumes[index])
+                for index, prices_at in enumerate(prices)
+            ]
+        rows = [{**sample, "status": stage, "price": last_close}
+                for stage, last_close in ((BUY, 292.07), (WATCH, 291.88))]
     else:
         snapshot = json.loads((DATA / "index-opportunities.json").read_text())
         if snapshot.get("session_date") != session:
@@ -147,7 +257,8 @@ def main():
                 stages = sent.get(row["ticker"], [])
                 if not test and BUY in stages:
                     continue
-                smtp.send_message(alert_message(row, sender, recipient, test))
+                key = f"{row['ticker']}|{row['status']}|{row['observed_at']}"
+                smtp.send_message(alert_message(row, sender, recipient, test, charts.get(key)))
                 print(f"iCloud accepted {row['status']} for {row['ticker']}.")
                 if not test:
                     sent.setdefault(row["ticker"], []).append(row["status"])
