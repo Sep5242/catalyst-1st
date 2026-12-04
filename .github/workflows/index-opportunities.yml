@@ -2,7 +2,7 @@ name: Index Opportunity Monitor
 
 on:
   schedule:
-    - cron: '43,58 9 * * 1-5'
+    - cron: '37-57/5 9 * * 1-5'
       timezone: America/New_York
     - cron: '2-57/5 10-15 * * 1-5'
       timezone: America/New_York
