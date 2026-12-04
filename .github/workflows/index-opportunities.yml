@@ -58,11 +58,12 @@ jobs:
           now = datetime.now(timezone.utc)
           date = now.astimezone(ZoneInfo("America/New_York")).date()
           calendar = get_calendar("XNYS", start=date - timedelta(days=15), end=date + timedelta(days=7))
-          session = date.isoformat()
-          if calendar.is_session(session) and calendar.session_open(session) <= now < calendar.session_close(session):
-              print(int(calendar.session_close(session).timestamp()))
-          else:
-              print(0)
+          close = 0
+          for row in calendar.schedule.itertuples():
+              if row.Index.date() == date and row.open.to_pydatetime() <= now < row.close.to_pydatetime():
+                  close = int(row.close.timestamp())
+                  break
+          print(close)
           PY
           )
           if [ "$close_epoch" -eq 0 ]; then
