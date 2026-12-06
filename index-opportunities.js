@@ -3,6 +3,23 @@ const indexStatus = document.getElementById('index-scan-status');
 const indexCards = document.getElementById('index-scan-cards');
 let indexScan;
 
+function renderDailyTrend(row, card) {
+  const trend = row.daily_trend;
+  const averages = trend && Object.entries(trend.sma);
+  if (!averages || !averages.length) {
+    node('p', 'Daily moving averages unavailable.', card).className = 'small';
+    return;
+  }
+  const values = averages.map(([days, value]) => days + '-day ' + sharePrice.format(value));
+  node('p', 'Daily SMA · ' + values.join(' · '), card);
+  const pairs = Object.entries(trend.pairs).map(([pair, state]) => {
+    if (state.crossover === 'bullish' && pair === '50/200') return pair + ' golden cross';
+    if (state.crossover) return pair + ' ' + state.crossover + ' cross';
+    return pair + ' ' + state.position;
+  });
+  node('p', [...pairs, 'Through ' + trend.as_of + ' · ' + trend.feed].join(' · '), card).className = 'small';
+}
+
 function renderEarlyBreakouts(index) {
   node('h3', 'Early Breakouts', indexCards);
   const early = index.early;
@@ -35,6 +52,7 @@ function renderEarlyBreakouts(index) {
         + ' · Scan started ' + easternTime.format(new Date(signal.detected_at));
       node('p', timing + (signal.caught_up ? ' · Earlier bar found on this scan' : ''), card);
     }
+    renderDailyTrend(signal, card);
     if (!signal.filing) continue;
     const filing = new URL(signal.filing.url);
     if (filing.protocol === 'https:' && ['www.sec.gov', 'sec.gov'].includes(filing.hostname)) {
@@ -64,6 +82,7 @@ function renderIndexScan() {
     node('h3', mover.ticker + ' · +' + mover.gain_pct.toFixed(2) + '%', card);
     node('p', sharePrice.format(mover.price) + ' · ' + shareCount.format(mover.iex_shares)
       + ' IEX shares · ' + sharePrice.format(mover.iex_dollar_volume) + ' estimated IEX dollar volume', card);
+    renderDailyTrend(mover, card);
     if (!mover.filing) {
       node('p', 'No recent filing matched in the SEC scan.', card);
       continue;
