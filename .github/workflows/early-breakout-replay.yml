@@ -102,6 +102,7 @@ jobs:
           cutoff = opened + 7 * step
           comparable_count = signal_count = 0
           first_buy = first_scheduled_buy = first_heads_up = first_tight_setup = None
+          first_buy_levels = None
           while cutoff <= closed:
               signal, comparable = breakout_signal(bars, opened, cutoff, sessions, prior_close)
               comparable_count += comparable
@@ -111,7 +112,9 @@ jobs:
                   if signal['status'] == 'Building toward breakout':
                       first_heads_up = first_heads_up or cutoff
                   if signal['status'] == 'Buy alert':
-                      first_buy = first_buy or cutoff
+                      if first_buy is None:
+                          first_buy = cutoff
+                          first_buy_levels = signal.get('levels')
                       if scheduled:
                           first_scheduled_buy = first_scheduled_buy or cutoff
               if comparable or (cutoff.hour == 10 and cutoff.minute <= 30):
@@ -140,6 +143,14 @@ jobs:
               cutoff += step
           print(f'Comparable bars: {comparable_count}; signals: {signal_count}')
           print(f'First scanner heads-up: {first_heads_up}; first experimental heads-up: {first_tight_setup}')
+          if first_buy_levels:
+              print('Estimated structural levels at first Buy candidate:', json.dumps(first_buy_levels))
+              if first_buy_levels['target'] is not None:
+                  risk_stop, target = first_buy_levels['stop'], first_buy_levels['target']
+                  estimated_ceiling = entry_ceiling(risk_stop, target, 0)
+                  signal_price = bars[first_buy - step]['c']
+                  print(f'First Buy candidate at ${signal_price:.4f} | gross 2:1 maximum entry '
+                        f'${estimated_ceiling:.4f} | {review_price(signal_price, risk_stop, estimated_ceiling)}.')
           checkpoints = [('Experimental heads-up', first_tight_setup),
                          ('Scanner heads-up', first_heads_up), ('Scanner Buy', first_buy)]
           for label, key in [('Gmail receipt', 'INBOX_TIME'), ('Chart review', 'REVIEW_TIME')]:
