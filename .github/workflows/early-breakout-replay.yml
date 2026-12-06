@@ -12,6 +12,23 @@ on:
         default: '2026-11-24'
         required: true
 
+      stop:
+        description: Structural stop known at the time (optional, requires target)
+        required: false
+      target:
+        description: First realistic target known at the time (optional, requires stop)
+        required: false
+      cost:
+        description: Estimated round-trip trading cost per share
+        default: '0'
+        required: false
+      inbox_time:
+        description: Gmail receipt in Eastern time (optional, HH:MM:SS)
+        required: false
+      review_time:
+        description: First chart review in Eastern time (optional, HH:MM:SS)
+        required: false
+
 permissions:
   contents: read
 
@@ -24,6 +41,11 @@ jobs:
       - run: python3 -m pip install exchange-calendars==4.11.3
       - name: Replay completed 5-minute bars
         env:
+          STOP: ${{ inputs.stop }}
+          TARGET: ${{ inputs.target }}
+          COST: ${{ inputs.cost }}
+          INBOX_TIME: ${{ inputs.inbox_time }}
+          REVIEW_TIME: ${{ inputs.review_time }}
           TICKER: ${{ inputs.ticker }}
           SESSION: ${{ inputs.session }}
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
@@ -33,9 +55,12 @@ jobs:
           import json
           import os
           import re
-          from datetime import date, timedelta
+          from datetime import date, datetime, time, timedelta
           from urllib.parse import urlencode
           from scan_index_opportunities import EASTERN, breakout_signal, download, early_bars, get_calendar
+
+          from daily_trend import daily_trends
+          from evaluate_breakout import entry_ceiling, review_price
 
           ticker = os.environ['TICKER'].strip().upper()
           if not re.fullmatch(r'[A-Z][A-Z0-9.]{0,11}', ticker):
@@ -51,6 +76,18 @@ jobs:
               raise SystemExit('No regular trading session on this date.')
           previous_open, previous_close = sessions[-2]
           headers = {name: os.environ[name.replace('-', '_')] for name in ('APCA-API-KEY-ID', 'APCA-API-SECRET-KEY')}
+          stop_text, target_text = os.environ['STOP'], os.environ['TARGET']
+          if bool(stop_text) != bool(target_text):
+              raise SystemExit('Provide both stop and target, or leave both blank.')
+          stop = float(stop_text) if stop_text else None
+          ceiling = entry_ceiling(stop, float(target_text), float(os.environ['COST'] or '0')) if stop is not None else None
+          if ceiling is not None:
+              print(f'2:1 maximum entry {ceiling:.4f} using supplied stop, target and cost.')
+          try:
+              trend = daily_trends([ticker], previous_open.date(), download, EASTERN).get(ticker)
+              print('Daily SMA setup at start of session:', json.dumps(trend))
+          except OSError as error:
+              print(f'Daily trend unavailable: {error}')
           params = urlencode({'symbols': ticker, 'start': previous_open.date().isoformat(),
                               'end': previous_close.isoformat(), 'timeframe': '1Day', 'feed': 'iex', 'adjustment': 'raw'})
           daily = json.loads(download('https://data.alpaca.markets/v2/stocks/bars?' + params, headers))
@@ -64,18 +101,20 @@ jobs:
           step = timedelta(minutes=5)
           cutoff = opened + 7 * step
           comparable_count = signal_count = 0
-          first_buy = first_scheduled_buy = None
+          first_buy = first_scheduled_buy = first_heads_up = first_tight_setup = None
           while cutoff <= closed:
               signal, comparable = breakout_signal(bars, opened, cutoff, sessions, prior_close)
               comparable_count += comparable
               scheduled = cutoff.minute % 15 == 10 and cutoff + timedelta(minutes=3) < closed
               if signal:
                   signal_count += 1
+                  if signal['status'] == 'Building toward breakout':
+                      first_heads_up = first_heads_up or cutoff
                   if signal['status'] == 'Buy alert':
                       first_buy = first_buy or cutoff
                       if scheduled:
                           first_scheduled_buy = first_scheduled_buy or cutoff
-              if signal or (cutoff.hour == 10 and cutoff.minute <= 30):
+              if comparable or (cutoff.hour == 10 and cutoff.minute <= 30):
                   recent = [bars.get(cutoff - n * step) for n in (3, 2, 1)]
                   prior_range = [bars.get(cutoff - n * step) for n in range(7, 1, -1)]
                   last = recent[-1]
@@ -88,10 +127,36 @@ jobs:
                           baseline.append(sum(bar['v'] for bar in past))
                   average = sum(baseline) / len(baseline) if baseline else 0
                   ratio = sum(bar['v'] for bar in recent) / average if all(recent) and average else None
+                  if comparable and all(prior_range) and last and level:
+                      width = (level - min(bar['l'] for bar in prior_range)) / level
+                      if (width <= 0.01 and level * 0.995 <= last['c'] <= level
+                              and ratio is not None and ratio >= 1.10 and recent[-1]['v'] > recent[0]['v']):
+                          if first_tight_setup is None:
+                              first_tight_setup = cutoff
+                              print(f'{cutoff:%H:%M} | Experimental tight-base heads-up | close {last["c"]:.2f}')
                   status = signal['status'] if signal else ('No signal' if comparable else 'Insufficient bars')
                   close = f"{last['c']:.2f}" if last else '-'
                   print(f'{cutoff:%H:%M} | close {close} | range high {level} | RVOL {round(ratio, 3) if ratio is not None else "-"} | {status} | scheduled={scheduled}')
               cutoff += step
           print(f'Comparable bars: {comparable_count}; signals: {signal_count}')
+          print(f'First scanner heads-up: {first_heads_up}; first experimental heads-up: {first_tight_setup}')
+          checkpoints = [('Experimental heads-up', first_tight_setup),
+                         ('Scanner heads-up', first_heads_up), ('Scanner Buy', first_buy)]
+          for label, key in [('Gmail receipt', 'INBOX_TIME'), ('Chart review', 'REVIEW_TIME')]:
+              if os.environ[key]:
+                  at = datetime.combine(day, time.fromisoformat(os.environ[key]), EASTERN)
+                  if not opened <= at <= closed:
+                      raise SystemExit(f'{label} must be within the regular session.')
+                  checkpoints.append((label, at))
+          for label, at in checkpoints:
+              if at is None:
+                  print(f'{label}: no qualifying bar.')
+                  continue
+              slot = min(at.replace(minute=at.minute // 5 * 5, second=0, microsecond=0), closed)
+              bar = bars.get(slot - step)
+              price = bar['c'] if bar else None
+              verdict = review_price(price, stop, ceiling) if ceiling is not None else 'No stop/target supplied'
+              print(f'{label} {at:%H:%M:%S} | completed IEX bar close {price} | {verdict}')
+          print('Completed-bar closes are pricing proxies. They do not establish executable bids or asks.')
           print(f'First buy alert: {first_buy}; first on a scheduled slot: {first_scheduled_buy}')
           PY

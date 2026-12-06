@@ -7,12 +7,14 @@ import re
 from statistics import mean
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 from exchange_calendars import get_calendar
+
+from daily_trend import daily_trends
 
 DATA = Path(__file__).resolve().parent / "data"
 EASTERN = ZoneInfo("America/New_York")
@@ -263,6 +265,19 @@ def main():
                 "covered": len(symbols & covered), "qualified": len(ranked), "movers": ranked[:8], "early": early[name]}
         indexes.append(item)
         print(f"{name}: {item['covered']}/{item['symbols']} fresh IEX snapshots, {item['qualified']} movers.")
+    trend_date = sessions[-2][0].date()
+    research_rows = [row for index in indexes for row in index["early"]["signals"] + index["movers"]]
+    trends = previous.get("daily_trends", {}) if previous.get("trend_date") == trend_date.isoformat() else {}
+    missing = sorted({row["ticker"] for row in research_rows} - trends.keys())
+    try:
+        if missing:
+            trends.update(daily_trends(missing, trend_date, download, EASTERN))
+            for ticker in missing:
+                trends.setdefault(ticker, None)
+    except (URLError, TimeoutError, ValueError) as error:
+        print(f"Daily trend data unavailable this cycle: {error}")
+    for row in research_rows:
+        row["daily_trend"] = trends.get(row["ticker"])
     charts = {}
     for index in indexes:
         for row in index["early"].get("email_candidates", index["early"]["signals"]):
@@ -275,6 +290,7 @@ def main():
         "generated_at": now.isoformat(), "unique_symbols": len(universe), "indexes": indexes,
         "session_date": now.date().isoformat(), "early_history": history,
         "early_checked_through": checked_through,
+        "trend_date": trend_date.isoformat(), "daily_trends": trends,
     }, indent=2) + "\n")
 
 
