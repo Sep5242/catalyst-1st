@@ -7,6 +7,7 @@ import re
 from statistics import mean
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from math import floor
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -134,6 +135,27 @@ def early_bars(tickers, start, cutoff):
     return bars
 
 
+def breakout_levels(bars, sessions, cutoff, recent):
+    """Use completed regular-session candles to estimate stop and resistance."""
+    step = timedelta(minutes=5)
+    stop = floor(min(bar["l"] for bar in recent[-3:]) * 100) / 100
+    price = recent[-1]["c"]
+    resistance = []
+    for opened, closed in sessions:
+        end = min(closed, cutoff - step)
+        highs = {at: bar["h"] for at, bar in bars.items() if opened <= at < end}
+        for at, high in highs.items():
+            before, after = highs.get(at - step), highs.get(at + step)
+            if high > price and before is not None and after is not None and high > before and high >= after:
+                resistance.append(high)
+        if closed < cutoff and highs:
+            high = max(highs.values())
+            if high > price:
+                resistance.append(high)
+    target = floor(min(resistance) * 100) / 100 if resistance else None
+    return {"stop": stop, "target": target if target and target > price else None}
+
+
 def breakout_signal(bars, current_open, cutoff, sessions, prior_close):
     interval = timedelta(minutes=5)
     range_times = [cutoff - n * interval for n in range(7, 0, -1)]
@@ -164,7 +186,8 @@ def breakout_signal(bars, current_open, cutoff, sessions, prior_close):
         status = "Building toward breakout"
     else:
         return None, True
-    return {"status": status, "price": close, "gain_pct": round(gain, 2),
+    levels = breakout_levels(bars, sessions, cutoff, recent) if status == "Buy alert" else None
+    return {"status": status, "levels": levels, "price": close, "gain_pct": round(gain, 2),
             "trigger": trigger, "relative_volume": round(ratio, 3), "shares": shares,
             "usual_shares": round(baseline), "observed_at": cutoff.isoformat(),
             "chart_bars": [{key: bar[key] for key in ("t", "o", "h", "l", "c", "v")}

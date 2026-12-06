@@ -11,12 +11,19 @@ from email.utils import make_msgid
 from html import escape
 from io import BytesIO
 from pathlib import Path
+from math import floor, isfinite
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
+
+from evaluate_breakout import entry_ceiling
 
 DATA = Path(__file__).resolve().parent / "data"
 EASTERN = ZoneInfo("America/New_York")
 BUY = "Buy alert"
 WATCH = "Building toward breakout"
+PULLBACK = "Watch for pullback"
+MAX_QUOTE_AGE_SECONDS = 60
 MAX_LIVE_SIGNAL_AGE_SECONDS = 10 * 60
 
 
@@ -104,10 +111,55 @@ def render_candle_chart(row, bars, pattern, test):
     return output.getvalue()
 
 
+def latest_quotes(tickers):
+    if not tickers:
+        return {}
+    try:
+        headers = {name: os.environ[name.replace("-", "_")]
+                   for name in ("APCA-API-KEY-ID", "APCA-API-SECRET-KEY")}
+        params = urlencode({"symbols": ",".join(sorted(tickers)), "feed": "iex"})
+        request = Request("https://data.alpaca.markets/v2/stocks/quotes/latest?" + params, headers=headers)
+        with urlopen(request, timeout=8) as response:
+            return json.load(response).get("quotes") or {}
+    except (OSError, ValueError, KeyError):
+        print("IEX quotes unavailable. Sending qualifying breakout candidates as Watch.")
+        return {}
+
+
+def assess_buy(row, quote, now):
+    def watch(reason, **details):
+        return {**row, **details, "status": PULLBACK, "watch_reason": reason}
+
+    levels = row.get("levels") or {}
+    stop, target = levels.get("stop"), levels.get("target")
+    if stop is None or target is None:
+        return watch("The scanner could not establish a structural stop and nearby resistance target.")
+    try:
+        entry, bid = quote["ap"], quote["bp"]
+        quote_at = datetime.fromisoformat(quote["t"])
+        age = (now - quote_at).total_seconds()
+        if not (0 <= age <= MAX_QUOTE_AGE_SECONDS and 0 < bid <= entry
+                and isfinite(entry) and quote["as"] > 0):
+            raise ValueError("Invalid quote")
+    except (KeyError, TypeError, ValueError):
+        return watch("A fresh IEX bid and ask were unavailable.")
+    if bid < row["trigger"] or entry <= stop:
+        return watch("The quote is back below the breakout level.")
+    cost = entry - bid
+    try:
+        ceiling = floor(entry_ceiling(stop, target, cost) * 100) / 100
+    except ValueError:
+        return watch("The stop, target and quoted spread leave insufficient reward to risk.")
+    if entry > ceiling:
+        return watch("The IEX ask is above the 2:1 maximum entry.", max_entry=ceiling)
+    return {**row, "entry": entry, "max_entry": ceiling, "quote_at": quote_at.isoformat(),
+            "reward_risk": (target - entry - cost) / (entry - stop + cost)}
+
+
 def alert_message(row, sender, recipient, test, bars=None):
     message = EmailMessage()
     message["From"], message["To"] = sender, recipient
-    stage = "BUY ALERT" if row["status"] == BUY else "BREAKOUT HEADS-UP"
+    stage = {BUY: "BUY ALERT", WATCH: "BREAKOUT HEADS-UP", PULLBACK: "WATCH FOR PULLBACK"}[row["status"]]
     tag = "TEST ONLY | " if test else ""
     message["Subject"] = f"Catalyst 1st | {tag}INDEX {stage} | {row['ticker']}"
     if row["status"] == BUY:
@@ -123,6 +175,22 @@ def alert_message(row, sender, recipient, test, bars=None):
         f"15-minute IEX volume: {row['relative_volume']:.2f}x usual "
         f"({row['shares']:,} shares vs. {row['usual_shares']:,} usual)",
     ]
+    if row["status"] == BUY:
+        levels = row["levels"]
+        lines[1:1] = [
+            f"Entry: ${row['entry']:.4f}".rstrip("0").rstrip("."),
+            f"Stop: ${levels['stop']:.2f} (recent five-minute candle lows)",
+            f"Target: ${levels['target']:.2f} (first identified resistance)",
+            f"Maximum entry: ${row['max_entry']:.2f} | Reward/risk: {row['reward_risk']:.2f}:1",
+            "Entry uses the IEX ask. Reward/risk allows one quoted spread for trading costs.",
+        ]
+        if row.get("quote_at"):
+            quote_at = datetime.fromisoformat(row["quote_at"]).astimezone(EASTERN)
+            lines.insert(5, f"IEX quote checked at {quote_at:%I:%M:%S %p %Z}.")
+    if row.get("watch_reason"):
+        lines.append(row["watch_reason"])
+        if "max_entry" in row:
+            lines.append(f"Maximum entry for 2:1: ${row['max_entry']:.2f}.")
     if row.get("caught_up"):
         lines.append("This signal was found while catching up on an earlier bar.")
     if row.get("filing"):
@@ -210,6 +278,8 @@ def main():
             ]
         rows = [{**sample, "status": stage, "price": last_close}
                 for stage, last_close in ((BUY, 292.07), (WATCH, 291.88))]
+        rows[0].update(entry=292.07, levels={"stop": 291.49, "target": 294.00},
+                       max_entry=292.31, reward_risk=(294.00 - 292.07 - 0.01) / (292.07 - 291.49 + 0.01))
     else:
         snapshot = json.loads((DATA / "index-opportunities.json").read_text())
         if snapshot.get("session_date") != session:
@@ -258,6 +328,13 @@ def main():
                 if not test and BUY in stages:
                     continue
                 key = f"{row['ticker']}|{row['status']}|{row['observed_at']}"
+                if not test and row["status"] == BUY:
+                    if live_signal_age_seconds(row, datetime.now(EASTERN)) > MAX_LIVE_SIGNAL_AGE_SECONDS:
+                        continue
+                    quotes = latest_quotes({row["ticker"]})
+                    row = assess_buy(row, quotes.get(row["ticker"], {}), datetime.now(EASTERN))
+                    if row["status"] in stages:
+                        continue
                 smtp.send_message(alert_message(row, sender, recipient, test, charts.get(key)))
                 print(f"iCloud accepted {row['status']} for {row['ticker']}.")
                 if not test:
