@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T15:57:01.491604-05:00",
+  "generated_at": "2026-12-07T15:57:50.183794-05:00",
   "unique_symbols": 2472,
   "indexes": [
     {
@@ -7,7 +7,7 @@
       "source": "IVV",
       "symbols": 506,
       "covered": 503,
-      "qualified": 17,
+      "qualified": 18,
       "movers": [
         {
           "ticker": "COIN",
@@ -505,14 +505,14 @@
         },
         {
           "ticker": "SHOP",
-          "price": 147.105,
-          "gain_pct": 3.86,
+          "price": 147.155,
+          "gain_pct": 3.89,
           "prior_close": 141.64,
-          "near_high": 0.9421956062255812,
-          "iex_shares": 723625,
-          "iex_dollar_volume": 109613610,
-          "bar_at": "2026-12-07T15:56:00-05:00",
-          "prior_session_volume_pct": 243.0,
+          "near_high": 0.94251585217447,
+          "iex_shares": 731090,
+          "iex_dollar_volume": 110709362,
+          "bar_at": "2026-12-07T15:57:00-05:00",
+          "prior_session_volume_pct": 245.5,
           "filing": {
             "form": "8-K",
             "date": "2026-12-01",
@@ -794,8 +794,8 @@
       "name": "Russell 2000",
       "source": "IWM",
       "symbols": 1951,
-      "covered": 1748,
-      "qualified": 110,
+      "covered": 1746,
+      "qualified": 111,
       "movers": [
         {
           "ticker": "CD",
@@ -978,6 +978,41 @@
           }
         },
         {
+          "ticker": "USNA",
+          "price": 15.04,
+          "gain_pct": 9.9,
+          "prior_close": 13.685,
+          "near_high": 1.0,
+          "iex_shares": 12551,
+          "iex_dollar_volume": 185302,
+          "bar_at": "2026-12-07T15:57:00-05:00",
+          "prior_session_volume_pct": 58.0,
+          "filing": null,
+          "daily_trend": {
+            "as_of": "2026-12-04",
+            "feed": "SIP",
+            "sma": {
+              "20": 13.1125,
+              "50": 14.0334,
+              "200": 17.1419
+            },
+            "pairs": {
+              "20/50": {
+                "position": "below",
+                "crossover": null
+              },
+              "20/200": {
+                "position": "below",
+                "crossover": null
+              },
+              "50/200": {
+                "position": "below",
+                "crossover": null
+              }
+            }
+          }
+        },
+        {
           "ticker": "IDT",
           "price": 80.47,
           "gain_pct": 9.86,
@@ -1018,23 +1053,23 @@
           }
         },
         {
-          "ticker": "USNA",
-          "price": 15.02,
-          "gain_pct": 9.76,
-          "prior_close": 13.685,
-          "near_high": 1.0,
-          "iex_shares": 12363,
-          "iex_dollar_volume": 182461,
+          "ticker": "QDEL",
+          "price": 9.655,
+          "gain_pct": 8.12,
+          "prior_close": 8.93,
+          "near_high": 0.9948480164863471,
+          "iex_shares": 276772,
+          "iex_dollar_volume": 2531145,
           "bar_at": "2026-12-07T15:56:00-05:00",
-          "prior_session_volume_pct": 57.1,
+          "prior_session_volume_pct": 297.0,
           "filing": null,
           "daily_trend": {
             "as_of": "2026-12-04",
             "feed": "SIP",
             "sma": {
-              "20": 13.1125,
-              "50": 14.0334,
-              "200": 17.1419
+              "20": 9.5947,
+              "50": 11.5758,
+              "200": 14.1197
             },
             "pairs": {
               "20/50": {
@@ -1047,41 +1082,6 @@
               },
               "50/200": {
                 "position": "below",
-                "crossover": null
-              }
-            }
-          }
-        },
-        {
-          "ticker": "SVIA",
-          "price": 1.735,
-          "gain_pct": 8.44,
-          "prior_close": 1.6,
-          "near_high": 0.9638888888888889,
-          "iex_shares": 76759,
-          "iex_dollar_volume": 130975,
-          "bar_at": "2026-12-07T15:56:00-05:00",
-          "prior_session_volume_pct": 132.7,
-          "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-04",
-            "feed": "SIP",
-            "sma": {
-              "20": 2.3378,
-              "50": 3.1394,
-              "200": 2.395
-            },
-            "pairs": {
-              "20/50": {
-                "position": "below",
-                "crossover": null
-              },
-              "20/200": {
-                "position": "below",
-                "crossover": "bearish"
-              },
-              "50/200": {
-                "position": "above",
                 "crossover": null
               }
             }
