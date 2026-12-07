@@ -290,7 +290,12 @@ def main():
                 sent = state["sent"]
                 last_status_hour = state.get("last_status_hour")
         signals = collect_signals(snapshot)
-        rows = signals
+        rows = [row for row in signals if row["status"] == BUY]
+        for row in signals:
+            print(
+                f"Index trial: {row['ticker']} {row['status']} at {row['observed_at']}; "
+                f"price ${row['price']:.2f}; relative volume {row['relative_volume']:.3f}x."
+            )
         rows = [row for row in rows if row["status"] not in sent.get(row["ticker"], [])
                 and BUY not in sent.get(row["ticker"], [])]
         fresh_rows = []
@@ -333,6 +338,9 @@ def main():
                         continue
                     quotes = latest_quotes({row["ticker"]})
                     row = assess_buy(row, quotes.get(row["ticker"], {}), datetime.now(EASTERN))
+                    if row["status"] != BUY:
+                        print(f"Skipped Buy email for {row['ticker']}: {row['watch_reason']}")
+                        continue
                     if row["status"] in stages:
                         continue
                 smtp.send_message(alert_message(row, sender, recipient, test, charts.get(key)))
