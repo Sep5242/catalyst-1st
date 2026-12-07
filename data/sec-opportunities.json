@@ -1,8 +1,58 @@
 {
-  "generated_at": "2026-12-04T16:44:22.550509-05:00",
-  "sec_feed_at": "2026-12-04T14:47:30.801337+00:00",
-  "volume_through": null,
+  "generated_at": "2026-12-07T10:43:46.411336-05:00",
+  "sec_feed_at": "2026-12-07T14:51:26.803625+00:00",
+  "volume_through": "2026-12-07T10:40:00-05:00",
   "candidates": [
+    {
+      "ticker": "ZENA",
+      "company": "ZenaTech, Inc.",
+      "form": "6-K",
+      "filed": "2026-12-04",
+      "url": "https://www.sec.gov/Archives/edgar/data/1997403/000137647426000745/zt_6k.htm",
+      "score": 2,
+      "signals": [
+        "share repurchase"
+      ],
+      "status": "Incomplete current IEX volume"
+    },
+    {
+      "ticker": "MORN",
+      "company": "Morningstar, Inc.",
+      "form": "8-K",
+      "filed": "2026-12-04",
+      "url": "https://www.sec.gov/Archives/edgar/data/1289419/000128941926000060/morn-20261204.htm",
+      "score": 2,
+      "signals": [
+        "share repurchase"
+      ],
+      "status": "Incomplete current IEX volume"
+    },
+    {
+      "ticker": "TKC",
+      "company": "TURKCELL ILETISIM HIZMETLERI A S",
+      "form": "6-K",
+      "filed": "2026-12-04",
+      "url": "https://www.sec.gov/Archives/edgar/data/1071321/000110465926134772/tm2630782d4_6k.htm",
+      "score": 2,
+      "signals": [
+        "strategic partnership"
+      ],
+      "status": "Incomplete current IEX volume"
+    },
+    {
+      "ticker": "FFIV",
+      "company": "F5, INC.",
+      "form": "8-K",
+      "filed": "2026-12-04",
+      "url": "https://www.sec.gov/Archives/edgar/data/1048695/000104869526000080/ffiv-20261203.htm",
+      "score": 2,
+      "signals": [
+        "share repurchase"
+      ],
+      "price": 402.52,
+      "shares": 48962,
+      "status": "Insufficient historical IEX volume"
+    },
     {
       "ticker": "SOLS",
       "company": "Solstice Advanced Materials Inc.",
@@ -13,7 +63,7 @@
       "signals": [
         "share repurchase"
       ],
-      "status": "Awaiting regular-session IEX volume"
+      "status": "Incomplete current IEX volume"
     },
     {
       "ticker": "IX",
@@ -25,7 +75,7 @@
       "signals": [
         "share repurchase"
       ],
-      "status": "Awaiting regular-session IEX volume"
+      "status": "Incomplete current IEX volume"
     },
     {
       "ticker": "IRS",
@@ -37,7 +87,7 @@
       "signals": [
         "share repurchase"
       ],
-      "status": "Awaiting regular-session IEX volume"
+      "status": "Incomplete current IEX volume"
     },
     {
       "ticker": "ALG",
@@ -49,55 +99,7 @@
       "signals": [
         "share repurchase"
       ],
-      "status": "Awaiting regular-session IEX volume"
-    },
-    {
-      "ticker": "IDXX",
-      "company": "IDEXX LABORATORIES INC /DE",
-      "form": "8-K",
-      "filed": "2026-12-03",
-      "url": "https://www.sec.gov/Archives/edgar/data/874716/000087471626000154/idxx-20261203.htm",
-      "score": 2,
-      "signals": [
-        "share repurchase"
-      ],
-      "status": "Awaiting regular-session IEX volume"
-    },
-    {
-      "ticker": "HAL",
-      "company": "HALLIBURTON CO",
-      "form": "8-K",
-      "filed": "2026-12-03",
-      "url": "https://www.sec.gov/Archives/edgar/data/45012/000004501226000080/hal-20261202.htm",
-      "score": 2,
-      "signals": [
-        "share repurchase"
-      ],
-      "status": "Awaiting regular-session IEX volume"
-    },
-    {
-      "ticker": "HRB",
-      "company": "H&R BLOCK INC",
-      "form": "8-K",
-      "filed": "2026-12-03",
-      "url": "https://www.sec.gov/Archives/edgar/data/12659/000001265926000049/hrb-20261203.htm",
-      "score": 2,
-      "signals": [
-        "share repurchase"
-      ],
-      "status": "Awaiting regular-session IEX volume"
-    },
-    {
-      "ticker": "SIGA",
-      "company": "SIGA TECHNOLOGIES INC",
-      "form": "8-K",
-      "filed": "2026-12-02",
-      "url": "https://www.sec.gov/Archives/edgar/data/1010086/000114036126046463/ef20086917_8k.htm",
-      "score": 3,
-      "signals": [
-        "contract award"
-      ],
-      "status": "Awaiting regular-session IEX volume"
+      "status": "Incomplete current IEX volume"
     }
   ]
 }
