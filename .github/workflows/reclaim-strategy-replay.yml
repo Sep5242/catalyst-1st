@@ -1,0 +1,148 @@
+name: Reclaim Strategy Replay
+
+on:
+  workflow_dispatch:
+    inputs:
+      session:
+        description: Completed U.S. session (YYYY-MM-DD)
+        required: true
+        default: '2026-12-07'
+      tickers:
+        description: Comma-separated symbols (maximum 12)
+        required: true
+        default: NVDA,BAC,OXY,CCJ
+      cost:
+        description: Estimated round-trip cost per share (USD)
+        required: true
+        default: '0.02'
+      catalyst_at:
+        description: Optional verified catalyst timestamp with UTC offset (one symbol)
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install exchange-calendars==4.11.3
+      - name: Compare breakout and VWAP reclaim
+        env:
+          SESSION: ${{ inputs.session }}
+          TICKERS: ${{ inputs.tickers }}
+          COST: ${{ inputs.cost }}
+          CATALYST_AT: ${{ inputs.catalyst_at }}
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          from collections import Counter
+          from datetime import date, datetime, timedelta
+          from math import isfinite
+          from statistics import mean
+
+          from scan_index_opportunities import EASTERN, breakout_levels, breakout_signal, early_bars, get_calendar
+
+          day = date.fromisoformat(os.environ['SESSION'])
+          tickers = sorted(set(symbol.strip().upper() for symbol in os.environ['TICKERS'].split(',')))
+          cost = float(os.environ['COST'])
+          if not 1 <= len(tickers) <= 12 or any(not re.fullmatch(r'[A-Z][A-Z0-9.]{0,11}', s) for s in tickers):
+              raise SystemExit('Enter one to twelve valid stock symbols.')
+          if not isfinite(cost) or cost < 0:
+              raise SystemExit('Cost must be finite and nonnegative.')
+          calendar = get_calendar('XNYS', start=day-timedelta(days=25), end=day+timedelta(days=7))
+          sessions = [(row.open.to_pydatetime().astimezone(EASTERN), row.close.to_pydatetime().astimezone(EASTERN))
+                      for row in calendar.schedule.itertuples() if row.Index.date() <= day][-11:]
+          opened, closed = sessions[-1]
+          if opened.date() != day or closed > datetime.now(EASTERN):
+              raise SystemExit('Choose a completed regular session.')
+          catalyst = os.environ.get('CATALYST_AT', '').strip()
+          if catalyst:
+              catalyst = datetime.fromisoformat(catalyst)
+              if catalyst.tzinfo is None or len(tickers) != 1 or catalyst >= closed:
+                  raise SystemExit('A catalyst needs an offset, one symbol, and a time before session close.')
+          anchor = max(opened, catalyst) if catalyst else opened
+          all_bars = early_bars(tickers, sessions[0][0], closed)
+          step = timedelta(minutes=5)
+          print(f'{day} ET | IEX | cost per share {cost:.2f} | anchor {anchor.isoformat()} | catalyst supplied: {bool(catalyst)}')
+          print('Both variants use the fixed symbol list. Live shortlist, quotes and email delivery are outside this replay.')
+
+          for symbol, bars in all_bars.items():
+              previous_open, previous_close = sessions[-2]
+              prior_bars = [t for t in bars if previous_open <= t < previous_close]
+              if not prior_bars:
+                  print(f'{symbol} missing prior-session IEX bars')
+                  continue
+              prior_close = bars[max(prior_bars)]['c']
+              counts = Counter()
+              first = {}
+              turnover = volume = 0.0
+              previous_vwap = None
+              session_turnover = 0.0
+              for number in range(1, (closed-opened)//step + 1):
+                  cutoff = opened + number * step
+                  at = cutoff - step
+                  bar = bars.get(at)
+                  old_vwap, previous_vwap = previous_vwap, None
+                  if bar is None:
+                      counts['missing current bar'] += 1
+                      continue
+                  traded = bar.get('vw', bar['c']) * bar['v']
+                  session_turnover += traded
+                  if at < anchor:
+                      continue
+                  turnover += traded
+                  volume += bar['v']
+                  previous_vwap = turnover / volume if volume else None
+                  prev = bars.get(at - step)
+                  recent = [bars.get(cutoff - n * step) for n in (3, 2, 1)]
+                  baseline = []
+                  for start, end in sessions[:-1]:
+                      past_cutoff = start + (cutoff - opened)
+                      past = [bars.get(past_cutoff - n * step) for n in (3, 2, 1)]
+                      if past_cutoff <= end and all(past):
+                          baseline.append(sum(item['v'] for item in past))
+                  baseline_ok = len(baseline) >= 5 and sum(baseline) > 0
+                  signal, comparable = breakout_signal(bars, opened, cutoff, sessions, prior_close)
+                  counts['breakout comparable'] += comparable
+                  gain = bar['c'] / prior_close - 1
+                  reclaim = (old_vwap is not None and previous_vwap is not None and prev and all(recent)
+                             and prev['c'] <= old_vwap < bar['c'] and bar['c'] > previous_vwap
+                             and bar['c'] > bar['o'] and -0.01 <= gain <= 0.05)
+                  for name in ('breakout', 'reclaim'):
+                      if name == 'breakout':
+                          if not signal or signal['status'] != 'Buy alert':
+                              continue
+                          levels = signal['levels']
+                      else:
+                          if not reclaim:
+                              continue
+                          counts['reclaim structure'] += 1
+                          if not baseline_ok:
+                              counts['reclaim missing volume baseline'] += 1
+                              continue
+                          rvol = sum(item['v'] for item in recent) / mean(baseline)
+                          if rvol < 1.30 or session_turnover < 100_000:
+                              counts['reclaim volume/liquidity rejection'] += 1
+                              continue
+                          levels = breakout_levels(bars, sessions, cutoff, recent)
+                      counts[name + ' candidates'] += 1
+                      entry, stop, target = bar['c'], levels['stop'], levels['target']
+                      if not target or not 0 < stop < entry < target:
+                          counts[name + ' missing/invalid levels'] += 1
+                          continue
+                      ceiling = (target + 3 * stop) / 4 - cost
+                      if entry > ceiling:
+                          counts[name + ' below 3:1'] += 1
+                          continue
+                      counts[name + ' qualified at close'] += 1
+                      first.setdefault(name, (cutoff.strftime('%H:%M'), entry, stop, target, round(ceiling, 4)))
+              print(f'{symbol} | {dict(sorted(counts.items()))}')
+              print(f'{symbol} | first qualified (ET, entry, stop, target, ceiling): {first}')
+          print('Completed bar prices are proxies. Replays use regular-session IEX bars and do not prove executable fills.')
+          PY
