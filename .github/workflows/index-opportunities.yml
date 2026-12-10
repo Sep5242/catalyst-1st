@@ -2,7 +2,7 @@ name: Index Opportunity Monitor
 
 on:
   schedule:
-    - cron: '37-57/5 9 * * 1-5'
+    - cron: '17-57/5 9 * * 1-5'
       timezone: America/New_York
     - cron: '2-57/5 10-15 * * 1-5'
       timezone: America/New_York
@@ -53,24 +53,36 @@ jobs:
           ALERT_SMTP_PASSWORD: ${{ secrets.ALERT_SMTP_PASSWORD }}
           ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
         run: |
-          close_epoch=$(python3 - <<'PY'
+          session_bounds=$(python3 - <<'PY'
           from datetime import datetime, timedelta, timezone
           from zoneinfo import ZoneInfo
           from exchange_calendars import get_calendar
           now = datetime.now(timezone.utc)
           date = now.astimezone(ZoneInfo("America/New_York")).date()
           calendar = get_calendar("XNYS", start=date - timedelta(days=15), end=date + timedelta(days=7))
-          close = 0
+          opened = close = 0
           for row in calendar.schedule.itertuples():
-              if row.Index.date() == date and row.open.to_pydatetime() <= now < row.close.to_pydatetime():
+              if row.Index.date() == date and row.open.to_pydatetime() - timedelta(minutes=15) <= now < row.close.to_pydatetime():
+                  opened = int(row.open.timestamp())
                   close = int(row.close.timestamp())
                   break
-          print(close)
+          print(opened, close)
           PY
           )
+          read -r open_epoch close_epoch <<< "$session_bounds"
           if [ "$close_epoch" -eq 0 ]; then
             echo "Outside regular market hours. No index scan performed."
             exit 0
+          fi
+
+          delay=$(( open_epoch - $(date +%s) ))
+          if [ "$delay" -gt 0 ]; then
+            if [ "$SESSION_COVERAGE" != true ]; then
+              echo "Regular session has not opened. No index scan performed."
+              exit 0
+            fi
+            echo "Runner ready before the opening bell. Waiting for regular trading to begin."
+            sleep "$delay"
           fi
 
           git config user.name 'github-actions[bot]'
