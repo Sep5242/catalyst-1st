@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-10T16:28:37.129030-05:00",
+  "generated_at": "2026-12-11T11:05:08.842281-05:00",
   "sec_feed_at": "2026-12-07T22:35:04.556737+00:00",
-  "volume_through": null,
+  "volume_through": "2026-12-11T11:00:00-05:00",
   "candidates": [
     {
       "ticker": "ZENA",
@@ -13,7 +13,7 @@
       "signals": [
         "share repurchase"
       ],
-      "status": "Awaiting regular-session IEX volume"
+      "status": "Incomplete current IEX volume"
     },
     {
       "ticker": "MORN",
@@ -25,7 +25,7 @@
       "signals": [
         "share repurchase"
       ],
-      "status": "Awaiting regular-session IEX volume"
+      "status": "Incomplete current IEX volume"
     },
     {
       "ticker": "TKC",
@@ -37,7 +37,7 @@
       "signals": [
         "strategic partnership"
       ],
-      "status": "Awaiting regular-session IEX volume"
+      "status": "Incomplete current IEX volume"
     },
     {
       "ticker": "FFIV",
@@ -49,55 +49,10 @@
       "signals": [
         "share repurchase"
       ],
-      "status": "Awaiting regular-session IEX volume"
-    },
-    {
-      "ticker": "SOLS",
-      "company": "Solstice Advanced Materials Inc.",
-      "form": "8-K",
-      "filed": "2026-12-03",
-      "url": "https://www.sec.gov/Archives/edgar/data/2064953/000206495326000102/sols-20261203.htm",
-      "score": 2,
-      "signals": [
-        "share repurchase"
-      ],
-      "status": "Awaiting regular-session IEX volume"
-    },
-    {
-      "ticker": "IX",
-      "company": "ORIX CORP",
-      "form": "6-K",
-      "filed": "2026-12-03",
-      "url": "https://www.sec.gov/Archives/edgar/data/1070304/000119312526485849/d58270d6k.htm",
-      "score": 2,
-      "signals": [
-        "share repurchase"
-      ],
-      "status": "Awaiting regular-session IEX volume"
-    },
-    {
-      "ticker": "IRS",
-      "company": "IRSA INVESTMENTS & REPRESENTATIONS INC",
-      "form": "6-K",
-      "filed": "2026-12-03",
-      "url": "https://www.sec.gov/Archives/edgar/data/933267/000093326726000090/form6k.htm",
-      "score": 2,
-      "signals": [
-        "share repurchase"
-      ],
-      "status": "Awaiting regular-session IEX volume"
-    },
-    {
-      "ticker": "ALG",
-      "company": "ALAMO GROUP INC",
-      "form": "8-K",
-      "filed": "2026-12-03",
-      "url": "https://www.sec.gov/Archives/edgar/data/897077/000089707726000114/alg-20261201.htm",
-      "score": 2,
-      "signals": [
-        "share repurchase"
-      ],
-      "status": "Awaiting regular-session IEX volume"
+      "price": 404.44,
+      "shares": 14591,
+      "relative_volume": 0.653,
+      "status": "Below 1.30\u00d7 volume"
     }
   ]
 }
