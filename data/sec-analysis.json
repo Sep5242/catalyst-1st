@@ -1,8 +1,55 @@
 {
-  "generated_at": "2026-12-15T15:21:21.900455+00:00",
+  "generated_at": "2026-12-15T22:50:22.599740+00:00",
   "method": "Rule-based phrase screening; not AI interpretation",
   "disclaimer": "Signals require manual verification in the SEC filing.",
   "filings": [
+    {
+      "ticker": "ORCL",
+      "tickers": [
+        "ORCL",
+        "ORCL-PD"
+      ],
+      "company": "ORACLE CORP",
+      "form": "10-Q",
+      "filed": "2026-12-15",
+      "report_date": "2026-11-30",
+      "accession": "0001193125-26-497485",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
+      "description": "10-Q",
+      "discovery": false,
+      "status": "Analyzed",
+      "signals": [
+        {
+          "category": "Negative",
+          "phrase": "public offering",
+          "mentions": 1,
+          "points": -3,
+          "excerpts": [
+            "ash dividends on or repurchases of our common stock. in the second quarter of fiscal 2027, we completed an underwritten public offering of 86 million shares of common stock at a price of $ 116 per share. the net proceeds of $ 9.9 billion will be used for "
+          ]
+        }
+      ],
+      "score": -3,
+      "classification": "Potential negative"
+    },
+    {
+      "ticker": "UNH",
+      "tickers": [
+        "UNH"
+      ],
+      "company": "UNITEDHEALTH GROUP INC",
+      "form": "8-K",
+      "filed": "2026-12-15",
+      "report_date": "2026-12-15",
+      "accession": "0000731766-26-000288",
+      "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000288/unh-20261215.htm",
+      "description": "8-K",
+      "discovery": false,
+      "status": "Analyzed",
+      "signals": [],
+      "score": 0,
+      "classification": "No rule-based signal"
+    },
     {
       "ticker": "CDLR",
       "tickers": [
@@ -21057,7 +21104,7 @@
         "AVRX",
         "NXTC"
       ],
-      "company": "NextCure, Inc.",
+      "company": "Avere Therapeutics, Inc.",
       "form": "8-K",
       "filed": "2026-12-09",
       "report_date": "2026-12-09",
@@ -28553,25 +28600,6 @@
       "classification": "Potential negative"
     },
     {
-      "ticker": "ORCL",
-      "tickers": [
-        "ORCL",
-        "ORCL-PD"
-      ],
-      "company": "ORACLE CORP",
-      "form": "8-K",
-      "filed": "2026-09-14",
-      "report_date": "2026-09-12",
-      "accession": "0001193125-26-389753",
-      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389753/d20034d8k.htm",
-      "description": "8-K",
-      "discovery": false,
-      "status": "Analyzed",
-      "signals": [],
-      "score": 0,
-      "classification": "No rule-based signal"
-    },
-    {
       "ticker": "DELL",
       "tickers": [
         "DELL"
@@ -28718,36 +28746,6 @@
       ],
       "score": -3,
       "classification": "Potential negative"
-    },
-    {
-      "ticker": "UNH",
-      "tickers": [
-        "UNH"
-      ],
-      "company": "UNITEDHEALTH GROUP INC",
-      "form": "10-Q",
-      "filed": "2026-08-10",
-      "report_date": "2026-06-30",
-      "accession": "0000731766-26-000197",
-      "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000197/unh-20260630.htm",
-      "description": "10-Q",
-      "discovery": false,
-      "status": "Analyzed",
-      "signals": [
-        {
-          "category": "Positive",
-          "phrase": "share repurchase",
-          "mentions": 10,
-          "points": 2,
-          "excerpts": [
-            "ments: payment date amount per share total amount paid (in millions) march 17 $ 2.21 $ 2,005 june 23 2.32 2,087 forward share repurchase contracts during the six months ended june 30, 2026, the company entered into forward contracts with a counterparty to ",
-            "s. these agreements do not qualify for reinsurance accounting and are therefore accounted for under deposit accounting. share repurchase program. during the six months ended june 30, 2026, we repurchased approximately 10.5 million shares at an average pric",
-            "ng 6.4 million shares purchased and held by a counterparty at an average price of $312.73 per share pursuant to forward share repurchase contracts that were settled on july 1, 2026. see note 6 of notes to the condensed consolidated financial statements inc"
-          ]
-        }
-      ],
-      "score": 2,
-      "classification": "Potential positive"
     },
     {
       "ticker": "RDW",
