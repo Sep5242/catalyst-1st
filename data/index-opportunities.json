@@ -1,293 +1,132 @@
 {
-  "generated_at": "2026-12-14T15:57:51.366052-05:00",
+  "generated_at": "2026-12-15T10:54:36.646037-05:00",
   "unique_symbols": 2530,
   "indexes": [
     {
       "name": "S&P 500",
       "source": "IVV",
       "symbols": 505,
-      "covered": 502,
-      "qualified": 34,
+      "covered": 494,
+      "qualified": 26,
       "movers": [
         {
-          "ticker": "SKYD",
-          "price": 7.705,
-          "gain_pct": 9.14,
-          "prior_close": 7.06,
-          "near_high": 0.9722397476340694,
-          "iex_shares": 2254411,
-          "iex_dollar_volume": 17543820,
-          "bar_at": "2026-12-14T15:57:00-05:00",
-          "prior_session_volume_pct": 252.0,
-          "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-11",
-            "feed": "SIP",
-            "sma": {
-              "20": 6.618,
-              "50": 7.5455,
-              "200": 9.4978
-            },
-            "pairs": {
-              "20/50": {
-                "position": "below",
-                "crossover": null
-              },
-              "20/200": {
-                "position": "below",
-                "crossover": null
-              },
-              "50/200": {
-                "position": "below",
-                "crossover": null
-              }
-            }
-          }
+          "ticker": "ORCL",
+          "price": 107.385,
+          "gain_pct": 8.95,
+          "prior_close": 98.56,
+          "near_high": 0.9819403803950256,
+          "iex_shares": 999768,
+          "iex_dollar_volume": 107313404,
+          "bar_at": "2026-12-15T10:53:00-05:00",
+          "prior_session_volume_pct": 49.4,
+          "filing": {
+            "form": "8-K",
+            "date": "2026-12-14",
+            "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-20261214.htm",
+            "signals": []
+          },
+          "daily_trend": null
         },
         {
-          "ticker": "DDOG",
-          "price": 176.04,
-          "gain_pct": 6.47,
-          "prior_close": 165.34,
-          "near_high": 0.9565831657881867,
-          "iex_shares": 314129,
-          "iex_dollar_volume": 56276892,
-          "bar_at": "2026-12-14T15:56:00-05:00",
-          "prior_session_volume_pct": 75.0,
+          "ticker": "ILMN",
+          "price": 210.73,
+          "gain_pct": 4.88,
+          "prior_close": 200.93,
+          "near_high": 0.9948541214238504,
+          "iex_shares": 43774,
+          "iex_dollar_volume": 9075051,
+          "bar_at": "2026-12-15T10:53:00-05:00",
+          "prior_session_volume_pct": 73.9,
           "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-11",
-            "feed": "SIP",
-            "sma": {
-              "20": 174.0225,
-              "50": 217.3549,
-              "200": 206.6004
-            },
-            "pairs": {
-              "20/50": {
-                "position": "below",
-                "crossover": null
-              },
-              "20/200": {
-                "position": "below",
-                "crossover": null
-              },
-              "50/200": {
-                "position": "above",
-                "crossover": null
-              }
-            }
-          }
+          "daily_trend": null
         },
         {
-          "ticker": "PCG",
-          "price": 14.44,
-          "gain_pct": 6.33,
-          "prior_close": 13.58,
-          "near_high": 0.9941480206540447,
-          "iex_shares": 2742304,
-          "iex_dollar_volume": 39071201,
-          "bar_at": "2026-12-14T15:57:00-05:00",
-          "prior_session_volume_pct": 166.5,
-          "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-11",
-            "feed": "SIP",
-            "sma": {
-              "20": 14.1035,
-              "50": 13.4514,
-              "200": 15.8461
-            },
-            "pairs": {
-              "20/50": {
-                "position": "above",
-                "crossover": null
-              },
-              "20/200": {
-                "position": "below",
-                "crossover": null
-              },
-              "50/200": {
-                "position": "below",
-                "crossover": null
-              }
-            }
-          }
+          "ticker": "FLEX",
+          "price": 74.54,
+          "gain_pct": 4.12,
+          "prior_close": 71.59,
+          "near_high": 0.9930060614134418,
+          "iex_shares": 62671,
+          "iex_dollar_volume": 4643660,
+          "bar_at": "2026-12-15T10:53:00-05:00",
+          "prior_session_volume_pct": 41.7,
+          "filing": {
+            "form": "8-K",
+            "date": "2026-12-14",
+            "url": "https://www.sec.gov/Archives/edgar/data/866374/000119312526495915/d176167d8k.htm",
+            "signals": []
+          },
+          "daily_trend": null
         },
         {
-          "ticker": "INCY",
-          "price": 123.555,
-          "gain_pct": 5.96,
-          "prior_close": 116.6,
-          "near_high": 0.9867034020124581,
-          "iex_shares": 142039,
-          "iex_dollar_volume": 17589624,
-          "bar_at": "2026-12-14T15:56:00-05:00",
-          "prior_session_volume_pct": 159.5,
+          "ticker": "NRG",
+          "price": 103.96,
+          "gain_pct": 4.02,
+          "prior_close": 99.94,
+          "near_high": 0.997170399501223,
+          "iex_shares": 34033,
+          "iex_dollar_volume": 3514223,
+          "bar_at": "2026-12-15T10:51:00-05:00",
+          "prior_session_volume_pct": 21.2,
           "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-11",
-            "feed": "SIP",
-            "sma": {
-              "20": 118.7887,
-              "50": 117.1804,
-              "200": 110.5082
-            },
-            "pairs": {
-              "20/50": {
-                "position": "above",
-                "crossover": null
-              },
-              "20/200": {
-                "position": "above",
-                "crossover": null
-              },
-              "50/200": {
-                "position": "above",
-                "crossover": null
-              }
-            }
-          }
+          "daily_trend": null
         },
         {
-          "ticker": "PFG",
-          "price": 94.14,
-          "gain_pct": 5.06,
-          "prior_close": 89.61,
-          "near_high": 0.9703153988868275,
-          "iex_shares": 347369,
-          "iex_dollar_volume": 32836078,
-          "bar_at": "2026-12-14T15:57:00-05:00",
-          "prior_session_volume_pct": 82.6,
+          "ticker": "WDC",
+          "price": 328.33,
+          "gain_pct": 4.01,
+          "prior_close": 315.67,
+          "near_high": 0.9960561842065345,
+          "iex_shares": 147240,
+          "iex_dollar_volume": 47868803,
+          "bar_at": "2026-12-15T10:53:00-05:00",
+          "prior_session_volume_pct": 40.8,
           "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-11",
-            "feed": "SIP",
-            "sma": {
-              "20": 107.722,
-              "50": 109.6015,
-              "200": 105.937
-            },
-            "pairs": {
-              "20/50": {
-                "position": "below",
-                "crossover": null
-              },
-              "20/200": {
-                "position": "above",
-                "crossover": null
-              },
-              "50/200": {
-                "position": "above",
-                "crossover": null
-              }
-            }
-          }
+          "daily_trend": null
         },
         {
-          "ticker": "CEG",
-          "price": 236.26,
-          "gain_pct": 4.59,
-          "prior_close": 225.9,
-          "near_high": 0.9850117779491776,
-          "iex_shares": 256061,
-          "iex_dollar_volume": 60518254,
-          "bar_at": "2026-12-14T15:56:00-05:00",
-          "prior_session_volume_pct": 95.4,
+          "ticker": "LITE",
+          "price": 597.75,
+          "gain_pct": 3.97,
+          "prior_close": 574.94,
+          "near_high": 0.985507963201108,
+          "iex_shares": 26214,
+          "iex_dollar_volume": 15582415,
+          "bar_at": "2026-12-15T10:52:00-05:00",
+          "prior_session_volume_pct": 16.9,
           "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-11",
-            "feed": "SIP",
-            "sma": {
-              "20": 249.9395,
-              "50": 261.55,
-              "200": 274.9812
-            },
-            "pairs": {
-              "20/50": {
-                "position": "below",
-                "crossover": null
-              },
-              "20/200": {
-                "position": "below",
-                "crossover": null
-              },
-              "50/200": {
-                "position": "below",
-                "crossover": null
-              }
-            }
-          }
+          "daily_trend": null
         },
         {
-          "ticker": "SNPS",
-          "price": 453.865,
-          "gain_pct": 4.35,
-          "prior_close": 434.94,
-          "near_high": 0.9839678272557777,
-          "iex_shares": 193444,
-          "iex_dollar_volume": 87944281,
-          "bar_at": "2026-12-14T15:57:00-05:00",
-          "prior_session_volume_pct": 124.2,
+          "ticker": "MU",
+          "price": 766.21,
+          "gain_pct": 3.57,
+          "prior_close": 739.78,
+          "near_high": 0.9884093679654796,
+          "iex_shares": 218956,
+          "iex_dollar_volume": 167223438,
+          "bar_at": "2026-12-15T10:53:00-05:00",
+          "prior_session_volume_pct": 30.9,
           "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-11",
-            "feed": "SIP",
-            "sma": {
-              "20": 426.8785,
-              "50": 452.8014,
-              "200": 440.2178
-            },
-            "pairs": {
-              "20/50": {
-                "position": "below",
-                "crossover": null
-              },
-              "20/200": {
-                "position": "below",
-                "crossover": null
-              },
-              "50/200": {
-                "position": "above",
-                "crossover": null
-              }
-            }
-          }
+          "daily_trend": null
         },
         {
-          "ticker": "EIX",
-          "price": 63.05,
-          "gain_pct": 3.99,
-          "prior_close": 60.63,
-          "near_high": 0.9891747725133353,
-          "iex_shares": 264243,
-          "iex_dollar_volume": 16610079,
-          "bar_at": "2026-12-14T15:56:00-05:00",
-          "prior_session_volume_pct": 120.7,
-          "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-11",
-            "feed": "SIP",
-            "sma": {
-              "20": 62.8005,
-              "50": 59.5894,
-              "200": 67.2289
-            },
-            "pairs": {
-              "20/50": {
-                "position": "above",
-                "crossover": null
-              },
-              "20/200": {
-                "position": "below",
-                "crossover": null
-              },
-              "50/200": {
-                "position": "below",
-                "crossover": null
-              }
-            }
-          }
+          "ticker": "EQIX",
+          "price": 1013.27,
+          "gain_pct": 3.57,
+          "prior_close": 978.37,
+          "near_high": 0.9966361427770509,
+          "iex_shares": 8662,
+          "iex_dollar_volume": 8743144,
+          "bar_at": "2026-12-15T10:53:00-05:00",
+          "prior_session_volume_pct": 41.9,
+          "filing": {
+            "form": "8-K",
+            "date": "2026-12-14",
+            "url": "https://www.sec.gov/Archives/edgar/data/1101239/000110465926136948/tm2631772d1_8k.htm",
+            "signals": []
+          },
+          "daily_trend": null
         }
       ],
       "early": {
@@ -297,483 +136,197 @@
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 28.015,
-            "gain_pct": 0.74,
-            "trigger": 28.03,
-            "relative_volume": 3.291,
-            "shares": 359185,
-            "usual_shares": 109157,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T13:00:00-05:00",
-            "first_buy_at": "2026-12-14T13:10:00-05:00",
-            "ticker": "PFE",
+            "price": 724.28,
+            "gain_pct": 2.92,
+            "trigger": 724.53,
+            "relative_volume": 2.21,
+            "shares": 12833,
+            "usual_shares": 5807,
+            "observed_at": "2026-12-15T10:45:00-05:00",
+            "first_flagged_at": "2026-12-15T10:45:00-05:00",
+            "ticker": "GEV",
             "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
-            "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 28.33,
-                "50": 28.9074,
-                "200": 27.1062
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "20/200": {
-                  "position": "above",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "above",
-                  "crossover": null
-                }
-              }
-            }
+            "detected_at": "2026-12-15T10:54:36.646037-05:00",
+            "caught_up": true,
+            "daily_trend": null
           },
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 453.69,
-            "gain_pct": 4.31,
-            "trigger": 453.74,
-            "relative_volume": 1.759,
-            "shares": 22501,
-            "usual_shares": 12792,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T15:55:00-05:00",
-            "ticker": "SNPS",
-            "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
+            "price": 243.915,
+            "gain_pct": 3.49,
+            "trigger": 244.17,
+            "relative_volume": 2.175,
+            "shares": 18141,
+            "usual_shares": 8340,
+            "observed_at": "2026-12-15T10:50:00-05:00",
+            "first_flagged_at": "2026-12-15T10:45:00-05:00",
+            "ticker": "CEG",
+            "filing": {
+              "form": "8-K",
+              "date": "2026-12-09",
+              "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000125/ceg-20261209.htm",
+              "signals": []
+            },
+            "detected_at": "2026-12-15T10:54:36.646037-05:00",
             "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 426.8785,
-                "50": 452.8014,
-                "200": 440.2178
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "20/200": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "above",
-                  "crossover": null
-                }
-              }
-            }
+            "daily_trend": null
           },
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 181.91,
-            "gain_pct": 1.42,
-            "trigger": 182.02,
-            "relative_volume": 1.659,
-            "shares": 36846,
-            "usual_shares": 22205,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T10:50:00-05:00",
-            "first_buy_at": "2026-12-14T13:10:00-05:00",
-            "ticker": "PM",
-            "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
-            "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 187.2255,
-                "50": 194.993,
-                "200": 183.4921
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "20/200": {
-                  "position": "above",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "above",
-                  "crossover": null
-                }
-              }
-            }
-          },
-          {
-            "status": "Building toward breakout",
-            "levels": null,
-            "price": 93.37,
-            "gain_pct": -0.84,
-            "trigger": 93.46,
-            "relative_volume": 1.592,
-            "shares": 103794,
-            "usual_shares": 65204,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T10:55:00-05:00",
-            "first_buy_at": "2026-12-14T12:45:00-05:00",
+            "price": 93.625,
+            "gain_pct": 0.21,
+            "trigger": 93.805,
+            "relative_volume": 1.679,
+            "shares": 73261,
+            "usual_shares": 43640,
+            "observed_at": "2026-12-15T10:40:00-05:00",
+            "first_flagged_at": "2026-12-15T10:40:00-05:00",
             "ticker": "KO",
-            "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
-            "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 96.554,
-                "50": 94.0912,
-                "200": 85.0452
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "above",
-                  "crossover": null
-                },
-                "20/200": {
-                  "position": "above",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "above",
-                  "crossover": null
-                }
-              }
-            }
+            "filing": {
+              "form": "8-K",
+              "date": "2026-12-14",
+              "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278126000573/e26465_ko-8k.htm",
+              "signals": []
+            },
+            "detected_at": "2026-12-15T10:54:36.646037-05:00",
+            "caught_up": true,
+            "daily_trend": null
           },
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 151.455,
-            "gain_pct": -0.7,
-            "trigger": 151.54,
-            "relative_volume": 1.53,
-            "shares": 45287,
-            "usual_shares": 29598,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T12:20:00-05:00",
-            "first_buy_at": "2026-12-14T12:25:00-05:00",
-            "ticker": "XOM",
+            "price": 1356.875,
+            "gain_pct": -0.43,
+            "trigger": 1363,
+            "relative_volume": 1.24,
+            "shares": 4506,
+            "usual_shares": 3634,
+            "observed_at": "2026-12-15T10:40:00-05:00",
+            "first_flagged_at": "2026-12-15T10:40:00-05:00",
+            "ticker": "LLY",
             "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
-            "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 161.4825,
-                "50": 168.7294,
-                "200": 157.5776
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "20/200": {
-                  "position": "above",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "above",
-                  "crossover": null
-                }
-              }
-            }
+            "detected_at": "2026-12-15T10:54:36.646037-05:00",
+            "caught_up": true,
+            "daily_trend": null
           },
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 48.535,
-            "gain_pct": 1.28,
-            "trigger": 48.55,
-            "relative_volume": 1.31,
-            "shares": 154412,
-            "usual_shares": 117915,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T15:55:00-05:00",
-            "ticker": "VZ",
+            "price": 77.765,
+            "gain_pct": 1.03,
+            "trigger": 78.13,
+            "relative_volume": 1.142,
+            "shares": 49936,
+            "usual_shares": 43715,
+            "observed_at": "2026-12-15T10:40:00-05:00",
+            "first_flagged_at": "2026-12-15T10:40:00-05:00",
+            "ticker": "XEL",
             "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
-            "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 47.2625,
-                "50": 45.8238,
-                "200": 47.0943
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "above",
-                  "crossover": null
-                },
-                "20/200": {
-                  "position": "above",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "below",
-                  "crossover": null
-                }
-              }
-            }
+            "detected_at": "2026-12-15T10:54:36.646037-05:00",
+            "caught_up": true,
+            "daily_trend": null
           }
         ],
         "email_candidates": [
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 28.015,
-            "gain_pct": 0.74,
-            "trigger": 28.03,
-            "relative_volume": 3.291,
-            "shares": 359185,
-            "usual_shares": 109157,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T13:00:00-05:00",
-            "first_buy_at": "2026-12-14T13:10:00-05:00",
-            "ticker": "PFE",
+            "price": 724.28,
+            "gain_pct": 2.92,
+            "trigger": 724.53,
+            "relative_volume": 2.21,
+            "shares": 12833,
+            "usual_shares": 5807,
+            "observed_at": "2026-12-15T10:45:00-05:00",
+            "first_flagged_at": "2026-12-15T10:45:00-05:00",
+            "ticker": "GEV",
             "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
-            "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 28.33,
-                "50": 28.9074,
-                "200": 27.1062
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "20/200": {
-                  "position": "above",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "above",
-                  "crossover": null
-                }
-              }
-            }
+            "detected_at": "2026-12-15T10:54:36.646037-05:00",
+            "caught_up": true,
+            "daily_trend": null
           },
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 453.69,
-            "gain_pct": 4.31,
-            "trigger": 453.74,
-            "relative_volume": 1.759,
-            "shares": 22501,
-            "usual_shares": 12792,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T15:55:00-05:00",
-            "ticker": "SNPS",
-            "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
+            "price": 243.915,
+            "gain_pct": 3.49,
+            "trigger": 244.17,
+            "relative_volume": 2.175,
+            "shares": 18141,
+            "usual_shares": 8340,
+            "observed_at": "2026-12-15T10:50:00-05:00",
+            "first_flagged_at": "2026-12-15T10:45:00-05:00",
+            "ticker": "CEG",
+            "filing": {
+              "form": "8-K",
+              "date": "2026-12-09",
+              "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000125/ceg-20261209.htm",
+              "signals": []
+            },
+            "detected_at": "2026-12-15T10:54:36.646037-05:00",
             "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 426.8785,
-                "50": 452.8014,
-                "200": 440.2178
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "20/200": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "above",
-                  "crossover": null
-                }
-              }
-            }
+            "daily_trend": null
           },
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 181.91,
-            "gain_pct": 1.42,
-            "trigger": 182.02,
-            "relative_volume": 1.659,
-            "shares": 36846,
-            "usual_shares": 22205,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T10:50:00-05:00",
-            "first_buy_at": "2026-12-14T13:10:00-05:00",
-            "ticker": "PM",
-            "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
-            "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 187.2255,
-                "50": 194.993,
-                "200": 183.4921
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "20/200": {
-                  "position": "above",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "above",
-                  "crossover": null
-                }
-              }
-            }
-          },
-          {
-            "status": "Building toward breakout",
-            "levels": null,
-            "price": 93.37,
-            "gain_pct": -0.84,
-            "trigger": 93.46,
-            "relative_volume": 1.592,
-            "shares": 103794,
-            "usual_shares": 65204,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T10:55:00-05:00",
-            "first_buy_at": "2026-12-14T12:45:00-05:00",
+            "price": 93.625,
+            "gain_pct": 0.21,
+            "trigger": 93.805,
+            "relative_volume": 1.679,
+            "shares": 73261,
+            "usual_shares": 43640,
+            "observed_at": "2026-12-15T10:40:00-05:00",
+            "first_flagged_at": "2026-12-15T10:40:00-05:00",
             "ticker": "KO",
-            "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
-            "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 96.554,
-                "50": 94.0912,
-                "200": 85.0452
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "above",
-                  "crossover": null
-                },
-                "20/200": {
-                  "position": "above",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "above",
-                  "crossover": null
-                }
-              }
-            }
+            "filing": {
+              "form": "8-K",
+              "date": "2026-12-14",
+              "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278126000573/e26465_ko-8k.htm",
+              "signals": []
+            },
+            "detected_at": "2026-12-15T10:54:36.646037-05:00",
+            "caught_up": true,
+            "daily_trend": null
           },
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 151.455,
-            "gain_pct": -0.7,
-            "trigger": 151.54,
-            "relative_volume": 1.53,
-            "shares": 45287,
-            "usual_shares": 29598,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T12:20:00-05:00",
-            "first_buy_at": "2026-12-14T12:25:00-05:00",
-            "ticker": "XOM",
+            "price": 1356.875,
+            "gain_pct": -0.43,
+            "trigger": 1363,
+            "relative_volume": 1.24,
+            "shares": 4506,
+            "usual_shares": 3634,
+            "observed_at": "2026-12-15T10:40:00-05:00",
+            "first_flagged_at": "2026-12-15T10:40:00-05:00",
+            "ticker": "LLY",
             "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
-            "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 161.4825,
-                "50": 168.7294,
-                "200": 157.5776
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "20/200": {
-                  "position": "above",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "above",
-                  "crossover": null
-                }
-              }
-            }
+            "detected_at": "2026-12-15T10:54:36.646037-05:00",
+            "caught_up": true,
+            "daily_trend": null
           },
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 48.535,
-            "gain_pct": 1.28,
-            "trigger": 48.55,
-            "relative_volume": 1.31,
-            "shares": 154412,
-            "usual_shares": 117915,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T15:55:00-05:00",
-            "ticker": "VZ",
+            "price": 77.765,
+            "gain_pct": 1.03,
+            "trigger": 78.13,
+            "relative_volume": 1.142,
+            "shares": 49936,
+            "usual_shares": 43715,
+            "observed_at": "2026-12-15T10:40:00-05:00",
+            "first_flagged_at": "2026-12-15T10:40:00-05:00",
+            "ticker": "XEL",
             "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
-            "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 47.2625,
-                "50": 45.8238,
-                "200": 47.0943
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "above",
-                  "crossover": null
-                },
-                "20/200": {
-                  "position": "above",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "below",
-                  "crossover": null
-                }
-              }
-            }
+            "detected_at": "2026-12-15T10:54:36.646037-05:00",
+            "caught_up": true,
+            "daily_trend": null
           }
         ],
-        "total_signals": 6
+        "total_signals": 5
       }
     },
     {
@@ -781,287 +334,116 @@
       "source": "IQQ",
       "symbols": 101,
       "covered": 101,
-      "qualified": 11,
+      "qualified": 14,
       "movers": [
         {
-          "ticker": "DDOG",
-          "price": 176.04,
-          "gain_pct": 6.47,
-          "prior_close": 165.34,
-          "near_high": 0.9565831657881867,
-          "iex_shares": 314129,
-          "iex_dollar_volume": 56276892,
-          "bar_at": "2026-12-14T15:56:00-05:00",
-          "prior_session_volume_pct": 75.0,
+          "ticker": "RKLB",
+          "price": 60.48,
+          "gain_pct": 6.31,
+          "prior_close": 56.89,
+          "near_high": 0.9991739633239715,
+          "iex_shares": 119206,
+          "iex_dollar_volume": 6978642,
+          "bar_at": "2026-12-15T10:53:00-05:00",
+          "prior_session_volume_pct": 22.8,
           "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-11",
-            "feed": "SIP",
-            "sma": {
-              "20": 174.0225,
-              "50": 217.3549,
-              "200": 206.6004
-            },
-            "pairs": {
-              "20/50": {
-                "position": "below",
-                "crossover": null
-              },
-              "20/200": {
-                "position": "below",
-                "crossover": null
-              },
-              "50/200": {
-                "position": "above",
-                "crossover": null
-              }
-            }
-          }
+          "daily_trend": null
         },
         {
-          "ticker": "CEG",
-          "price": 236.26,
-          "gain_pct": 4.59,
-          "prior_close": 225.9,
-          "near_high": 0.9850117779491776,
-          "iex_shares": 256061,
-          "iex_dollar_volume": 60518254,
-          "bar_at": "2026-12-14T15:56:00-05:00",
-          "prior_session_volume_pct": 95.4,
+          "ticker": "ARM",
+          "price": 160.9,
+          "gain_pct": 5.94,
+          "prior_close": 151.885,
+          "near_high": 0.9897579429766555,
+          "iex_shares": 91521,
+          "iex_dollar_volume": 14661338,
+          "bar_at": "2026-12-15T10:53:00-05:00",
+          "prior_session_volume_pct": 37.5,
           "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-11",
-            "feed": "SIP",
-            "sma": {
-              "20": 249.9395,
-              "50": 261.55,
-              "200": 274.9812
-            },
-            "pairs": {
-              "20/50": {
-                "position": "below",
-                "crossover": null
-              },
-              "20/200": {
-                "position": "below",
-                "crossover": null
-              },
-              "50/200": {
-                "position": "below",
-                "crossover": null
-              }
-            }
-          }
+          "daily_trend": null
         },
         {
-          "ticker": "SNPS",
-          "price": 453.865,
-          "gain_pct": 4.35,
-          "prior_close": 434.94,
-          "near_high": 0.9839678272557777,
-          "iex_shares": 193444,
-          "iex_dollar_volume": 87944281,
-          "bar_at": "2026-12-14T15:57:00-05:00",
-          "prior_session_volume_pct": 124.2,
-          "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-11",
-            "feed": "SIP",
-            "sma": {
-              "20": 426.8785,
-              "50": 452.8014,
-              "200": 440.2178
-            },
-            "pairs": {
-              "20/50": {
-                "position": "below",
-                "crossover": null
-              },
-              "20/200": {
-                "position": "below",
-                "crossover": null
-              },
-              "50/200": {
-                "position": "above",
-                "crossover": null
-              }
-            }
-          }
-        },
-        {
-          "ticker": "TSLA",
-          "price": 362.96,
-          "gain_pct": 3.97,
-          "prior_close": 349.1,
-          "near_high": 0.9800194405443351,
-          "iex_shares": 1278036,
-          "iex_dollar_volume": 466313062,
-          "bar_at": "2026-12-14T15:57:00-05:00",
-          "prior_session_volume_pct": 235.2,
-          "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-11",
-            "feed": "SIP",
-            "sma": {
-              "20": 384.0685,
-              "50": 382.029,
-              "200": 379.8141
-            },
-            "pairs": {
-              "20/50": {
-                "position": "above",
-                "crossover": null
-              },
-              "20/200": {
-                "position": "above",
-                "crossover": null
-              },
-              "50/200": {
-                "position": "above",
-                "crossover": null
-              }
-            }
-          }
+          "ticker": "CRWV",
+          "price": 41.59,
+          "gain_pct": 5.13,
+          "prior_close": 39.56,
+          "near_high": 0.9843786982248521,
+          "iex_shares": 641065,
+          "iex_dollar_volume": 26228056,
+          "bar_at": "2026-12-15T10:53:00-05:00",
+          "prior_session_volume_pct": 42.0,
+          "filing": {
+            "form": "8-K",
+            "date": "2026-12-14",
+            "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000496/crwv-20261211.htm",
+            "signals": []
+          },
+          "daily_trend": null
         },
         {
           "ticker": "WDC",
-          "price": 316.02,
-          "gain_pct": 3.96,
-          "prior_close": 303.995,
-          "near_high": 0.9642105263157894,
-          "iex_shares": 335399,
-          "iex_dollar_volume": 107607617,
-          "bar_at": "2026-12-14T15:57:00-05:00",
-          "prior_session_volume_pct": 208.0,
+          "price": 328.33,
+          "gain_pct": 4.01,
+          "prior_close": 315.67,
+          "near_high": 0.9960561842065345,
+          "iex_shares": 147240,
+          "iex_dollar_volume": 47868803,
+          "bar_at": "2026-12-15T10:53:00-05:00",
+          "prior_session_volume_pct": 40.8,
           "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-11",
-            "feed": "SIP",
-            "sma": {
-              "20": 299.116,
-              "50": 333.9806,
-              "200": 423.9884
-            },
-            "pairs": {
-              "20/50": {
-                "position": "below",
-                "crossover": null
-              },
-              "20/200": {
-                "position": "below",
-                "crossover": null
-              },
-              "50/200": {
-                "position": "below",
-                "crossover": null
-              }
-            }
-          }
+          "daily_trend": null
         },
         {
-          "ticker": "PEP",
-          "price": 138.97,
-          "gain_pct": 3.74,
-          "prior_close": 133.96,
-          "near_high": 0.9986346651336591,
-          "iex_shares": 651222,
-          "iex_dollar_volume": 90136256,
-          "bar_at": "2026-12-14T15:57:00-05:00",
-          "prior_session_volume_pct": 356.0,
+          "ticker": "LITE",
+          "price": 597.75,
+          "gain_pct": 3.97,
+          "prior_close": 574.94,
+          "near_high": 0.985507963201108,
+          "iex_shares": 26214,
+          "iex_dollar_volume": 15582415,
+          "bar_at": "2026-12-15T10:52:00-05:00",
+          "prior_session_volume_pct": 16.9,
           "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-11",
-            "feed": "SIP",
-            "sma": {
-              "20": 140.4295,
-              "50": 136.6492,
-              "200": 143.359
-            },
-            "pairs": {
-              "20/50": {
-                "position": "above",
-                "crossover": null
-              },
-              "20/200": {
-                "position": "below",
-                "crossover": null
-              },
-              "50/200": {
-                "position": "below",
-                "crossover": null
-              }
-            }
-          }
+          "daily_trend": null
         },
         {
-          "ticker": "STX",
-          "price": 523.81,
-          "gain_pct": 2.89,
-          "prior_close": 509.1,
-          "near_high": 0.9631693145042658,
-          "iex_shares": 205606,
-          "iex_dollar_volume": 109300351,
-          "bar_at": "2026-12-14T15:57:00-05:00",
-          "prior_session_volume_pct": 208.1,
+          "ticker": "MU",
+          "price": 766.21,
+          "gain_pct": 3.57,
+          "prior_close": 739.78,
+          "near_high": 0.9884093679654796,
+          "iex_shares": 218956,
+          "iex_dollar_volume": 167223438,
+          "bar_at": "2026-12-15T10:53:00-05:00",
+          "prior_session_volume_pct": 30.9,
           "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-11",
-            "feed": "SIP",
-            "sma": {
-              "20": 522.272,
-              "50": 606.9247,
-              "200": 711.0281
-            },
-            "pairs": {
-              "20/50": {
-                "position": "below",
-                "crossover": null
-              },
-              "20/200": {
-                "position": "below",
-                "crossover": null
-              },
-              "50/200": {
-                "position": "below",
-                "crossover": null
-              }
-            }
-          }
+          "daily_trend": null
         },
         {
-          "ticker": "CPRT",
-          "price": 32.75,
-          "gain_pct": 2.28,
-          "prior_close": 32.02,
-          "near_high": 1.0,
-          "iex_shares": 978576,
-          "iex_dollar_volume": 31684930,
-          "bar_at": "2026-12-14T15:56:00-05:00",
-          "prior_session_volume_pct": 137.9,
+          "ticker": "ALAB",
+          "price": 190.53,
+          "gain_pct": 3.3,
+          "prior_close": 184.445,
+          "near_high": 0.9680418656640586,
+          "iex_shares": 42262,
+          "iex_dollar_volume": 8023177,
+          "bar_at": "2026-12-15T10:53:00-05:00",
+          "prior_session_volume_pct": 22.8,
           "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-11",
-            "feed": "SIP",
-            "sma": {
-              "20": 30.9967,
-              "50": 29.8893,
-              "200": 31.2295
-            },
-            "pairs": {
-              "20/50": {
-                "position": "above",
-                "crossover": null
-              },
-              "20/200": {
-                "position": "below",
-                "crossover": null
-              },
-              "50/200": {
-                "position": "below",
-                "crossover": null
-              }
-            }
-          }
+          "daily_trend": null
+        },
+        {
+          "ticker": "SHOP",
+          "price": 169.42,
+          "gain_pct": 3.22,
+          "prior_close": 164.14,
+          "near_high": 0.9847137460040685,
+          "iex_shares": 232925,
+          "iex_dollar_volume": 39486853,
+          "bar_at": "2026-12-15T10:53:00-05:00",
+          "prior_session_volume_pct": 23.7,
+          "filing": null,
+          "daily_trend": null
         }
       ],
       "early": {
@@ -1069,4178 +451,403 @@
         "compared": 24,
         "signals": [
           {
-            "status": "Buy alert",
-            "levels": {
-              "stop": 104.41,
-              "target": 104.78
+            "status": "Building toward breakout",
+            "levels": null,
+            "price": 243.915,
+            "gain_pct": 3.49,
+            "trigger": 244.17,
+            "relative_volume": 2.175,
+            "shares": 18141,
+            "usual_shares": 8340,
+            "observed_at": "2026-12-15T10:50:00-05:00",
+            "first_flagged_at": "2026-12-15T10:45:00-05:00",
+            "ticker": "CEG",
+            "filing": {
+              "form": "8-K",
+              "date": "2026-12-09",
+              "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000125/ceg-20261209.htm",
+              "signals": []
             },
-            "price": 104.755,
-            "gain_pct": 1.95,
-            "trigger": 104.625,
-            "relative_volume": 2.457,
-            "shares": 63618,
-            "usual_shares": 25888,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T11:10:00-05:00",
-            "first_buy_at": "2026-12-14T11:30:00-05:00",
-            "ticker": "SBUX",
-            "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
+            "detected_at": "2026-12-15T10:54:36.646037-05:00",
             "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 107.4485,
-                "50": 103.3563,
-                "200": 101.5373
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "above",
-                  "crossover": null
-                },
-                "20/200": {
-                  "position": "above",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "above",
-                  "crossover": null
-                }
-              }
-            }
+            "daily_trend": null
           },
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 453.69,
-            "gain_pct": 4.31,
-            "trigger": 453.74,
-            "relative_volume": 1.759,
-            "shares": 22501,
-            "usual_shares": 12792,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T15:55:00-05:00",
-            "ticker": "SNPS",
+            "price": 77.765,
+            "gain_pct": 1.03,
+            "trigger": 78.13,
+            "relative_volume": 1.142,
+            "shares": 49936,
+            "usual_shares": 43715,
+            "observed_at": "2026-12-15T10:40:00-05:00",
+            "first_flagged_at": "2026-12-15T10:40:00-05:00",
+            "ticker": "XEL",
             "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
-            "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 426.8785,
-                "50": 452.8014,
-                "200": 440.2178
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "20/200": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "above",
-                  "crossover": null
-                }
-              }
-            }
-          },
-          {
-            "status": "Building toward breakout",
-            "levels": null,
-            "price": 410.865,
-            "gain_pct": 2.0,
-            "trigger": 411.42,
-            "relative_volume": 1.537,
-            "shares": 11576,
-            "usual_shares": 7532,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T12:00:00-05:00",
-            "ticker": "ISRG",
-            "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
-            "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 420.352,
-                "50": 429.7516,
-                "200": 422.3569
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "20/200": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "above",
-                  "crossover": null
-                }
-              }
-            }
-          },
-          {
-            "status": "Building toward breakout",
-            "levels": null,
-            "price": 158.06,
-            "gain_pct": -0.11,
-            "trigger": 158.8,
-            "relative_volume": 1.407,
-            "shares": 28122,
-            "usual_shares": 19981,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T12:45:00-05:00",
-            "first_buy_at": "2026-12-14T13:30:00-05:00",
-            "ticker": "TMUS",
-            "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
-            "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 166.8545,
-                "50": 161.8832,
-                "200": 181.8699
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "above",
-                  "crossover": null
-                },
-                "20/200": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "below",
-                  "crossover": null
-                }
-              }
-            }
-          },
-          {
-            "status": "Building toward breakout",
-            "levels": null,
-            "price": 530.5,
-            "gain_pct": 1.66,
-            "trigger": 530.97,
-            "relative_volume": 1.117,
-            "shares": 8821,
-            "usual_shares": 7896,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T12:15:00-05:00",
-            "ticker": "VRTX",
-            "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
-            "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 535.7185,
-                "50": 528.427,
-                "200": 489.2593
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "above",
-                  "crossover": null
-                },
-                "20/200": {
-                  "position": "above",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "above",
-                  "crossover": null
-                }
-              }
-            }
+            "detected_at": "2026-12-15T10:54:36.646037-05:00",
+            "caught_up": true,
+            "daily_trend": null
           }
         ],
         "email_candidates": [
           {
-            "status": "Buy alert",
-            "levels": {
-              "stop": 104.41,
-              "target": 104.78
+            "status": "Building toward breakout",
+            "levels": null,
+            "price": 243.915,
+            "gain_pct": 3.49,
+            "trigger": 244.17,
+            "relative_volume": 2.175,
+            "shares": 18141,
+            "usual_shares": 8340,
+            "observed_at": "2026-12-15T10:50:00-05:00",
+            "first_flagged_at": "2026-12-15T10:45:00-05:00",
+            "ticker": "CEG",
+            "filing": {
+              "form": "8-K",
+              "date": "2026-12-09",
+              "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000125/ceg-20261209.htm",
+              "signals": []
             },
-            "price": 104.755,
-            "gain_pct": 1.95,
-            "trigger": 104.625,
-            "relative_volume": 2.457,
-            "shares": 63618,
-            "usual_shares": 25888,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T11:10:00-05:00",
-            "first_buy_at": "2026-12-14T11:30:00-05:00",
-            "ticker": "SBUX",
-            "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
+            "detected_at": "2026-12-15T10:54:36.646037-05:00",
             "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 107.4485,
-                "50": 103.3563,
-                "200": 101.5373
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "above",
-                  "crossover": null
-                },
-                "20/200": {
-                  "position": "above",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "above",
-                  "crossover": null
-                }
-              }
-            }
+            "daily_trend": null
           },
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 453.69,
-            "gain_pct": 4.31,
-            "trigger": 453.74,
-            "relative_volume": 1.759,
-            "shares": 22501,
-            "usual_shares": 12792,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T15:55:00-05:00",
-            "ticker": "SNPS",
+            "price": 77.765,
+            "gain_pct": 1.03,
+            "trigger": 78.13,
+            "relative_volume": 1.142,
+            "shares": 49936,
+            "usual_shares": 43715,
+            "observed_at": "2026-12-15T10:40:00-05:00",
+            "first_flagged_at": "2026-12-15T10:40:00-05:00",
+            "ticker": "XEL",
             "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
-            "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 426.8785,
-                "50": 452.8014,
-                "200": 440.2178
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "20/200": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "above",
-                  "crossover": null
-                }
-              }
-            }
-          },
-          {
-            "status": "Building toward breakout",
-            "levels": null,
-            "price": 410.865,
-            "gain_pct": 2.0,
-            "trigger": 411.42,
-            "relative_volume": 1.537,
-            "shares": 11576,
-            "usual_shares": 7532,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T12:00:00-05:00",
-            "ticker": "ISRG",
-            "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
-            "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 420.352,
-                "50": 429.7516,
-                "200": 422.3569
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "20/200": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "above",
-                  "crossover": null
-                }
-              }
-            }
-          },
-          {
-            "status": "Building toward breakout",
-            "levels": null,
-            "price": 158.06,
-            "gain_pct": -0.11,
-            "trigger": 158.8,
-            "relative_volume": 1.407,
-            "shares": 28122,
-            "usual_shares": 19981,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T12:45:00-05:00",
-            "first_buy_at": "2026-12-14T13:30:00-05:00",
-            "ticker": "TMUS",
-            "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
-            "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 166.8545,
-                "50": 161.8832,
-                "200": 181.8699
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "above",
-                  "crossover": null
-                },
-                "20/200": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "below",
-                  "crossover": null
-                }
-              }
-            }
-          },
-          {
-            "status": "Building toward breakout",
-            "levels": null,
-            "price": 530.5,
-            "gain_pct": 1.66,
-            "trigger": 530.97,
-            "relative_volume": 1.117,
-            "shares": 8821,
-            "usual_shares": 7896,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T12:15:00-05:00",
-            "ticker": "VRTX",
-            "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
-            "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 535.7185,
-                "50": 528.427,
-                "200": 489.2593
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "above",
-                  "crossover": null
-                },
-                "20/200": {
-                  "position": "above",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "above",
-                  "crossover": null
-                }
-              }
-            }
+            "detected_at": "2026-12-15T10:54:36.646037-05:00",
+            "caught_up": true,
+            "daily_trend": null
           }
         ],
-        "total_signals": 5
+        "total_signals": 2
       }
     },
     {
       "name": "Russell 2000",
       "source": "IWM",
       "symbols": 2010,
-      "covered": 1866,
-      "qualified": 268,
+      "covered": 1406,
+      "qualified": 114,
       "movers": [
         {
-          "ticker": "SOC",
-          "price": 0.5717,
-          "gain_pct": 34.01,
-          "prior_close": 0.4266,
-          "near_high": 0.9885872384575479,
-          "iex_shares": 364783,
-          "iex_dollar_volume": 184724,
-          "bar_at": "2026-12-14T15:57:00-05:00",
-          "prior_session_volume_pct": 90.7,
+          "ticker": "BZAI",
+          "price": 0.2885,
+          "gain_pct": 247.59,
+          "prior_close": 0.083,
+          "near_high": 0.9202551834130781,
+          "iex_shares": 2048331,
+          "iex_dollar_volume": 469684,
+          "bar_at": "2026-12-15T10:53:00-05:00",
+          "prior_session_volume_pct": 1066.7,
           "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-11",
-            "feed": "SIP",
-            "sma": {
-              "20": 0.5977,
-              "50": 1.9098,
-              "200": 7.6099
-            },
-            "pairs": {
-              "20/50": {
-                "position": "below",
-                "crossover": null
-              },
-              "20/200": {
-                "position": "below",
-                "crossover": null
-              },
-              "50/200": {
-                "position": "below",
-                "crossover": null
-              }
-            }
-          }
+          "daily_trend": null
         },
         {
-          "ticker": "VOGX",
-          "price": 14.56,
-          "gain_pct": 33.09,
-          "prior_close": 10.94,
-          "near_high": 0.8564705882352941,
-          "iex_shares": 9927,
-          "iex_dollar_volume": 155227,
-          "bar_at": "2026-12-14T15:50:00-05:00",
-          "prior_session_volume_pct": 120.5,
-          "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-11",
-            "feed": "SIP",
-            "sma": {
-              "20": 13.2133,
-              "50": 16.1841
-            },
-            "pairs": {
-              "20/50": {
-                "position": "below",
-                "crossover": null
-              }
-            }
-          }
-        },
-        {
-          "ticker": "TMCI",
-          "price": 5.475,
-          "gain_pct": 29.74,
-          "prior_close": 4.22,
-          "near_high": 0.9741992882562277,
-          "iex_shares": 46131,
-          "iex_dollar_volume": 242187,
-          "bar_at": "2026-12-14T15:57:00-05:00",
-          "prior_session_volume_pct": 114.2,
-          "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-11",
-            "feed": "SIP",
-            "sma": {
-              "20": 4.341,
-              "50": 4.3377,
-              "200": 3.5549
-            },
-            "pairs": {
-              "20/50": {
-                "position": "above",
-                "crossover": null
-              },
-              "20/200": {
-                "position": "above",
-                "crossover": null
-              },
-              "50/200": {
-                "position": "above",
-                "crossover": null
-              }
-            }
-          }
-        },
-        {
-          "ticker": "SSTK",
-          "price": 2.46,
-          "gain_pct": 26.48,
-          "prior_close": 1.945,
-          "near_high": 0.9371428571428572,
-          "iex_shares": 105165,
-          "iex_dollar_volume": 252896,
-          "bar_at": "2026-12-14T15:57:00-05:00",
-          "prior_session_volume_pct": 216.3,
-          "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-11",
-            "feed": "SIP",
-            "sma": {
-              "20": 2.2515,
-              "50": 3.321,
-              "200": 9.5743
-            },
-            "pairs": {
-              "20/50": {
-                "position": "below",
-                "crossover": null
-              },
-              "20/200": {
-                "position": "below",
-                "crossover": null
-              },
-              "50/200": {
-                "position": "below",
-                "crossover": null
-              }
-            }
-          }
-        },
-        {
-          "ticker": "BRVE",
-          "price": 33.65,
-          "gain_pct": 23.08,
-          "prior_close": 27.34,
-          "near_high": 0.9691820276497696,
-          "iex_shares": 97002,
-          "iex_dollar_volume": 3165061,
-          "bar_at": "2026-12-14T15:56:00-05:00",
-          "prior_session_volume_pct": 289.7,
-          "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-11",
-            "feed": "SIP",
-            "sma": {
-              "20": 23.969,
-              "50": 21.7478
-            },
-            "pairs": {
-              "20/50": {
-                "position": "above",
-                "crossover": null
-              }
-            }
-          }
-        },
-        {
-          "ticker": "DMRA",
-          "price": 31.865,
-          "gain_pct": 21.53,
-          "prior_close": 26.22,
+          "ticker": "PUSA",
+          "price": 2.34,
+          "gain_pct": 20.62,
+          "prior_close": 1.94,
           "near_high": 1.0,
-          "iex_shares": 92163,
-          "iex_dollar_volume": 2794282,
-          "bar_at": "2026-12-14T15:56:00-05:00",
-          "prior_session_volume_pct": 310.8,
+          "iex_shares": 59053,
+          "iex_dollar_volume": 131492,
+          "bar_at": "2026-12-15T10:53:00-05:00",
+          "prior_session_volume_pct": 54.1,
           "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-11",
-            "feed": "SIP",
-            "sma": {
-              "20": 25.1148,
-              "50": 22.7464,
-              "200": 25.2844
-            },
-            "pairs": {
-              "20/50": {
-                "position": "above",
-                "crossover": null
-              },
-              "20/200": {
-                "position": "below",
-                "crossover": null
-              },
-              "50/200": {
-                "position": "below",
-                "crossover": null
-              }
-            }
-          }
+          "daily_trend": null
         },
         {
-          "ticker": "IRLA",
-          "price": 58.185,
-          "gain_pct": 20.5,
-          "prior_close": 48.285,
-          "near_high": 0.9747047491414692,
-          "iex_shares": 17102,
-          "iex_dollar_volume": 975213,
-          "bar_at": "2026-12-14T15:51:00-05:00",
-          "prior_session_volume_pct": 111.1,
+          "ticker": "KDK",
+          "price": 1.605,
+          "gain_pct": 18.45,
+          "prior_close": 1.355,
+          "near_high": 1.0,
+          "iex_shares": 194325,
+          "iex_dollar_volume": 296596,
+          "bar_at": "2026-12-15T10:53:00-05:00",
+          "prior_session_volume_pct": 53.0,
           "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-11",
-            "feed": "SIP",
-            "sma": {
-              "20": 44.9368,
-              "50": 37.4414,
-              "200": 27.4852
-            },
-            "pairs": {
-              "20/50": {
-                "position": "above",
-                "crossover": null
-              },
-              "20/200": {
-                "position": "above",
-                "crossover": null
-              },
-              "50/200": {
-                "position": "above",
-                "crossover": null
-              }
-            }
-          }
+          "daily_trend": null
         },
         {
-          "ticker": "ALLO",
-          "price": 0.7886,
-          "gain_pct": 20.4,
-          "prior_close": 0.655,
-          "near_high": 0.9959585753978277,
-          "iex_shares": 548388,
-          "iex_dollar_volume": 402713,
-          "bar_at": "2026-12-14T15:56:00-05:00",
-          "prior_session_volume_pct": 509.3,
+          "ticker": "RLAY",
+          "price": 22.93,
+          "gain_pct": 17.17,
+          "prior_close": 19.57,
+          "near_high": 0.9922111639982691,
+          "iex_shares": 300433,
+          "iex_dollar_volume": 6800360,
+          "bar_at": "2026-12-15T10:53:00-05:00",
+          "prior_session_volume_pct": 116.7,
+          "filing": {
+            "form": "8-K",
+            "date": "2026-12-14",
+            "url": "https://www.sec.gov/Archives/edgar/data/1812364/000119312526495912/rlay-20261214.htm",
+            "signals": []
+          },
+          "daily_trend": null
+        },
+        {
+          "ticker": "NUAI",
+          "price": 5.05,
+          "gain_pct": 16.36,
+          "prior_close": 4.34,
+          "near_high": 0.9901960784313726,
+          "iex_shares": 226012,
+          "iex_dollar_volume": 1082404,
+          "bar_at": "2026-12-15T10:53:00-05:00",
+          "prior_session_volume_pct": 51.8,
           "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-11",
-            "feed": "SIP",
-            "sma": {
-              "20": 0.6961,
-              "50": 1.0238,
-              "200": 1.8297
-            },
-            "pairs": {
-              "20/50": {
-                "position": "below",
-                "crossover": null
-              },
-              "20/200": {
-                "position": "below",
-                "crossover": null
-              },
-              "50/200": {
-                "position": "below",
-                "crossover": null
-              }
-            }
-          }
+          "daily_trend": null
+        },
+        {
+          "ticker": "SMHI",
+          "price": 9.28,
+          "gain_pct": 14.29,
+          "prior_close": 8.12,
+          "near_high": 0.9903948772678762,
+          "iex_shares": 62583,
+          "iex_dollar_volume": 580525,
+          "bar_at": "2026-12-15T10:52:00-05:00",
+          "prior_session_volume_pct": 781.1,
+          "filing": {
+            "form": "8-K",
+            "date": "2026-12-14",
+            "url": "https://www.sec.gov/Archives/edgar/data/1690334/000119312526496167/d184405d8k.htm",
+            "signals": []
+          },
+          "daily_trend": null
+        },
+        {
+          "ticker": "PLAY",
+          "price": 5.815,
+          "gain_pct": 13.57,
+          "prior_close": 5.12,
+          "near_high": 1.0,
+          "iex_shares": 43441,
+          "iex_dollar_volume": 237682,
+          "bar_at": "2026-12-15T10:53:00-05:00",
+          "prior_session_volume_pct": 32.3,
+          "filing": {
+            "form": "8-K",
+            "date": "2026-12-14",
+            "url": "https://www.sec.gov/Archives/edgar/data/1525769/000152576926000052/play-20261214.htm",
+            "signals": []
+          },
+          "daily_trend": null
+        },
+        {
+          "ticker": "MANE",
+          "price": 144.75,
+          "gain_pct": 12.51,
+          "prior_close": 128.66,
+          "near_high": 0.9698817380816778,
+          "iex_shares": 45482,
+          "iex_dollar_volume": 6618776,
+          "bar_at": "2026-12-15T10:52:00-05:00",
+          "prior_session_volume_pct": 184.5,
+          "filing": null,
+          "daily_trend": null
         }
       ],
       "early": {
         "screened": 24,
-        "compared": 21,
+        "compared": 19,
         "signals": [
           {
             "status": "Buy alert",
             "levels": {
-              "stop": 39.27,
-              "target": 39.51
+              "stop": 8.77,
+              "target": 9.07
             },
-            "price": 39.505,
-            "gain_pct": 1.53,
-            "trigger": 39.395,
-            "relative_volume": 1.993,
-            "shares": 46950,
-            "usual_shares": 23553,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T10:50:00-05:00",
-            "first_buy_at": "2026-12-14T13:35:00-05:00",
-            "ticker": "CTRE",
+            "price": 8.99,
+            "gain_pct": -0.88,
+            "trigger": 8.925,
+            "relative_volume": 2.051,
+            "shares": 37591,
+            "usual_shares": 18325,
+            "observed_at": "2026-12-15T10:50:00-05:00",
+            "first_flagged_at": "2026-12-15T10:50:00-05:00",
+            "first_buy_at": "2026-12-15T10:50:00-05:00",
+            "ticker": "LUNR",
             "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
+            "detected_at": "2026-12-15T10:54:36.646037-05:00",
             "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 38.001,
-                "50": 37.2482,
-                "200": 38.9304
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "above",
-                  "crossover": null
-                },
-                "20/200": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "below",
-                  "crossover": null
-                }
-              }
-            }
-          },
-          {
-            "status": "Buy alert",
-            "levels": {
-              "stop": 135.12,
-              "target": 135.77
-            },
-            "price": 135.575,
-            "gain_pct": 1.94,
-            "trigger": 135.47,
-            "relative_volume": 1.653,
-            "shares": 7891,
-            "usual_shares": 4775,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T15:55:00-05:00",
-            "first_buy_at": "2026-12-14T15:55:00-05:00",
-            "ticker": "BOOT",
-            "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
-            "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 136.029,
-                "50": 129.1772,
-                "200": 150.3169
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "above",
-                  "crossover": null
-                },
-                "20/200": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "below",
-                  "crossover": null
-                }
-              }
-            }
+            "daily_trend": null
           },
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 27.7,
-            "gain_pct": 3.07,
-            "trigger": 27.715,
-            "relative_volume": 2.227,
-            "shares": 35477,
-            "usual_shares": 15931,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T13:15:00-05:00",
-            "ticker": "LFTO",
+            "price": 29.25,
+            "gain_pct": -0.07,
+            "trigger": 29.25,
+            "relative_volume": 2.345,
+            "shares": 31073,
+            "usual_shares": 13250,
+            "observed_at": "2026-12-15T10:50:00-05:00",
+            "first_flagged_at": "2026-12-15T10:40:00-05:00",
+            "ticker": "RXO",
             "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
+            "detected_at": "2026-12-15T10:54:36.646037-05:00",
             "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 24.6415,
-                "50": 19.6942
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "above",
-                  "crossover": null
-                }
-              }
-            }
+            "daily_trend": null
           },
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 6.135,
-            "gain_pct": 4.96,
-            "trigger": 6.145,
-            "relative_volume": 1.575,
-            "shares": 108537,
-            "usual_shares": 68894,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T11:45:00-05:00",
-            "first_buy_at": "2026-12-14T12:45:00-05:00",
-            "ticker": "WU",
+            "price": 10.42,
+            "gain_pct": 1.46,
+            "trigger": 10.46,
+            "relative_volume": 1.574,
+            "shares": 53932,
+            "usual_shares": 34267,
+            "observed_at": "2026-12-15T10:50:00-05:00",
+            "first_flagged_at": "2026-12-15T10:50:00-05:00",
+            "ticker": "CORZ",
             "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
+            "detected_at": "2026-12-15T10:54:36.646037-05:00",
             "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 6.2705,
-                "50": 6.3026,
-                "200": 7.6127
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "below",
-                  "crossover": "bearish"
-                },
-                "20/200": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "below",
-                  "crossover": null
-                }
-              }
-            }
+            "daily_trend": null
           },
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 21.125,
-            "gain_pct": 0.12,
-            "trigger": 21.125,
-            "relative_volume": 1.276,
-            "shares": 27506,
-            "usual_shares": 21560,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T12:15:00-05:00",
-            "first_buy_at": "2026-12-14T12:20:00-05:00",
-            "ticker": "MGY",
+            "price": 4.4,
+            "gain_pct": 2.33,
+            "trigger": 4.405,
+            "relative_volume": 1.497,
+            "shares": 144224,
+            "usual_shares": 96321,
+            "observed_at": "2026-12-15T10:40:00-05:00",
+            "first_flagged_at": "2026-12-15T10:40:00-05:00",
+            "ticker": "RIG",
             "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
-            "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 23.0515,
-                "50": 24.0802,
-                "200": 26.7414
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "20/200": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "below",
-                  "crossover": null
-                }
-              }
-            }
+            "detected_at": "2026-12-15T10:54:36.646037-05:00",
+            "caught_up": true,
+            "daily_trend": null
           }
         ],
         "email_candidates": [
           {
             "status": "Buy alert",
             "levels": {
-              "stop": 39.27,
-              "target": 39.51
+              "stop": 8.77,
+              "target": 9.07
             },
-            "price": 39.505,
-            "gain_pct": 1.53,
-            "trigger": 39.395,
-            "relative_volume": 1.993,
-            "shares": 46950,
-            "usual_shares": 23553,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T10:50:00-05:00",
-            "first_buy_at": "2026-12-14T13:35:00-05:00",
-            "ticker": "CTRE",
+            "price": 8.99,
+            "gain_pct": -0.88,
+            "trigger": 8.925,
+            "relative_volume": 2.051,
+            "shares": 37591,
+            "usual_shares": 18325,
+            "observed_at": "2026-12-15T10:50:00-05:00",
+            "first_flagged_at": "2026-12-15T10:50:00-05:00",
+            "first_buy_at": "2026-12-15T10:50:00-05:00",
+            "ticker": "LUNR",
             "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
+            "detected_at": "2026-12-15T10:54:36.646037-05:00",
             "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 38.001,
-                "50": 37.2482,
-                "200": 38.9304
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "above",
-                  "crossover": null
-                },
-                "20/200": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "below",
-                  "crossover": null
-                }
-              }
-            }
-          },
-          {
-            "status": "Buy alert",
-            "levels": {
-              "stop": 135.12,
-              "target": 135.77
-            },
-            "price": 135.575,
-            "gain_pct": 1.94,
-            "trigger": 135.47,
-            "relative_volume": 1.653,
-            "shares": 7891,
-            "usual_shares": 4775,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T15:55:00-05:00",
-            "first_buy_at": "2026-12-14T15:55:00-05:00",
-            "ticker": "BOOT",
-            "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
-            "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 136.029,
-                "50": 129.1772,
-                "200": 150.3169
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "above",
-                  "crossover": null
-                },
-                "20/200": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "below",
-                  "crossover": null
-                }
-              }
-            }
+            "daily_trend": null
           },
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 27.7,
-            "gain_pct": 3.07,
-            "trigger": 27.715,
-            "relative_volume": 2.227,
-            "shares": 35477,
-            "usual_shares": 15931,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T13:15:00-05:00",
-            "ticker": "LFTO",
+            "price": 29.25,
+            "gain_pct": -0.07,
+            "trigger": 29.25,
+            "relative_volume": 2.345,
+            "shares": 31073,
+            "usual_shares": 13250,
+            "observed_at": "2026-12-15T10:50:00-05:00",
+            "first_flagged_at": "2026-12-15T10:40:00-05:00",
+            "ticker": "RXO",
             "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
+            "detected_at": "2026-12-15T10:54:36.646037-05:00",
             "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 24.6415,
-                "50": 19.6942
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "above",
-                  "crossover": null
-                }
-              }
-            }
+            "daily_trend": null
           },
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 6.135,
-            "gain_pct": 4.96,
-            "trigger": 6.145,
-            "relative_volume": 1.575,
-            "shares": 108537,
-            "usual_shares": 68894,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T11:45:00-05:00",
-            "first_buy_at": "2026-12-14T12:45:00-05:00",
-            "ticker": "WU",
+            "price": 10.42,
+            "gain_pct": 1.46,
+            "trigger": 10.46,
+            "relative_volume": 1.574,
+            "shares": 53932,
+            "usual_shares": 34267,
+            "observed_at": "2026-12-15T10:50:00-05:00",
+            "first_flagged_at": "2026-12-15T10:50:00-05:00",
+            "ticker": "CORZ",
             "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
+            "detected_at": "2026-12-15T10:54:36.646037-05:00",
             "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 6.2705,
-                "50": 6.3026,
-                "200": 7.6127
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "below",
-                  "crossover": "bearish"
-                },
-                "20/200": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "below",
-                  "crossover": null
-                }
-              }
-            }
+            "daily_trend": null
           },
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 21.125,
-            "gain_pct": 0.12,
-            "trigger": 21.125,
-            "relative_volume": 1.276,
-            "shares": 27506,
-            "usual_shares": 21560,
-            "observed_at": "2026-12-14T15:55:00-05:00",
-            "first_flagged_at": "2026-12-14T12:15:00-05:00",
-            "first_buy_at": "2026-12-14T12:20:00-05:00",
-            "ticker": "MGY",
+            "price": 4.4,
+            "gain_pct": 2.33,
+            "trigger": 4.405,
+            "relative_volume": 1.497,
+            "shares": 144224,
+            "usual_shares": 96321,
+            "observed_at": "2026-12-15T10:40:00-05:00",
+            "first_flagged_at": "2026-12-15T10:40:00-05:00",
+            "ticker": "RIG",
             "filing": null,
-            "detected_at": "2026-12-14T15:57:01.435700-05:00",
-            "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-11",
-              "feed": "SIP",
-              "sma": {
-                "20": 23.0515,
-                "50": 24.0802,
-                "200": 26.7414
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "20/200": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "below",
-                  "crossover": null
-                }
-              }
-            }
+            "detected_at": "2026-12-15T10:54:36.646037-05:00",
+            "caught_up": true,
+            "daily_trend": null
           }
         ],
-        "total_signals": 5
+        "total_signals": 4
       }
     }
   ],
-  "session_date": "2026-12-14",
+  "session_date": "2026-12-15",
   "early_history": {
-    "AVGO": {
-      "first_flagged_at": "2026-12-14T10:55:00-05:00",
-      "first_buy_at": "2026-12-14T11:05:00-05:00"
-    },
-    "BRK.B": {
-      "first_flagged_at": "2026-12-14T11:00:00-05:00",
-      "first_buy_at": "2026-12-14T13:30:00-05:00"
-    },
     "CEG": {
-      "first_flagged_at": "2026-12-14T10:55:00-05:00",
-      "first_buy_at": "2026-12-14T11:15:00-05:00"
+      "first_flagged_at": "2026-12-15T10:45:00-05:00"
     },
-    "COST": {
-      "first_flagged_at": "2026-12-14T11:00:00-05:00",
-      "first_buy_at": "2026-12-14T12:45:00-05:00"
-    },
-    "CTRE": {
-      "first_flagged_at": "2026-12-14T10:50:00-05:00",
-      "first_buy_at": "2026-12-14T13:35:00-05:00"
-    },
-    "GOOGL": {
-      "first_flagged_at": "2026-12-14T11:00:00-05:00"
-    },
-    "HZN": {
-      "first_flagged_at": "2026-12-14T11:00:00-05:00",
-      "first_buy_at": "2026-12-14T11:00:00-05:00"
-    },
-    "JNJ": {
-      "first_flagged_at": "2026-12-14T10:55:00-05:00",
-      "first_buy_at": "2026-12-14T11:40:00-05:00"
-    },
-    "KO": {
-      "first_flagged_at": "2026-12-14T10:55:00-05:00",
-      "first_buy_at": "2026-12-14T12:45:00-05:00"
-    },
-    "MSFT": {
-      "first_flagged_at": "2026-12-14T11:00:00-05:00"
-    },
-    "PM": {
-      "first_flagged_at": "2026-12-14T10:50:00-05:00",
-      "first_buy_at": "2026-12-14T13:10:00-05:00"
-    },
-    "SPCX": {
-      "first_flagged_at": "2026-12-14T10:55:00-05:00",
-      "first_buy_at": "2026-12-14T12:40:00-05:00"
-    },
-    "TSLA": {
-      "first_flagged_at": "2026-12-14T10:55:00-05:00"
-    },
-    "V": {
-      "first_flagged_at": "2026-12-14T11:00:00-05:00",
-      "first_buy_at": "2026-12-14T13:15:00-05:00"
-    },
-    "AAPL": {
-      "first_flagged_at": "2026-12-14T11:05:00-05:00"
-    },
-    "BRZE": {
-      "first_flagged_at": "2026-12-14T11:05:00-05:00",
-      "first_buy_at": "2026-12-14T11:35:00-05:00"
-    },
-    "ABBV": {
-      "first_flagged_at": "2026-12-14T11:10:00-05:00",
-      "first_buy_at": "2026-12-14T15:20:00-05:00"
-    },
-    "QBTS": {
-      "first_flagged_at": "2026-12-14T11:10:00-05:00"
-    },
-    "SBUX": {
-      "first_flagged_at": "2026-12-14T11:10:00-05:00",
-      "first_buy_at": "2026-12-14T11:30:00-05:00"
-    },
-    "BAC": {
-      "first_flagged_at": "2026-12-14T11:15:00-05:00"
-    },
-    "SYNA": {
-      "first_flagged_at": "2026-12-14T11:15:00-05:00"
-    },
-    "ASML": {
-      "first_flagged_at": "2026-12-14T11:20:00-05:00"
-    },
-    "DELL": {
-      "first_flagged_at": "2026-12-14T11:20:00-05:00"
-    },
-    "MRNA": {
-      "first_flagged_at": "2026-12-14T11:20:00-05:00"
-    },
-    "NVDA": {
-      "first_flagged_at": "2026-12-14T11:20:00-05:00"
-    },
-    "SHOP": {
-      "first_flagged_at": "2026-12-14T11:20:00-05:00",
-      "first_buy_at": "2026-12-14T13:05:00-05:00"
-    },
-    "VRDN": {
-      "first_flagged_at": "2026-12-14T11:20:00-05:00",
-      "first_buy_at": "2026-12-14T11:20:00-05:00"
-    },
-    "CDNA": {
-      "first_flagged_at": "2026-12-14T11:30:00-05:00",
-      "first_buy_at": "2026-12-14T14:00:00-05:00"
-    },
-    "KLAC": {
-      "first_flagged_at": "2026-12-14T11:30:00-05:00",
-      "first_buy_at": "2026-12-14T11:30:00-05:00"
-    },
-    "LRCX": {
-      "first_flagged_at": "2026-12-14T11:30:00-05:00"
-    },
-    "MRVL": {
-      "first_flagged_at": "2026-12-14T11:30:00-05:00"
-    },
-    "MDT": {
-      "first_flagged_at": "2026-12-14T11:35:00-05:00"
-    },
-    "AMGN": {
-      "first_flagged_at": "2026-12-14T11:40:00-05:00",
-      "first_buy_at": "2026-12-14T12:50:00-05:00"
-    },
-    "COMP": {
-      "first_flagged_at": "2026-12-14T11:40:00-05:00"
-    },
-    "EPRT": {
-      "first_flagged_at": "2026-12-14T11:40:00-05:00"
-    },
-    "GOOG": {
-      "first_flagged_at": "2026-12-14T11:40:00-05:00"
-    },
-    "LLY": {
-      "first_flagged_at": "2026-12-14T11:40:00-05:00",
-      "first_buy_at": "2026-12-14T13:40:00-05:00"
-    },
-    "MAC": {
-      "first_flagged_at": "2026-12-14T11:40:00-05:00"
-    },
-    "MMED": {
-      "first_flagged_at": "2026-12-14T11:40:00-05:00",
-      "first_buy_at": "2026-12-14T11:40:00-05:00"
-    },
-    "PEP": {
-      "first_flagged_at": "2026-12-14T11:40:00-05:00",
-      "first_buy_at": "2026-12-14T13:20:00-05:00"
-    },
-    "ROST": {
-      "first_flagged_at": "2026-12-14T11:40:00-05:00"
-    },
-    "MA": {
-      "first_flagged_at": "2026-12-14T11:45:00-05:00",
-      "first_buy_at": "2026-12-14T13:10:00-05:00"
-    },
-    "VRNS": {
-      "first_flagged_at": "2026-12-14T11:45:00-05:00",
-      "first_buy_at": "2026-12-14T11:55:00-05:00"
-    },
-    "WU": {
-      "first_flagged_at": "2026-12-14T11:45:00-05:00",
-      "first_buy_at": "2026-12-14T12:45:00-05:00"
-    },
-    "ISRG": {
-      "first_flagged_at": "2026-12-14T12:00:00-05:00"
-    },
-    "RYTM": {
-      "first_flagged_at": "2026-12-14T12:00:00-05:00",
-      "first_buy_at": "2026-12-14T12:00:00-05:00"
-    },
-    "VLY": {
-      "first_flagged_at": "2026-12-14T12:00:00-05:00",
-      "first_buy_at": "2026-12-14T13:15:00-05:00"
-    },
-    "ABNB": {
-      "first_flagged_at": "2026-12-14T12:05:00-05:00",
-      "first_buy_at": "2026-12-14T14:35:00-05:00"
-    },
-    "TXG": {
-      "first_flagged_at": "2026-12-14T12:05:00-05:00",
-      "first_buy_at": "2026-12-14T15:30:00-05:00"
-    },
-    "C": {
-      "first_flagged_at": "2026-12-14T12:10:00-05:00"
-    },
-    "FANG": {
-      "first_flagged_at": "2026-12-14T12:10:00-05:00",
-      "first_buy_at": "2026-12-14T13:35:00-05:00"
-    },
-    "FLG": {
-      "first_flagged_at": "2026-12-14T12:15:00-05:00",
-      "first_buy_at": "2026-12-14T13:15:00-05:00"
+    "CORZ": {
+      "first_flagged_at": "2026-12-15T10:50:00-05:00"
     },
     "GEV": {
-      "first_flagged_at": "2026-12-14T12:15:00-05:00",
-      "first_buy_at": "2026-12-14T13:35:00-05:00"
+      "first_flagged_at": "2026-12-15T10:45:00-05:00"
     },
-    "LIN": {
-      "first_flagged_at": "2026-12-14T12:15:00-05:00",
-      "first_buy_at": "2026-12-14T12:45:00-05:00"
+    "KO": {
+      "first_flagged_at": "2026-12-15T10:40:00-05:00"
     },
-    "MGY": {
-      "first_flagged_at": "2026-12-14T12:15:00-05:00",
-      "first_buy_at": "2026-12-14T12:20:00-05:00"
+    "LLY": {
+      "first_flagged_at": "2026-12-15T10:40:00-05:00"
     },
-    "VRTX": {
-      "first_flagged_at": "2026-12-14T12:15:00-05:00"
+    "LUNR": {
+      "first_flagged_at": "2026-12-15T10:50:00-05:00",
+      "first_buy_at": "2026-12-15T10:50:00-05:00"
     },
-    "XOM": {
-      "first_flagged_at": "2026-12-14T12:20:00-05:00",
-      "first_buy_at": "2026-12-14T12:25:00-05:00"
+    "RIG": {
+      "first_flagged_at": "2026-12-15T10:40:00-05:00"
     },
-    "CVS": {
-      "first_flagged_at": "2026-12-14T12:25:00-05:00"
+    "RXO": {
+      "first_flagged_at": "2026-12-15T10:40:00-05:00"
     },
-    "DIS": {
-      "first_flagged_at": "2026-12-14T12:25:00-05:00",
-      "first_buy_at": "2026-12-14T15:50:00-05:00"
-    },
-    "HBAN": {
-      "first_flagged_at": "2026-12-14T12:25:00-05:00",
-      "first_buy_at": "2026-12-14T13:20:00-05:00"
-    },
-    "T": {
-      "first_flagged_at": "2026-12-14T12:25:00-05:00"
-    },
-    "CIEN": {
-      "first_flagged_at": "2026-12-14T12:35:00-05:00"
-    },
-    "DXCM": {
-      "first_flagged_at": "2026-12-14T12:35:00-05:00"
-    },
-    "PG": {
-      "first_flagged_at": "2026-12-14T12:35:00-05:00",
-      "first_buy_at": "2026-12-14T13:10:00-05:00"
-    },
-    "TGTX": {
-      "first_flagged_at": "2026-12-14T12:35:00-05:00"
-    },
-    "UBER": {
-      "first_flagged_at": "2026-12-14T12:40:00-05:00",
-      "first_buy_at": "2026-12-14T15:05:00-05:00"
-    },
-    "NKE": {
-      "first_flagged_at": "2026-12-14T12:45:00-05:00",
-      "first_buy_at": "2026-12-14T12:45:00-05:00"
-    },
-    "PLTR": {
-      "first_flagged_at": "2026-12-14T12:45:00-05:00"
-    },
-    "TMUS": {
-      "first_flagged_at": "2026-12-14T12:45:00-05:00",
-      "first_buy_at": "2026-12-14T13:30:00-05:00"
-    },
-    "CSCO": {
-      "first_flagged_at": "2026-12-14T12:50:00-05:00",
-      "first_buy_at": "2026-12-14T13:30:00-05:00"
-    },
-    "CSX": {
-      "first_flagged_at": "2026-12-14T12:50:00-05:00",
-      "first_buy_at": "2026-12-14T12:50:00-05:00"
-    },
-    "PFE": {
-      "first_flagged_at": "2026-12-14T13:00:00-05:00",
-      "first_buy_at": "2026-12-14T13:10:00-05:00"
-    },
-    "CMCSA": {
-      "first_flagged_at": "2026-12-14T13:10:00-05:00"
-    },
-    "TJX": {
-      "first_flagged_at": "2026-12-14T13:10:00-05:00",
-      "first_buy_at": "2026-12-14T14:15:00-05:00"
-    },
-    "TTAN": {
-      "first_flagged_at": "2026-12-14T13:10:00-05:00"
-    },
-    "CDNS": {
-      "first_flagged_at": "2026-12-14T13:15:00-05:00",
-      "first_buy_at": "2026-12-14T13:25:00-05:00"
-    },
-    "LFTO": {
-      "first_flagged_at": "2026-12-14T13:15:00-05:00"
-    },
-    "UNH": {
-      "first_flagged_at": "2026-12-14T13:15:00-05:00",
-      "first_buy_at": "2026-12-14T13:15:00-05:00"
-    },
-    "DASH": {
-      "first_flagged_at": "2026-12-14T13:25:00-05:00"
-    },
-    "BIP": {
-      "first_flagged_at": "2026-12-14T13:45:00-05:00",
-      "first_buy_at": "2026-12-14T13:45:00-05:00"
-    },
-    "ORCL": {
-      "first_flagged_at": "2026-12-14T13:45:00-05:00",
-      "first_buy_at": "2026-12-14T13:45:00-05:00"
-    },
-    "RKLB": {
-      "first_flagged_at": "2026-12-14T14:05:00-05:00",
-      "first_buy_at": "2026-12-14T14:45:00-05:00"
-    },
-    "RTX": {
-      "first_flagged_at": "2026-12-14T14:10:00-05:00",
-      "first_buy_at": "2026-12-14T14:30:00-05:00"
-    },
-    "AMZN": {
-      "first_flagged_at": "2026-12-14T14:15:00-05:00",
-      "first_buy_at": "2026-12-14T15:45:00-05:00"
-    },
-    "EAT": {
-      "first_flagged_at": "2026-12-14T14:30:00-05:00",
-      "first_buy_at": "2026-12-14T14:30:00-05:00"
-    },
-    "STX": {
-      "first_flagged_at": "2026-12-14T14:35:00-05:00"
-    },
-    "UEC": {
-      "first_flagged_at": "2026-12-14T14:40:00-05:00",
-      "first_buy_at": "2026-12-14T14:40:00-05:00"
-    },
-    "ALNY": {
-      "first_flagged_at": "2026-12-14T15:30:00-05:00"
-    },
-    "CPRT": {
-      "first_flagged_at": "2026-12-14T15:40:00-05:00",
-      "first_buy_at": "2026-12-14T15:40:00-05:00"
-    },
-    "MS": {
-      "first_flagged_at": "2026-12-14T15:50:00-05:00"
-    },
-    "BOOT": {
-      "first_flagged_at": "2026-12-14T15:55:00-05:00",
-      "first_buy_at": "2026-12-14T15:55:00-05:00"
-    },
-    "SNPS": {
-      "first_flagged_at": "2026-12-14T15:55:00-05:00"
-    },
-    "VZ": {
-      "first_flagged_at": "2026-12-14T15:55:00-05:00"
+    "XEL": {
+      "first_flagged_at": "2026-12-15T10:40:00-05:00"
     }
   },
-  "early_checked_through": "2026-12-14T15:55:00-05:00",
-  "trend_date": "2026-12-11",
-  "daily_trends": {
-    "ALAB": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 202.684,
-        "50": 249.654,
-        "200": 263.0526
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "AVGO": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 326.741,
-        "50": 334.6002,
-        "200": 367.0614
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "BRK.B": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 576.4255,
-        "50": 555.6962,
-        "200": 507.8308
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "BRVE": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 23.969,
-        "50": 21.7478
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "CEG": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 249.9395,
-        "50": 261.55,
-        "200": 274.9812
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "CIEN": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 264.004,
-        "50": 311.0868,
-        "200": 403.1081
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "COST": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 1091.1645,
-        "50": 1036.787,
-        "200": 985.4345
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "CSCO": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 102.5735,
-        "50": 105.6118,
-        "200": 104.4959
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "CTRE": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 38.001,
-        "50": 37.2482,
-        "200": 38.9304
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "CTY": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 22.8035
-      },
-      "pairs": {}
-    },
-    "DDOG": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 174.0225,
-        "50": 217.3549,
-        "200": 206.6004
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "DMRA": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 25.1148,
-        "50": 22.7464,
-        "200": 25.2844
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "GOOGL": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 282.4413,
-        "50": 305.0686,
-        "200": 335.0307
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "HZN": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 80.4735,
-        "50": 79.9254,
-        "200": 74.662
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "INCY": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 118.7887,
-        "50": 117.1804,
-        "200": 110.5082
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "INDP": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 3.3335,
-        "50": 3.0825,
-        "200": 2.455
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "JNJ": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 270.412,
-        "50": 267.3734,
-        "200": 252.5606
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "KO": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 96.554,
-        "50": 94.0912,
-        "200": 85.0452
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "LITE": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 550.0245,
-        "50": 720.3267,
-        "200": 811.4354
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "LYCA": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 35.5947
-      },
-      "pairs": {}
-    },
-    "MSFT": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 482.0895,
-        "50": 511.0371,
-        "200": 448.6279
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "ORKA": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 100.8495,
-        "50": 93.5578,
-        "200": 79.0507
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "PRM": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 29.298,
-        "50": 28.649,
-        "200": 29.9561
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "QUIK": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 9.4437,
-        "50": 9.4549,
-        "200": 12.8646
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "SKYD": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 6.618,
-        "50": 7.5455,
-        "200": 9.4978
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "SNDK": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 91.4475,
-        "50": 133.1726,
-        "200": 161.566
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "SNPS": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 426.8785,
-        "50": 452.8014,
-        "200": 440.2178
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "SPCX": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 135.9702,
-        "50": 143.6369
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "STX": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 522.272,
-        "50": 606.9247,
-        "200": 711.0281
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "TSLA": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 384.0685,
-        "50": 382.029,
-        "200": 379.8141
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "V": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 424.3625,
-        "50": 411.7828,
-        "200": 356.7748
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "WDC": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 299.116,
-        "50": 333.9806,
-        "200": 423.9884
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "AAPL": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 350.3585,
-        "50": 345.9701,
-        "200": 308.9589
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "BRZE": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 46.521,
-        "50": 41.9456,
-        "200": 28.3975
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "CSIQ": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 5.6258,
-        "50": 8.4053,
-        "200": 13.4303
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "ORCL": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 106.831,
-        "50": 121.3448,
-        "200": 149.6901
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "ABBV": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 290.308,
-        "50": 286.5498,
-        "200": 246.9446
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "IRLA": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 44.9368,
-        "50": 37.4414,
-        "200": 27.4852
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "MRVL": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 145.611,
-        "50": 191.2897,
-        "200": 193.2886
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": "bearish"
-        }
-      }
-    },
-    "QBTS": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 8.517,
-        "50": 10.7067,
-        "200": 17.4407
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "QSI": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 1.0084,
-        "50": 1.208,
-        "200": 0.964
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "SBUX": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 107.4485,
-        "50": 103.3563,
-        "200": 101.5373
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "BAC": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 47.9835,
-        "50": 50.0984,
-        "200": 54.3163
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "IRD": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 4.4515,
-        "50": 4.2132,
-        "200": 4.3844
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "SYNA": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 116.553,
-        "50": 117.4564,
-        "200": 107.2528
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "ASML": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 1341.7818,
-        "50": 1515.9097,
-        "200": 1592.6864
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "DELL": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 328.3295,
-        "50": 409.9334,
-        "200": 363.1673
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "MRNA": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 229.952,
-        "50": 225.9029,
-        "200": 114.0188
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "NVDA": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 145.7055,
-        "50": 184.837,
-        "200": 200.2348
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "SHOP": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 141.801,
-        "50": 154.228,
-        "200": 132.2505
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "VRDN": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 35.553,
-        "50": 28.1675,
-        "200": 22.1514
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "CDNA": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 78.8545,
-        "50": 74.9612,
-        "200": 42.3497
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "KLAC": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 142.8,
-        "50": 157.4302,
-        "200": 181.5291
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "LRCX": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 198.6287,
-        "50": 237.3755,
-        "200": 280.3748
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "MDT": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 96.4535,
-        "50": 95.7594,
-        "200": 87.8942
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "AMGN": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 466.8637,
-        "50": 451.1151,
-        "200": 390.2896
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "COMP": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 10.52,
-        "50": 9.9136,
-        "200": 9.7041
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "EPRT": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 28.4525,
-        "50": 27.3008,
-        "200": 29.9937
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "FBYD": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 4.3933,
-        "50": 6.4195,
-        "200": 10.207
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "GOOG": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 279.363,
-        "50": 302.1054,
-        "200": 332.6369
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "LLY": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 1396.5245,
-        "50": 1333.1888,
-        "200": 1143.3844
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "MAC": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 24.077,
-        "50": 23.9058,
-        "200": 23.0201
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "MMED": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 18.4032,
-        "50": 18.4599
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "PEP": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 140.4295,
-        "50": 136.6492,
-        "200": 143.359
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "PM": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 187.2255,
-        "50": 194.993,
-        "200": 183.4921
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "ROST": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 212.113,
-        "50": 224.117,
-        "200": 226.227
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "MA": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 657.978,
-        "50": 635.04,
-        "200": 554.1781
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "VRNS": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 49.469,
-        "50": 48.9844,
-        "200": 38.5921
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "WU": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 6.2705,
-        "50": 6.3026,
-        "200": 7.6127
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": "bearish"
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "MXCT": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 1.3215,
-        "50": 1.305,
-        "200": 1.1209
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "ISRG": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 420.352,
-        "50": 429.7516,
-        "200": 422.3569
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "RYTM": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 118.449,
-        "50": 104.3086,
-        "200": 98.8447
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "VLY": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 13.628,
-        "50": 13.5496,
-        "200": 13.5934
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "ABNB": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 180.937,
-        "50": 175.2821,
-        "200": 154.418
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "TXG": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 58.2205,
-        "50": 66.761,
-        "200": 46.2934
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "C": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 115.652,
-        "50": 120.7564,
-        "200": 126.8682
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "FANG": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 179.665,
-        "50": 188.0848,
-        "200": 192.1632
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "VOGX": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 13.2133,
-        "50": 16.1841
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "FLG": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 10.095,
-        "50": 10.5676,
-        "200": 12.962
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "GEV": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 755.804,
-        "50": 841.3498,
-        "200": 946.7287
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "LIN": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 519.3625,
-        "50": 510.0554,
-        "200": 500.6624
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "MGY": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 23.0515,
-        "50": 24.0802,
-        "200": 26.7414
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "PCG": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 14.1035,
-        "50": 13.4514,
-        "200": 15.8461
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "VRTX": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 535.7185,
-        "50": 528.427,
-        "200": 489.2593
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "TMCI": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 4.341,
-        "50": 4.3377,
-        "200": 3.5549
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "XOM": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 161.4825,
-        "50": 168.7294,
-        "200": 157.5776
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "DIS": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 126.2505,
-        "50": 117.3734,
-        "200": 105.684
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "HBAN": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 14.56,
-        "50": 15.1704,
-        "200": 16.2678
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "T": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 22.6105,
-        "50": 22.5068,
-        "200": 24.4126
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "CVS": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 83.1075,
-        "50": 86.7246,
-        "200": 89.7496
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "DXCM": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 80.42,
-        "50": 81.8817,
-        "200": 75.944
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "NRG": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 96.323,
-        "50": 97.2438,
-        "200": 125.852
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "PG": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 172.8855,
-        "50": 164.4792,
-        "200": 151.1863
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "TGTX": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 67.021,
-        "50": 61.0153,
-        "200": 48.9708
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "SOC": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 0.5977,
-        "50": 1.9098,
-        "200": 7.6099
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "SSTK": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 2.2515,
-        "50": 3.321,
-        "200": 9.5743
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "UBER": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 65.2315,
-        "50": 67.3452,
-        "200": 71.8237
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "NKE": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 35.456,
-        "50": 36.4888,
-        "200": 42.124
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "PLTR": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 169.932,
-        "50": 181.1022,
-        "200": 156.854
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "TMUS": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 166.8545,
-        "50": 161.8832,
-        "200": 181.8699
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "CSX": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 50.8885,
-        "50": 50.1902,
-        "200": 47.2771
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "PFE": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 28.33,
-        "50": 28.9074,
-        "200": 27.1062
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "CMCSA": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 25.544,
-        "50": 23.766,
-        "200": 25.3368
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "TJX": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 137.7785,
-        "50": 139.504,
-        "200": 148.8445
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "TTAN": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 77.166,
-        "50": 78.1248,
-        "200": 73.0257
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "CDNS": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 303.141,
-        "50": 321.2428,
-        "200": 329.2484
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "LFTO": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 24.6415,
-        "50": 19.6942
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "UNH": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 358.132,
-        "50": 382.4578,
-        "200": 373.3752
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "DASH": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 168.1643,
-        "50": 178.2777,
-        "200": 180.276
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "BIP": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 44.806,
-        "50": 40.4052,
-        "200": 38.3163
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "PFG": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 107.722,
-        "50": 109.6015,
-        "200": 105.937
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "RKLB": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 54.311,
-        "50": 57.3196,
-        "200": 76.54
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "RTX": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 199.7585,
-        "50": 195.3522,
-        "200": 195.2894
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": "bullish"
-        }
-      }
-    },
-    "AMZN": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 256.5985,
-        "50": 256.4914,
-        "200": 248.6304
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "EAT": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 204.4615,
-        "50": 202.0506,
-        "200": 181.1276
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "above",
-          "crossover": null
-        }
-      }
-    },
-    "UEC": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 5.927,
-        "50": 7.1712,
-        "200": 10.9768
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "ALNY": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 164.774,
-        "50": 187.288,
-        "200": 259.6872
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "EIX": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 62.8005,
-        "50": 59.5894,
-        "200": 67.2289
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "CPRT": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 30.9967,
-        "50": 29.8893,
-        "200": 31.2295
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "ALLO": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 0.6961,
-        "50": 1.0238,
-        "200": 1.8297
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "MS": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 172.776,
-        "50": 180.8666,
-        "200": 194.1064
-      },
-      "pairs": {
-        "20/50": {
-          "position": "below",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "BOOT": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 136.029,
-        "50": 129.1772,
-        "200": 150.3169
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "below",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    },
-    "VZ": {
-      "as_of": "2026-12-11",
-      "feed": "SIP",
-      "sma": {
-        "20": 47.2625,
-        "50": 45.8238,
-        "200": 47.0943
-      },
-      "pairs": {
-        "20/50": {
-          "position": "above",
-          "crossover": null
-        },
-        "20/200": {
-          "position": "above",
-          "crossover": null
-        },
-        "50/200": {
-          "position": "below",
-          "crossover": null
-        }
-      }
-    }
-  }
+  "early_checked_through": "2026-12-15T10:50:00-05:00",
+  "trend_date": "2026-12-14",
+  "daily_trends": {}
 }
