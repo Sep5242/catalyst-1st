@@ -1,0 +1,200 @@
+name: Priority Watchlist Open and Midday
+on:
+  schedule:
+    - cron: '22 9 * * 1-5'
+      timezone: America/New_York
+    - cron: '57 11 * * 1-5'
+      timezone: America/New_York
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: priority-open-midday-${{ github.event.schedule || 'self-test' }}
+  cancel-in-progress: false
+jobs:
+  priority:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 270
+    steps:
+      - name: Install the exchange calendar for scheduled checks
+        if: github.event_name == 'schedule'
+        run: python3 -m pip install exchange-calendars==4.11.3
+      - name: Run priority checks or offline self-test
+        env:
+          PHASE: ${{ github.event_name != 'schedule' && 'self-test' || (github.event.schedule == '22 9 * * 1-5' && 'open' || 'midday') }}
+          PRIORITY_WATCHLIST_JSON: ${{ secrets.PRIORITY_WATCHLIST_JSON }}
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+          ALERT_SMTP_USERNAME: ${{ secrets.ALERT_SMTP_USERNAME }}
+          ALERT_SMTP_PASSWORD: ${{ secrets.ALERT_SMTP_PASSWORD }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+        run: |
+          python3 - <<'PY'
+          import json,os,re,ssl,smtplib,time
+          from email.message import EmailMessage
+          from urllib.request import Request,urlopen
+          from urllib.parse import urlencode
+          from datetime import datetime,timedelta
+          from zoneinfo import ZoneInfo
+          ET=ZoneInfo("America/New_York")
+          UTC=ZoneInfo("UTC")
+          M=timedelta(minutes=1)
+          def now():return datetime.now(ET)
+          def parse(t):
+              d=datetime.fromisoformat(t.replace("Z","+00:00"))
+              if not d.tzinfo:raise ValueError("Missing timezone")
+              return d.astimezone(ET)
+          def nap(t):
+              d=(t-now()).total_seconds()
+              if d>0:time.sleep(d)
+          def conf(s):
+              d=json.loads(s)
+              assert 1<=len(d["symbols"])<=20
+              assert all(re.fullmatch(r"[A-Z][A-Z0-9.]{0,11}",s) for s in set(d["symbols"])|{d.get("index","SPY")})
+              for levels in d["symbols"].values():
+                  assert isinstance(levels,list) and len(levels)<=5
+                  for l in levels:
+                      assert 0<l["price"]<1e7
+                      parse(l["marked_at"])
+              return d
+          def api(syms,a,b,span):
+              headers={"APCA-API-KEY-ID":os.environ["APCA_API_KEY_ID"],"APCA-API-SECRET-KEY":os.environ["APCA_API_SECRET_KEY"]}
+              q={"symbols":",".join(sorted(syms)),"timeframe":span,"start":a.astimezone(UTC).isoformat(),
+                 "end":b.astimezone(UTC).isoformat(),"feed":"iex","adjustment":"raw","limit":10000}
+              output={}
+              for _ in range(5):
+                  with urlopen(Request("https://data.alpaca.markets/v2/stocks/bars?"+urlencode(q),headers=headers),timeout=12) as r:d=json.load(r)
+                  for s,rows in (d.get("bars") or {}).items():
+                      out=output.setdefault(s,{})
+                      for row in rows:out[parse(row["t"])]=row
+                  if not d.get("next_page_token"):return output
+                  q["page_token"]=d["next_page_token"]
+              raise ValueError("Too many pages")
+          def pre(b,prior,t):
+              keys=[k for k in b if k.date()==t.date() and k.hour>=4 and k<t]
+              if not keys or not prior:return "coverage missing",None
+              k=max(keys)
+              if t-k-M>2*M:return "IEX data stale",None
+              p=(b[k]["c"]/prior-1)*100
+              return ("%+.2f%%; IEX bar ended %s ET"%(p,(k+M).strftime("%H:%M")),p)
+          def first(b,opened,prior):
+              x=b.get(opened)
+              if not x:return "exact first candle unavailable"
+              context=("%+.2f%% vs prior IEX close"%((x["c"]/prior-1)*100)) if prior else "prior close missing"
+              return "open %.2f, high %.2f, low %.2f, close %.2f (%s)"%(x["o"],x["h"],x["l"],x["c"],context)
+          def turns(b,levels,t):
+              keys=[t-i*5*M for i in range(7,0,-1)]
+              if any(k not in b for k in keys):return None
+              history=[b[k] for k in keys[:-1]]
+              x=b[keys[-1]]
+              prev=history[-1]["c"]
+              ceiling=max(v["h"] for v in history)
+              hits=[("pre-marked support reclaimed",v["price"]) for v in levels
+                    if parse(v["marked_at"])<=keys[-1] and prev<=v["price"]<x["c"] and x["l"]<=v["price"]]
+              if prev<=ceiling<x["c"]:hits.append(("30-minute range broken",ceiling))
+              return hits
+          def mail(label,body):
+              m=EmailMessage()
+              sender=os.environ["ALERT_SMTP_USERNAME"].strip()
+              m["From"]=sender;m["To"]=os.environ["ALERT_EMAIL_TO"].strip();m["Subject"]="Catalyst 1st | "+label
+              m.set_content(body+"\n\nHeads-Up only. Entry review is separate: fresh quote, structural stop, target, and 3:1 after modeled costs. No trade placed.")
+              with smtplib.SMTP("smtp.mail.me.com",587,timeout=12) as c:
+                  c.starttls(context=ssl.create_default_context());c.login(sender,os.environ["ALERT_SMTP_PASSWORD"].strip())
+                  if c.send_message(m):raise OSError("recipient rejected")
+              print("Private mail accepted by relay.",flush=True)
+          def main(phase):
+              from exchange_calendars import get_calendar
+              d=conf(os.environ["PRIORITY_WATCHLIST_JSON"])
+              idx=d.get("index","SPY"); sl=d["symbols"]; syms=set(sl)|{idx}
+              day=now().date(); c=get_calendar("XNYS",start=day-15*M*1440,end=day+7*M*1440)
+              if not c.is_session(day.isoformat()):print("Market holiday: no scan.");return
+              opened=c.session_open(day.isoformat()).to_pydatetime().astimezone(ET)
+              closed=c.session_close(day.isoformat()).to_pydatetime().astimezone(ET)
+              prior_day=c.previous_session(day.isoformat()).date()
+              prior_start=datetime.combine(prior_day,datetime.min.time(),ET)
+              if phase=="open":
+                  for lead,t in (("9:25 premarket",opened-5*M),("9:35 opening candle",opened+5*M)):
+                      nap(t+M/4)
+                      if now()>t+2*M:
+                          mail(lead+" MISSED","Checked "+now().strftime("%H:%M:%S ET")+". No on-time opening result; nothing was backfilled.");continue
+                      try:
+                          db=api(syms,prior_start,prior_start+1439*M,"1Day")
+                          pri={s:next((b["c"] for k,b in db.get(s,{}).items() if k.date()==prior_day),None) for s in syms}
+                          prephase=t<opened
+                          raw=api(syms,t.replace(hour=4,minute=0) if prephase else opened,t,"1Min" if prephase else "5Min")
+                          if prephase:
+                              lines=[]
+                              for s in [idx]+sorted(set(sl)-{idx}):
+                                  line,p=pre(raw.get(s,{}),pri[s],t)
+                                  if s==idx or p is None or p>=2-1e-9:lines.append(s+": "+line)
+                              if len(lines)==1:lines.append("No covered priority name reached +2%.")
+                          else:lines=[s+": "+first(raw.get(s,{}),opened,pri[s]) for s in [idx]+sorted(set(sl)-{idx})]
+                      except Exception:
+                          mail(lead+" DATA UNAVAILABLE","The provider did not supply usable data. No valid result.");continue
+                      label=(" LATE" if now()>t+2*M else "")
+                      mail(lead+label,"Observed "+now().strftime("%Y-%m-%d %H:%M:%S ET")+"; IEX only.\n"+"\n".join(lines))
+                  return
+              start=opened.replace(hour=12,minute=0)
+              if start>=closed:return
+              nap(start+M/4)
+              if now()>start+2*M:
+                  mail("Midday coverage LATE","Started "+now().strftime("%H:%M:%S ET")+". No earlier candle alerts were backfilled.")
+              last=None; partial=False; seen=set()
+              try:
+                  prev=api(syms,prior_start,prior_start+1439*M,"1Day")
+                  for s in sl:
+                      if not sl[s]:
+                          row=next((b for k,b in prev.get(s,{}).items() if k.date()==prior_day),None)
+                          if row:sl[s]=[{"price":row["l"],"marked_at":opened.isoformat()}]
+              except Exception:
+                  mail("Midday support defaults unavailable","Prior session data were unavailable. Scheduled range checks and manually marked levels can still be evaluated.")
+              while now()<=closed+M:
+                  z=now()-M/4
+                  t=z.replace(minute=z.minute//5*5,second=0,microsecond=0)
+                  if t>closed:break
+                  if t>=start and t!=last:
+                      last=t; hits=[]; missing=0
+                      try: raw=api(syms,t-35*M,t,"5Min")
+                      except Exception:raw={}
+                      for s in sorted(syms):
+                          moves=turns(raw.get(s,{}),sl.get(s,[]),t)
+                          if moves is None:missing+=1;continue
+                          for kind,p in moves:
+                              key=(s,kind,p) if kind=="pre-marked support reclaimed" else (s,kind,p,t)
+                              if key not in seen: hits.append("%s: %s at %.2f"%(s,kind,p));seen.add(key)
+                      if hits or (missing and not partial):
+                          body="Completed "+t.strftime("%H:%M ET")+"; IEX only.\n"+"\n".join(hits)
+                          if missing:body+="\nCoverage partial: %s symbol(s) had missing/stale candles."%missing;partial=True
+                          mail("Midday Heads-Up" if hits else "Midday coverage partial",body)
+                      print(t.strftime("Checked %H:%M ET").strip()+(" partial." if missing else "."),flush=True)
+                  if t>=closed:break
+                  nap(t+5*M+M/4)
+          def self_test():
+              t=parse("2026-12-18T09:25:00-05:00")
+              assert pre({t-M:{"c":102}},100,t)[1]>=2
+              assert pre({t:{"c":102}},100,t)[1] is None
+              assert pre({t-4*M:{"c":102}},100,t)[1] is None
+              assert first({t+5*M:{"c":105}},t,100).startswith("exact")
+              assert "105.00" in first({t:{"o":100,"h":105,"l":100,"c":105}},t,100)
+              data={t-i*5*M:{"h":101,"c":100,"l":99} for i in range(2,8)}
+              data[t-5*M]={"h":103,"c":102,"l":99}
+              valid=[{"price":100,"marked_at":(t-30*M).isoformat()}]
+              assert len(turns(data,valid,t))==2
+              assert len(turns(data,[],t))==1
+              assert len(turns(data,[{"price":100,"marked_at":t.isoformat()}],t))==1
+              data[t]={"h":103,"c":102,"l":99}
+              assert turns(data,valid,t+5*M)==[]
+              assert turns({},valid,t) is None
+              assert len(conf(json.dumps({"symbols":{s:[] for s in ("NVDA","DELL","ASTS","INTC","ORCL")}}))["symbols"])==5
+              print("PASS: 11 checks including +2%, timing, coverage, ranges/reclaims, duplicate prevention, and config.")
+          if __name__=="__main__":
+              phase=os.environ.get("PHASE","self-test")
+              if phase=="self-test":self_test()
+              else:
+                  try:main(phase)
+                  except Exception:
+                      print("Coverage failed: private configuration, data provider or email relay could not be verified.")
+                      raise SystemExit(1) from None
+          PY
+
