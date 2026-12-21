@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-21T11:07:00.948017-05:00",
+  "generated_at": "2026-12-21T11:12:01.505510-05:00",
   "unique_symbols": 2494,
   "indexes": [
     {
       "name": "S&P 500",
       "source": "IVV",
       "symbols": 505,
-      "covered": 492,
-      "qualified": 50,
+      "covered": 490,
+      "qualified": 44,
       "movers": [
         {
           "ticker": "VST",
-          "price": 148.91,
-          "gain_pct": 6.49,
+          "price": 148.68,
+          "gain_pct": 6.32,
           "prior_close": 139.84,
-          "near_high": 0.995055128633478,
-          "iex_shares": 171464,
-          "iex_dollar_volume": 25317344,
-          "bar_at": "2026-12-21T11:06:00-05:00",
-          "prior_session_volume_pct": 61.3,
+          "near_high": 0.9935182091546942,
+          "iex_shares": 178002,
+          "iex_dollar_volume": 26290775,
+          "bar_at": "2026-12-21T11:10:00-05:00",
+          "prior_session_volume_pct": 63.6,
           "filing": null,
           "daily_trend": {
             "as_of": "2026-12-18",
@@ -45,50 +45,15 @@
           }
         },
         {
-          "ticker": "RDDT",
-          "price": 113.69,
-          "gain_pct": 5.43,
-          "prior_close": 107.83,
-          "near_high": 0.9983315770987004,
-          "iex_shares": 70161,
-          "iex_dollar_volume": 7908814,
-          "bar_at": "2026-12-21T11:05:00-05:00",
-          "prior_session_volume_pct": 14.9,
-          "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-18",
-            "feed": "SIP",
-            "sma": {
-              "20": 95.5275,
-              "50": 111.8332,
-              "200": 147.2416
-            },
-            "pairs": {
-              "20/50": {
-                "position": "below",
-                "crossover": null
-              },
-              "20/200": {
-                "position": "below",
-                "crossover": null
-              },
-              "50/200": {
-                "position": "below",
-                "crossover": null
-              }
-            }
-          }
-        },
-        {
           "ticker": "TWLO",
-          "price": 177.495,
-          "gain_pct": 5.09,
+          "price": 177.86,
+          "gain_pct": 5.31,
           "prior_close": 168.895,
-          "near_high": 0.9948713637127964,
-          "iex_shares": 58282,
-          "iex_dollar_volume": 10156184,
-          "bar_at": "2026-12-21T11:06:00-05:00",
-          "prior_session_volume_pct": 30.6,
+          "near_high": 0.9969172131606974,
+          "iex_shares": 59501,
+          "iex_dollar_volume": 10372326,
+          "bar_at": "2026-12-21T11:11:00-05:00",
+          "prior_session_volume_pct": 31.3,
           "filing": null,
           "daily_trend": {
             "as_of": "2026-12-18",
@@ -115,23 +80,23 @@
           }
         },
         {
-          "ticker": "GOOGL",
-          "price": 294.795,
-          "gain_pct": 4.37,
-          "prior_close": 282.45,
-          "near_high": 0.9937468397100963,
-          "iex_shares": 584484,
-          "iex_dollar_volume": 172365786,
-          "bar_at": "2026-12-21T11:06:00-05:00",
-          "prior_session_volume_pct": 75.0,
+          "ticker": "RDDT",
+          "price": 112.82,
+          "gain_pct": 4.63,
+          "prior_close": 107.83,
+          "near_high": 0.9906919564453811,
+          "iex_shares": 75438,
+          "iex_dollar_volume": 8505077,
+          "bar_at": "2026-12-21T11:11:00-05:00",
+          "prior_session_volume_pct": 16.0,
           "filing": null,
           "daily_trend": {
             "as_of": "2026-12-18",
             "feed": "SIP",
             "sma": {
-              "20": 279.5802,
-              "50": 297.4912,
-              "200": 334.1892
+              "20": 95.5275,
+              "50": 111.8332,
+              "200": 147.2416
             },
             "pairs": {
               "20/50": {
@@ -151,14 +116,14 @@
         },
         {
           "ticker": "GM",
-          "price": 88.76,
-          "gain_pct": 4.31,
+          "price": 88.885,
+          "gain_pct": 4.45,
           "prior_close": 85.095,
-          "near_high": 0.9992119779353823,
-          "iex_shares": 221687,
-          "iex_dollar_volume": 19487150,
-          "bar_at": "2026-12-21T11:06:00-05:00",
-          "prior_session_volume_pct": 25.7,
+          "near_high": 0.999493984032385,
+          "iex_shares": 227328,
+          "iex_dollar_volume": 19988143,
+          "bar_at": "2026-12-21T11:11:00-05:00",
+          "prior_session_volume_pct": 26.3,
           "filing": {
             "form": "8-K",
             "date": "2026-12-15",
@@ -190,50 +155,15 @@
           }
         },
         {
-          "ticker": "GOOG",
-          "price": 290.545,
-          "gain_pct": 4.26,
-          "prior_close": 278.675,
-          "near_high": 0.992874961555548,
-          "iex_shares": 289760,
-          "iex_dollar_volume": 84241344,
-          "bar_at": "2026-12-21T11:06:00-05:00",
-          "prior_session_volume_pct": 45.7,
-          "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-18",
-            "feed": "SIP",
-            "sma": {
-              "20": 276.174,
-              "50": 294.4418,
-              "200": 331.6975
-            },
-            "pairs": {
-              "20/50": {
-                "position": "below",
-                "crossover": null
-              },
-              "20/200": {
-                "position": "below",
-                "crossover": null
-              },
-              "50/200": {
-                "position": "below",
-                "crossover": null
-              }
-            }
-          }
-        },
-        {
           "ticker": "COIN",
-          "price": 97.51,
-          "gain_pct": 4.1,
+          "price": 97.81,
+          "gain_pct": 4.42,
           "prior_close": 93.67,
-          "near_high": 0.9909552845528455,
-          "iex_shares": 165302,
-          "iex_dollar_volume": 15910661,
-          "bar_at": "2026-12-21T11:06:00-05:00",
-          "prior_session_volume_pct": 87.0,
+          "near_high": 0.9940040650406504,
+          "iex_shares": 176357,
+          "iex_dollar_volume": 16992192,
+          "bar_at": "2026-12-21T11:11:00-05:00",
+          "prior_session_volume_pct": 92.8,
           "filing": null,
           "daily_trend": {
             "as_of": "2026-12-18",
@@ -260,15 +190,85 @@
           }
         },
         {
+          "ticker": "GOOGL",
+          "price": 294.885,
+          "gain_pct": 4.4,
+          "prior_close": 282.45,
+          "near_high": 0.9940502275408731,
+          "iex_shares": 610021,
+          "iex_dollar_volume": 179895601,
+          "bar_at": "2026-12-21T11:11:00-05:00",
+          "prior_session_volume_pct": 78.3,
+          "filing": null,
+          "daily_trend": {
+            "as_of": "2026-12-18",
+            "feed": "SIP",
+            "sma": {
+              "20": 279.5802,
+              "50": 297.4912,
+              "200": 334.1892
+            },
+            "pairs": {
+              "20/50": {
+                "position": "below",
+                "crossover": null
+              },
+              "20/200": {
+                "position": "below",
+                "crossover": null
+              },
+              "50/200": {
+                "position": "below",
+                "crossover": null
+              }
+            }
+          }
+        },
+        {
+          "ticker": "GOOG",
+          "price": 290.62,
+          "gain_pct": 4.29,
+          "prior_close": 278.675,
+          "near_high": 0.9931312579024707,
+          "iex_shares": 291607,
+          "iex_dollar_volume": 84778073,
+          "bar_at": "2026-12-21T11:11:00-05:00",
+          "prior_session_volume_pct": 46.0,
+          "filing": null,
+          "daily_trend": {
+            "as_of": "2026-12-18",
+            "feed": "SIP",
+            "sma": {
+              "20": 276.174,
+              "50": 294.4418,
+              "200": 331.6975
+            },
+            "pairs": {
+              "20/50": {
+                "position": "below",
+                "crossover": null
+              },
+              "20/200": {
+                "position": "below",
+                "crossover": null
+              },
+              "50/200": {
+                "position": "below",
+                "crossover": null
+              }
+            }
+          }
+        },
+        {
           "ticker": "ALB",
-          "price": 84.37,
-          "gain_pct": 3.84,
+          "price": 84.29,
+          "gain_pct": 3.74,
           "prior_close": 81.25,
-          "near_high": 0.9995261224973345,
-          "iex_shares": 24172,
-          "iex_dollar_volume": 2024229,
-          "bar_at": "2026-12-21T11:06:00-05:00",
-          "prior_session_volume_pct": 26.1,
+          "near_high": 0.9985783674920035,
+          "iex_shares": 25824,
+          "iex_dollar_volume": 2163503,
+          "bar_at": "2026-12-21T11:11:00-05:00",
+          "prior_session_volume_pct": 27.9,
           "filing": null,
           "daily_trend": {
             "as_of": "2026-12-18",
@@ -302,25 +302,31 @@
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 206.07,
-            "gain_pct": 2.17,
-            "trigger": 206.24,
-            "relative_volume": 16.616,
-            "shares": 108664,
-            "usual_shares": 6540,
-            "observed_at": "2026-12-21T11:05:00-05:00",
-            "first_flagged_at": "2026-12-21T11:05:00-05:00",
-            "ticker": "RTX",
-            "filing": null,
-            "detected_at": "2026-12-21T11:07:00.948017-05:00",
+            "price": 500.54,
+            "gain_pct": 1.78,
+            "trigger": 502.02,
+            "relative_volume": 1.359,
+            "shares": 8403,
+            "usual_shares": 6184,
+            "observed_at": "2026-12-21T11:10:00-05:00",
+            "first_flagged_at": "2026-12-21T10:55:00-05:00",
+            "first_buy_at": "2026-12-21T10:55:00-05:00",
+            "ticker": "APP",
+            "filing": {
+              "form": "8-K",
+              "date": "2026-12-16",
+              "url": "https://www.sec.gov/Archives/edgar/data/1751008/000119312526498548/d175026d8k.htm",
+              "signals": []
+            },
+            "detected_at": "2026-12-21T11:12:01.505510-05:00",
             "caught_up": false,
             "daily_trend": {
               "as_of": "2026-12-18",
               "feed": "SIP",
               "sma": {
-                "20": 200.6245,
-                "50": 197.0082,
-                "200": 195.1179
+                "20": 416.484,
+                "50": 352.9802,
+                "200": 403.9401
               },
               "pairs": {
                 "20/50": {
@@ -332,7 +338,7 @@
                   "crossover": null
                 },
                 "50/200": {
-                  "position": "above",
+                  "position": "below",
                   "crossover": null
                 }
               }
@@ -341,18 +347,18 @@
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 155.25,
-            "gain_pct": 0.67,
-            "trigger": 155.695,
-            "relative_volume": 1.638,
-            "shares": 28427,
-            "usual_shares": 17356,
-            "observed_at": "2026-12-21T11:05:00-05:00",
+            "price": 155.285,
+            "gain_pct": 0.69,
+            "trigger": 155.65,
+            "relative_volume": 1.252,
+            "shares": 22443,
+            "usual_shares": 17924,
+            "observed_at": "2026-12-21T11:10:00-05:00",
             "first_flagged_at": "2026-12-21T10:15:00-05:00",
             "first_buy_at": "2026-12-21T10:15:00-05:00",
             "ticker": "XOM",
             "filing": null,
-            "detected_at": "2026-12-21T11:07:00.948017-05:00",
+            "detected_at": "2026-12-21T11:12:01.505510-05:00",
             "caught_up": false,
             "daily_trend": {
               "as_of": "2026-12-18",
@@ -381,30 +387,69 @@
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 396.74,
-            "gain_pct": 0.83,
-            "trigger": 397.64,
-            "relative_volume": 1.103,
-            "shares": 27689,
-            "usual_shares": 25113,
-            "observed_at": "2026-12-21T11:05:00-05:00",
-            "first_flagged_at": "2026-12-21T11:05:00-05:00",
-            "ticker": "TSLA",
+            "price": 352.05,
+            "gain_pct": -0.71,
+            "trigger": 352.86,
+            "relative_volume": 1.124,
+            "shares": 6396,
+            "usual_shares": 5688,
+            "observed_at": "2026-12-21T11:10:00-05:00",
+            "first_flagged_at": "2026-12-21T11:10:00-05:00",
+            "ticker": "DELL",
             "filing": null,
-            "detected_at": "2026-12-21T11:07:00.948017-05:00",
+            "detected_at": "2026-12-21T11:12:01.505510-05:00",
             "caught_up": false,
             "daily_trend": {
               "as_of": "2026-12-18",
               "feed": "SIP",
               "sma": {
-                "20": 381.742,
-                "50": 381.6062,
-                "200": 379.0738
+                "20": 328.8345,
+                "50": 385.5594,
+                "200": 367.5833
               },
               "pairs": {
                 "20/50": {
+                  "position": "below",
+                  "crossover": null
+                },
+                "20/200": {
+                  "position": "below",
+                  "crossover": null
+                },
+                "50/200": {
                   "position": "above",
-                  "crossover": "bullish"
+                  "crossover": null
+                }
+              }
+            }
+          },
+          {
+            "status": "Building toward breakout",
+            "levels": null,
+            "price": 341.805,
+            "gain_pct": 1.13,
+            "trigger": 341.9,
+            "relative_volume": 1.107,
+            "shares": 61501,
+            "usual_shares": 55574,
+            "observed_at": "2026-12-21T11:10:00-05:00",
+            "first_flagged_at": "2026-12-21T11:10:00-05:00",
+            "ticker": "AAPL",
+            "filing": null,
+            "detected_at": "2026-12-21T11:12:01.505510-05:00",
+            "caught_up": false,
+            "daily_trend": {
+              "as_of": "2026-12-18",
+              "feed": "SIP",
+              "sma": {
+                "20": 344.898,
+                "50": 345.4923,
+                "200": 310.6487
+              },
+              "pairs": {
+                "20/50": {
+                  "position": "below",
+                  "crossover": null
                 },
                 "20/200": {
                   "position": "above",
@@ -422,25 +467,31 @@
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 206.07,
-            "gain_pct": 2.17,
-            "trigger": 206.24,
-            "relative_volume": 16.616,
-            "shares": 108664,
-            "usual_shares": 6540,
-            "observed_at": "2026-12-21T11:05:00-05:00",
-            "first_flagged_at": "2026-12-21T11:05:00-05:00",
-            "ticker": "RTX",
-            "filing": null,
-            "detected_at": "2026-12-21T11:07:00.948017-05:00",
+            "price": 500.54,
+            "gain_pct": 1.78,
+            "trigger": 502.02,
+            "relative_volume": 1.359,
+            "shares": 8403,
+            "usual_shares": 6184,
+            "observed_at": "2026-12-21T11:10:00-05:00",
+            "first_flagged_at": "2026-12-21T10:55:00-05:00",
+            "first_buy_at": "2026-12-21T10:55:00-05:00",
+            "ticker": "APP",
+            "filing": {
+              "form": "8-K",
+              "date": "2026-12-16",
+              "url": "https://www.sec.gov/Archives/edgar/data/1751008/000119312526498548/d175026d8k.htm",
+              "signals": []
+            },
+            "detected_at": "2026-12-21T11:12:01.505510-05:00",
             "caught_up": false,
             "daily_trend": {
               "as_of": "2026-12-18",
               "feed": "SIP",
               "sma": {
-                "20": 200.6245,
-                "50": 197.0082,
-                "200": 195.1179
+                "20": 416.484,
+                "50": 352.9802,
+                "200": 403.9401
               },
               "pairs": {
                 "20/50": {
@@ -452,7 +503,7 @@
                   "crossover": null
                 },
                 "50/200": {
-                  "position": "above",
+                  "position": "below",
                   "crossover": null
                 }
               }
@@ -461,18 +512,18 @@
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 155.25,
-            "gain_pct": 0.67,
-            "trigger": 155.695,
-            "relative_volume": 1.638,
-            "shares": 28427,
-            "usual_shares": 17356,
-            "observed_at": "2026-12-21T11:05:00-05:00",
+            "price": 155.285,
+            "gain_pct": 0.69,
+            "trigger": 155.65,
+            "relative_volume": 1.252,
+            "shares": 22443,
+            "usual_shares": 17924,
+            "observed_at": "2026-12-21T11:10:00-05:00",
             "first_flagged_at": "2026-12-21T10:15:00-05:00",
             "first_buy_at": "2026-12-21T10:15:00-05:00",
             "ticker": "XOM",
             "filing": null,
-            "detected_at": "2026-12-21T11:07:00.948017-05:00",
+            "detected_at": "2026-12-21T11:12:01.505510-05:00",
             "caught_up": false,
             "daily_trend": {
               "as_of": "2026-12-18",
@@ -501,30 +552,69 @@
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 396.74,
-            "gain_pct": 0.83,
-            "trigger": 397.64,
-            "relative_volume": 1.103,
-            "shares": 27689,
-            "usual_shares": 25113,
-            "observed_at": "2026-12-21T11:05:00-05:00",
-            "first_flagged_at": "2026-12-21T11:05:00-05:00",
-            "ticker": "TSLA",
+            "price": 352.05,
+            "gain_pct": -0.71,
+            "trigger": 352.86,
+            "relative_volume": 1.124,
+            "shares": 6396,
+            "usual_shares": 5688,
+            "observed_at": "2026-12-21T11:10:00-05:00",
+            "first_flagged_at": "2026-12-21T11:10:00-05:00",
+            "ticker": "DELL",
             "filing": null,
-            "detected_at": "2026-12-21T11:07:00.948017-05:00",
+            "detected_at": "2026-12-21T11:12:01.505510-05:00",
             "caught_up": false,
             "daily_trend": {
               "as_of": "2026-12-18",
               "feed": "SIP",
               "sma": {
-                "20": 381.742,
-                "50": 381.6062,
-                "200": 379.0738
+                "20": 328.8345,
+                "50": 385.5594,
+                "200": 367.5833
               },
               "pairs": {
                 "20/50": {
+                  "position": "below",
+                  "crossover": null
+                },
+                "20/200": {
+                  "position": "below",
+                  "crossover": null
+                },
+                "50/200": {
                   "position": "above",
-                  "crossover": "bullish"
+                  "crossover": null
+                }
+              }
+            }
+          },
+          {
+            "status": "Building toward breakout",
+            "levels": null,
+            "price": 341.805,
+            "gain_pct": 1.13,
+            "trigger": 341.9,
+            "relative_volume": 1.107,
+            "shares": 61501,
+            "usual_shares": 55574,
+            "observed_at": "2026-12-21T11:10:00-05:00",
+            "first_flagged_at": "2026-12-21T11:10:00-05:00",
+            "ticker": "AAPL",
+            "filing": null,
+            "detected_at": "2026-12-21T11:12:01.505510-05:00",
+            "caught_up": false,
+            "daily_trend": {
+              "as_of": "2026-12-18",
+              "feed": "SIP",
+              "sma": {
+                "20": 344.898,
+                "50": 345.4923,
+                "200": 310.6487
+              },
+              "pairs": {
+                "20/50": {
+                  "position": "below",
+                  "crossover": null
                 },
                 "20/200": {
                   "position": "above",
@@ -538,7 +628,7 @@
             }
           }
         ],
-        "total_signals": 3
+        "total_signals": 4
       }
     },
     {
@@ -546,53 +636,18 @@
       "source": "IQQ",
       "symbols": 101,
       "covered": 101,
-      "qualified": 13,
+      "qualified": 12,
       "movers": [
         {
-          "ticker": "GOOGL",
-          "price": 294.795,
-          "gain_pct": 4.37,
-          "prior_close": 282.45,
-          "near_high": 0.9937468397100963,
-          "iex_shares": 584484,
-          "iex_dollar_volume": 172365786,
-          "bar_at": "2026-12-21T11:06:00-05:00",
-          "prior_session_volume_pct": 75.0,
-          "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-18",
-            "feed": "SIP",
-            "sma": {
-              "20": 279.5802,
-              "50": 297.4912,
-              "200": 334.1892
-            },
-            "pairs": {
-              "20/50": {
-                "position": "below",
-                "crossover": null
-              },
-              "20/200": {
-                "position": "below",
-                "crossover": null
-              },
-              "50/200": {
-                "position": "below",
-                "crossover": null
-              }
-            }
-          }
-        },
-        {
           "ticker": "GM",
-          "price": 88.76,
-          "gain_pct": 4.31,
+          "price": 88.885,
+          "gain_pct": 4.45,
           "prior_close": 85.095,
-          "near_high": 0.9992119779353823,
-          "iex_shares": 221687,
-          "iex_dollar_volume": 19487150,
-          "bar_at": "2026-12-21T11:06:00-05:00",
-          "prior_session_volume_pct": 25.7,
+          "near_high": 0.999493984032385,
+          "iex_shares": 227328,
+          "iex_dollar_volume": 19988143,
+          "bar_at": "2026-12-21T11:11:00-05:00",
+          "prior_session_volume_pct": 26.3,
           "filing": {
             "form": "8-K",
             "date": "2026-12-15",
@@ -624,15 +679,50 @@
           }
         },
         {
+          "ticker": "GOOGL",
+          "price": 294.885,
+          "gain_pct": 4.4,
+          "prior_close": 282.45,
+          "near_high": 0.9940502275408731,
+          "iex_shares": 610021,
+          "iex_dollar_volume": 179895601,
+          "bar_at": "2026-12-21T11:11:00-05:00",
+          "prior_session_volume_pct": 78.3,
+          "filing": null,
+          "daily_trend": {
+            "as_of": "2026-12-18",
+            "feed": "SIP",
+            "sma": {
+              "20": 279.5802,
+              "50": 297.4912,
+              "200": 334.1892
+            },
+            "pairs": {
+              "20/50": {
+                "position": "below",
+                "crossover": null
+              },
+              "20/200": {
+                "position": "below",
+                "crossover": null
+              },
+              "50/200": {
+                "position": "below",
+                "crossover": null
+              }
+            }
+          }
+        },
+        {
           "ticker": "GOOG",
-          "price": 290.545,
-          "gain_pct": 4.26,
+          "price": 290.62,
+          "gain_pct": 4.29,
           "prior_close": 278.675,
-          "near_high": 0.992874961555548,
-          "iex_shares": 289760,
-          "iex_dollar_volume": 84241344,
-          "bar_at": "2026-12-21T11:06:00-05:00",
-          "prior_session_volume_pct": 45.7,
+          "near_high": 0.9931312579024707,
+          "iex_shares": 291607,
+          "iex_dollar_volume": 84778073,
+          "bar_at": "2026-12-21T11:11:00-05:00",
+          "prior_session_volume_pct": 46.0,
           "filing": null,
           "daily_trend": {
             "as_of": "2026-12-18",
@@ -660,14 +750,14 @@
         },
         {
           "ticker": "RKLB",
-          "price": 62.02,
-          "gain_pct": 3.47,
+          "price": 62.23,
+          "gain_pct": 3.82,
           "prior_close": 59.94,
-          "near_high": 0.9525418522500384,
-          "iex_shares": 290492,
-          "iex_dollar_volume": 18141470,
-          "bar_at": "2026-12-21T11:06:00-05:00",
-          "prior_session_volume_pct": 68.8,
+          "near_high": 0.9557671632621717,
+          "iex_shares": 294600,
+          "iex_dollar_volume": 18396708,
+          "bar_at": "2026-12-21T11:11:00-05:00",
+          "prior_session_volume_pct": 69.7,
           "filing": {
             "form": "8-K",
             "date": "2026-12-17",
@@ -700,14 +790,14 @@
         },
         {
           "ticker": "CEG",
-          "price": 282.715,
-          "gain_pct": 3.29,
+          "price": 282.48,
+          "gain_pct": 3.2,
           "prior_close": 273.71,
-          "near_high": 0.9980231224075545,
-          "iex_shares": 67067,
-          "iex_dollar_volume": 18842454,
-          "bar_at": "2026-12-21T11:06:00-05:00",
-          "prior_session_volume_pct": 14.2,
+          "near_high": 0.9971935398464391,
+          "iex_shares": 68198,
+          "iex_dollar_volume": 19161691,
+          "bar_at": "2026-12-21T11:11:00-05:00",
+          "prior_session_volume_pct": 14.4,
           "filing": null,
           "daily_trend": {
             "as_of": "2026-12-18",
@@ -735,14 +825,14 @@
         },
         {
           "ticker": "TTWO",
-          "price": 216.255,
-          "gain_pct": 2.93,
+          "price": 216.59,
+          "gain_pct": 3.09,
           "prior_close": 210.105,
-          "near_high": 0.9984532988595964,
-          "iex_shares": 56374,
-          "iex_dollar_volume": 11992810,
-          "bar_at": "2026-12-21T11:06:00-05:00",
-          "prior_session_volume_pct": 24.7,
+          "near_high": 1.0,
+          "iex_shares": 57230,
+          "iex_dollar_volume": 12178133,
+          "bar_at": "2026-12-21T11:09:00-05:00",
+          "prior_session_volume_pct": 25.1,
           "filing": null,
           "daily_trend": {
             "as_of": "2026-12-18",
@@ -769,50 +859,15 @@
           }
         },
         {
-          "ticker": "AXON",
-          "price": 453.96,
-          "gain_pct": 2.91,
-          "prior_close": 441.13,
-          "near_high": 0.9982847341337907,
-          "iex_shares": 14390,
-          "iex_dollar_volume": 6459135,
-          "bar_at": "2026-12-21T11:04:00-05:00",
-          "prior_session_volume_pct": 8.6,
-          "filing": null,
-          "daily_trend": {
-            "as_of": "2026-12-18",
-            "feed": "SIP",
-            "sma": {
-              "20": 371.1525,
-              "50": 375.2134,
-              "200": 452.9087
-            },
-            "pairs": {
-              "20/50": {
-                "position": "below",
-                "crossover": null
-              },
-              "20/200": {
-                "position": "below",
-                "crossover": null
-              },
-              "50/200": {
-                "position": "below",
-                "crossover": null
-              }
-            }
-          }
-        },
-        {
           "ticker": "MSFT",
-          "price": 465.41,
-          "gain_pct": 2.88,
+          "price": 465.02,
+          "gain_pct": 2.8,
           "prior_close": 452.365,
-          "near_high": 0.9993129066197153,
-          "iex_shares": 383695,
-          "iex_dollar_volume": 177726805,
-          "bar_at": "2026-12-21T11:06:00-05:00",
-          "prior_session_volume_pct": 38.5,
+          "near_high": 0.9984755115624933,
+          "iex_shares": 394519,
+          "iex_dollar_volume": 182762805,
+          "bar_at": "2026-12-21T11:11:00-05:00",
+          "prior_session_volume_pct": 39.6,
           "filing": null,
           "daily_trend": {
             "as_of": "2026-12-18",
@@ -837,6 +892,41 @@
               }
             }
           }
+        },
+        {
+          "ticker": "AXON",
+          "price": 453.115,
+          "gain_pct": 2.72,
+          "prior_close": 441.13,
+          "near_high": 0.9964265294453973,
+          "iex_shares": 16113,
+          "iex_dollar_volume": 7239919,
+          "bar_at": "2026-12-21T11:11:00-05:00",
+          "prior_session_volume_pct": 9.6,
+          "filing": null,
+          "daily_trend": {
+            "as_of": "2026-12-18",
+            "feed": "SIP",
+            "sma": {
+              "20": 371.1525,
+              "50": 375.2134,
+              "200": 452.9087
+            },
+            "pairs": {
+              "20/50": {
+                "position": "below",
+                "crossover": null
+              },
+              "20/200": {
+                "position": "below",
+                "crossover": null
+              },
+              "50/200": {
+                "position": "below",
+                "crossover": null
+              }
+            }
+          }
         }
       ],
       "early": {
@@ -846,26 +936,31 @@
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 104.26,
-            "gain_pct": -0.58,
-            "trigger": 104.43,
-            "relative_volume": 2.516,
-            "shares": 32041,
-            "usual_shares": 12733,
-            "observed_at": "2026-12-21T11:05:00-05:00",
-            "first_flagged_at": "2026-12-21T10:45:00-05:00",
-            "first_buy_at": "2026-12-21T10:45:00-05:00",
-            "ticker": "SBUX",
-            "filing": null,
-            "detected_at": "2026-12-21T11:07:00.948017-05:00",
+            "price": 500.54,
+            "gain_pct": 1.78,
+            "trigger": 502.02,
+            "relative_volume": 1.359,
+            "shares": 8403,
+            "usual_shares": 6184,
+            "observed_at": "2026-12-21T11:10:00-05:00",
+            "first_flagged_at": "2026-12-21T10:55:00-05:00",
+            "first_buy_at": "2026-12-21T10:55:00-05:00",
+            "ticker": "APP",
+            "filing": {
+              "form": "8-K",
+              "date": "2026-12-16",
+              "url": "https://www.sec.gov/Archives/edgar/data/1751008/000119312526498548/d175026d8k.htm",
+              "signals": []
+            },
+            "detected_at": "2026-12-21T11:12:01.505510-05:00",
             "caught_up": false,
             "daily_trend": {
               "as_of": "2026-12-18",
               "feed": "SIP",
               "sma": {
-                "20": 106.417,
-                "50": 104.2275,
-                "200": 101.6787
+                "20": 416.484,
+                "50": 352.9802,
+                "200": 403.9401
               },
               "pairs": {
                 "20/50": {
@@ -877,7 +972,7 @@
                   "crossover": null
                 },
                 "50/200": {
-                  "position": "above",
+                  "position": "below",
                   "crossover": null
                 }
               }
@@ -886,70 +981,30 @@
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 426.555,
-            "gain_pct": 2.17,
-            "trigger": 428.64,
-            "relative_volume": 1.188,
-            "shares": 4012,
-            "usual_shares": 3378,
-            "observed_at": "2026-12-21T11:05:00-05:00",
-            "first_flagged_at": "2026-12-21T10:30:00-05:00",
-            "first_buy_at": "2026-12-21T10:30:00-05:00",
-            "ticker": "ISRG",
+            "price": 341.805,
+            "gain_pct": 1.13,
+            "trigger": 341.9,
+            "relative_volume": 1.107,
+            "shares": 61501,
+            "usual_shares": 55574,
+            "observed_at": "2026-12-21T11:10:00-05:00",
+            "first_flagged_at": "2026-12-21T11:10:00-05:00",
+            "ticker": "AAPL",
             "filing": null,
-            "detected_at": "2026-12-21T11:07:00.948017-05:00",
+            "detected_at": "2026-12-21T11:12:01.505510-05:00",
             "caught_up": false,
             "daily_trend": {
               "as_of": "2026-12-18",
               "feed": "SIP",
               "sma": {
-                "20": 415.7,
-                "50": 430.0296,
-                "200": 420.1167
+                "20": 344.898,
+                "50": 345.4923,
+                "200": 310.6487
               },
               "pairs": {
                 "20/50": {
                   "position": "below",
                   "crossover": null
-                },
-                "20/200": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "above",
-                  "crossover": null
-                }
-              }
-            }
-          },
-          {
-            "status": "Building toward breakout",
-            "levels": null,
-            "price": 396.74,
-            "gain_pct": 0.83,
-            "trigger": 397.64,
-            "relative_volume": 1.103,
-            "shares": 27689,
-            "usual_shares": 25113,
-            "observed_at": "2026-12-21T11:05:00-05:00",
-            "first_flagged_at": "2026-12-21T11:05:00-05:00",
-            "ticker": "TSLA",
-            "filing": null,
-            "detected_at": "2026-12-21T11:07:00.948017-05:00",
-            "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-18",
-              "feed": "SIP",
-              "sma": {
-                "20": 381.742,
-                "50": 381.6062,
-                "200": 379.0738
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "above",
-                  "crossover": "bullish"
                 },
                 "20/200": {
                   "position": "above",
@@ -967,26 +1022,31 @@
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 104.26,
-            "gain_pct": -0.58,
-            "trigger": 104.43,
-            "relative_volume": 2.516,
-            "shares": 32041,
-            "usual_shares": 12733,
-            "observed_at": "2026-12-21T11:05:00-05:00",
-            "first_flagged_at": "2026-12-21T10:45:00-05:00",
-            "first_buy_at": "2026-12-21T10:45:00-05:00",
-            "ticker": "SBUX",
-            "filing": null,
-            "detected_at": "2026-12-21T11:07:00.948017-05:00",
+            "price": 500.54,
+            "gain_pct": 1.78,
+            "trigger": 502.02,
+            "relative_volume": 1.359,
+            "shares": 8403,
+            "usual_shares": 6184,
+            "observed_at": "2026-12-21T11:10:00-05:00",
+            "first_flagged_at": "2026-12-21T10:55:00-05:00",
+            "first_buy_at": "2026-12-21T10:55:00-05:00",
+            "ticker": "APP",
+            "filing": {
+              "form": "8-K",
+              "date": "2026-12-16",
+              "url": "https://www.sec.gov/Archives/edgar/data/1751008/000119312526498548/d175026d8k.htm",
+              "signals": []
+            },
+            "detected_at": "2026-12-21T11:12:01.505510-05:00",
             "caught_up": false,
             "daily_trend": {
               "as_of": "2026-12-18",
               "feed": "SIP",
               "sma": {
-                "20": 106.417,
-                "50": 104.2275,
-                "200": 101.6787
+                "20": 416.484,
+                "50": 352.9802,
+                "200": 403.9401
               },
               "pairs": {
                 "20/50": {
@@ -998,7 +1058,7 @@
                   "crossover": null
                 },
                 "50/200": {
-                  "position": "above",
+                  "position": "below",
                   "crossover": null
                 }
               }
@@ -1007,70 +1067,30 @@
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 426.555,
-            "gain_pct": 2.17,
-            "trigger": 428.64,
-            "relative_volume": 1.188,
-            "shares": 4012,
-            "usual_shares": 3378,
-            "observed_at": "2026-12-21T11:05:00-05:00",
-            "first_flagged_at": "2026-12-21T10:30:00-05:00",
-            "first_buy_at": "2026-12-21T10:30:00-05:00",
-            "ticker": "ISRG",
+            "price": 341.805,
+            "gain_pct": 1.13,
+            "trigger": 341.9,
+            "relative_volume": 1.107,
+            "shares": 61501,
+            "usual_shares": 55574,
+            "observed_at": "2026-12-21T11:10:00-05:00",
+            "first_flagged_at": "2026-12-21T11:10:00-05:00",
+            "ticker": "AAPL",
             "filing": null,
-            "detected_at": "2026-12-21T11:07:00.948017-05:00",
+            "detected_at": "2026-12-21T11:12:01.505510-05:00",
             "caught_up": false,
             "daily_trend": {
               "as_of": "2026-12-18",
               "feed": "SIP",
               "sma": {
-                "20": 415.7,
-                "50": 430.0296,
-                "200": 420.1167
+                "20": 344.898,
+                "50": 345.4923,
+                "200": 310.6487
               },
               "pairs": {
                 "20/50": {
                   "position": "below",
                   "crossover": null
-                },
-                "20/200": {
-                  "position": "below",
-                  "crossover": null
-                },
-                "50/200": {
-                  "position": "above",
-                  "crossover": null
-                }
-              }
-            }
-          },
-          {
-            "status": "Building toward breakout",
-            "levels": null,
-            "price": 396.74,
-            "gain_pct": 0.83,
-            "trigger": 397.64,
-            "relative_volume": 1.103,
-            "shares": 27689,
-            "usual_shares": 25113,
-            "observed_at": "2026-12-21T11:05:00-05:00",
-            "first_flagged_at": "2026-12-21T11:05:00-05:00",
-            "ticker": "TSLA",
-            "filing": null,
-            "detected_at": "2026-12-21T11:07:00.948017-05:00",
-            "caught_up": false,
-            "daily_trend": {
-              "as_of": "2026-12-18",
-              "feed": "SIP",
-              "sma": {
-                "20": 381.742,
-                "50": 381.6062,
-                "200": 379.0738
-              },
-              "pairs": {
-                "20/50": {
-                  "position": "above",
-                  "crossover": "bullish"
                 },
                 "20/200": {
                   "position": "above",
@@ -1084,26 +1104,26 @@
             }
           }
         ],
-        "total_signals": 3
+        "total_signals": 2
       }
     },
     {
       "name": "Russell 2000",
       "source": "IWM",
       "symbols": 1974,
-      "covered": 1401,
-      "qualified": 166,
+      "covered": 1387,
+      "qualified": 171,
       "movers": [
         {
           "ticker": "CARS",
-          "price": 17.025,
-          "gain_pct": 32.75,
+          "price": 17.02,
+          "gain_pct": 32.71,
           "prior_close": 12.825,
-          "near_high": 0.9947414548641542,
-          "iex_shares": 146316,
-          "iex_dollar_volume": 2493671,
-          "bar_at": "2026-12-21T11:06:00-05:00",
-          "prior_session_volume_pct": 664.6,
+          "near_high": 0.9944493134677185,
+          "iex_shares": 154602,
+          "iex_dollar_volume": 2634752,
+          "bar_at": "2026-12-21T11:11:00-05:00",
+          "prior_session_volume_pct": 702.3,
           "filing": null,
           "daily_trend": {
             "as_of": "2026-12-18",
@@ -1131,14 +1151,14 @@
         },
         {
           "ticker": "SANA",
-          "price": 2.68,
-          "gain_pct": 18.58,
+          "price": 2.69,
+          "gain_pct": 19.03,
           "prior_close": 2.26,
-          "near_high": 0.9178082191780823,
-          "iex_shares": 245648,
-          "iex_dollar_volume": 668452,
-          "bar_at": "2026-12-21T11:05:00-05:00",
-          "prior_session_volume_pct": 79.5,
+          "near_high": 0.9212328767123288,
+          "iex_shares": 249418,
+          "iex_dollar_volume": 678577,
+          "bar_at": "2026-12-21T11:11:00-05:00",
+          "prior_session_volume_pct": 80.7,
           "filing": null,
           "daily_trend": {
             "as_of": "2026-12-18",
@@ -1166,14 +1186,14 @@
         },
         {
           "ticker": "ALT",
-          "price": 1.63,
-          "gain_pct": 16.01,
+          "price": 1.635,
+          "gain_pct": 16.37,
           "prior_close": 1.405,
-          "near_high": 0.944927536231884,
-          "iex_shares": 629771,
-          "iex_dollar_volume": 1015917,
-          "bar_at": "2026-12-21T11:05:00-05:00",
-          "prior_session_volume_pct": 194.2,
+          "near_high": 0.9478260869565217,
+          "iex_shares": 632080,
+          "iex_dollar_volume": 1019683,
+          "bar_at": "2026-12-21T11:08:00-05:00",
+          "prior_session_volume_pct": 194.9,
           "filing": null,
           "daily_trend": {
             "as_of": "2026-12-18",
@@ -1201,14 +1221,14 @@
         },
         {
           "ticker": "NAVI",
-          "price": 6.135,
-          "gain_pct": 12.26,
+          "price": 6.145,
+          "gain_pct": 12.44,
           "prior_close": 5.465,
-          "near_high": 0.9855421686746988,
-          "iex_shares": 51929,
-          "iex_dollar_volume": 316222,
-          "bar_at": "2026-12-21T11:06:00-05:00",
-          "prior_session_volume_pct": 30.2,
+          "near_high": 0.98714859437751,
+          "iex_shares": 53598,
+          "iex_dollar_volume": 326480,
+          "bar_at": "2026-12-21T11:10:00-05:00",
+          "prior_session_volume_pct": 31.1,
           "filing": null,
           "daily_trend": {
             "as_of": "2026-12-18",
@@ -1235,15 +1255,50 @@
           }
         },
         {
+          "ticker": "SERV",
+          "price": 2.44,
+          "gain_pct": 12.44,
+          "prior_close": 2.17,
+          "near_high": 0.991869918699187,
+          "iex_shares": 88338,
+          "iex_dollar_volume": 207804,
+          "bar_at": "2026-12-21T11:11:00-05:00",
+          "prior_session_volume_pct": 29.3,
+          "filing": null,
+          "daily_trend": {
+            "as_of": "2026-12-18",
+            "feed": "SIP",
+            "sma": {
+              "20": 2.236,
+              "50": 2.6791,
+              "200": 5.8358
+            },
+            "pairs": {
+              "20/50": {
+                "position": "below",
+                "crossover": null
+              },
+              "20/200": {
+                "position": "below",
+                "crossover": null
+              },
+              "50/200": {
+                "position": "below",
+                "crossover": null
+              }
+            }
+          }
+        },
+        {
           "ticker": "TROX",
-          "price": 1.885,
-          "gain_pct": 10.88,
+          "price": 1.905,
+          "gain_pct": 12.06,
           "prior_close": 1.7,
-          "near_high": 0.989501312335958,
-          "iex_shares": 97103,
-          "iex_dollar_volume": 179462,
-          "bar_at": "2026-12-21T11:06:00-05:00",
-          "prior_session_volume_pct": 70.4,
+          "near_high": 1.0,
+          "iex_shares": 103223,
+          "iex_dollar_volume": 191052,
+          "bar_at": "2026-12-21T11:11:00-05:00",
+          "prior_session_volume_pct": 74.9,
           "filing": null,
           "daily_trend": {
             "as_of": "2026-12-18",
@@ -1270,57 +1325,15 @@
           }
         },
         {
-          "ticker": "ANNX",
-          "price": 1.675,
-          "gain_pct": 10.2,
-          "prior_close": 1.52,
-          "near_high": 0.9882005899705014,
-          "iex_shares": 183233,
-          "iex_dollar_volume": 289871,
-          "bar_at": "2026-12-21T11:06:00-05:00",
-          "prior_session_volume_pct": 20.0,
-          "filing": {
-            "form": "8-K",
-            "date": "2026-12-15",
-            "url": "https://www.sec.gov/Archives/edgar/data/1528115/000119312526497468/d151981d8k.htm",
-            "signals": [
-              "public offering"
-            ]
-          },
-          "daily_trend": {
-            "as_of": "2026-12-18",
-            "feed": "SIP",
-            "sma": {
-              "20": 2.9548,
-              "50": 3.5112,
-              "200": 4.8109
-            },
-            "pairs": {
-              "20/50": {
-                "position": "below",
-                "crossover": null
-              },
-              "20/200": {
-                "position": "below",
-                "crossover": null
-              },
-              "50/200": {
-                "position": "below",
-                "crossover": null
-              }
-            }
-          }
-        },
-        {
           "ticker": "PRAX",
-          "price": 344.14,
-          "gain_pct": 9.99,
+          "price": 345.195,
+          "gain_pct": 10.33,
           "prior_close": 312.87,
-          "near_high": 0.9832290505985544,
-          "iex_shares": 22929,
-          "iex_dollar_volume": 7706143,
-          "bar_at": "2026-12-21T11:03:00-05:00",
-          "prior_session_volume_pct": 18.5,
+          "near_high": 0.9862432501928516,
+          "iex_shares": 23240,
+          "iex_dollar_volume": 7813343,
+          "bar_at": "2026-12-21T11:09:00-05:00",
+          "prior_session_volume_pct": 18.7,
           "filing": {
             "form": "8-K",
             "date": "2026-12-16",
@@ -1352,23 +1365,30 @@
           }
         },
         {
-          "ticker": "SERV",
-          "price": 2.385,
-          "gain_pct": 9.91,
-          "prior_close": 2.17,
-          "near_high": 0.9695121951219512,
-          "iex_shares": 83770,
-          "iex_dollar_volume": 196762,
-          "bar_at": "2026-12-21T11:05:00-05:00",
-          "prior_session_volume_pct": 27.8,
-          "filing": null,
+          "ticker": "ANNX",
+          "price": 1.67,
+          "gain_pct": 9.87,
+          "prior_close": 1.52,
+          "near_high": 0.9852507374631267,
+          "iex_shares": 186432,
+          "iex_dollar_volume": 295213,
+          "bar_at": "2026-12-21T11:11:00-05:00",
+          "prior_session_volume_pct": 20.4,
+          "filing": {
+            "form": "8-K",
+            "date": "2026-12-15",
+            "url": "https://www.sec.gov/Archives/edgar/data/1528115/000119312526497468/d151981d8k.htm",
+            "signals": [
+              "public offering"
+            ]
+          },
           "daily_trend": {
             "as_of": "2026-12-18",
             "feed": "SIP",
             "sma": {
-              "20": 2.236,
-              "50": 2.6791,
-              "200": 5.8358
+              "20": 2.9548,
+              "50": 3.5112,
+              "200": 4.8109
             },
             "pairs": {
               "20/50": {
@@ -1389,34 +1409,34 @@
       ],
       "early": {
         "screened": 24,
-        "compared": 17,
+        "compared": 15,
         "signals": [
           {
             "status": "Buy alert",
             "levels": {
-              "stop": 3.88,
-              "target": 3.99
+              "stop": 12.04,
+              "target": 12.1
             },
-            "price": 3.925,
-            "gain_pct": 3.84,
-            "trigger": 3.92,
-            "relative_volume": 2.315,
-            "shares": 71517,
-            "usual_shares": 30887,
-            "observed_at": "2026-12-21T11:05:00-05:00",
-            "first_flagged_at": "2026-12-21T11:05:00-05:00",
-            "first_buy_at": "2026-12-21T11:05:00-05:00",
-            "ticker": "JOBY",
+            "price": 12.075,
+            "gain_pct": 0.12,
+            "trigger": 12.07,
+            "relative_volume": 1.686,
+            "shares": 53462,
+            "usual_shares": 31704,
+            "observed_at": "2026-12-21T11:10:00-05:00",
+            "first_flagged_at": "2026-12-21T10:25:00-05:00",
+            "first_buy_at": "2026-12-21T10:45:00-05:00",
+            "ticker": "VLY",
             "filing": null,
-            "detected_at": "2026-12-21T11:07:00.948017-05:00",
+            "detected_at": "2026-12-21T11:12:01.505510-05:00",
             "caught_up": false,
             "daily_trend": {
               "as_of": "2026-12-18",
               "feed": "SIP",
               "sma": {
-                "20": 3.7165,
-                "50": 4.4724,
-                "200": 7.4489
+                "20": 13.077,
+                "50": 13.4736,
+                "200": 13.5767
               },
               "pairs": {
                 "20/50": {
@@ -1437,25 +1457,30 @@
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 44.34,
-            "gain_pct": 2.21,
-            "trigger": 44.47,
-            "relative_volume": 2.524,
-            "shares": 4190,
-            "usual_shares": 1660,
-            "observed_at": "2026-12-21T11:05:00-05:00",
-            "first_flagged_at": "2026-12-21T10:30:00-05:00",
-            "ticker": "LMND",
-            "filing": null,
-            "detected_at": "2026-12-21T11:07:00.948017-05:00",
+            "price": 22.53,
+            "gain_pct": 1.35,
+            "trigger": 22.64,
+            "relative_volume": 1.372,
+            "shares": 7193,
+            "usual_shares": 5243,
+            "observed_at": "2026-12-21T11:10:00-05:00",
+            "first_flagged_at": "2026-12-21T11:10:00-05:00",
+            "ticker": "WHR",
+            "filing": {
+              "form": "8-K",
+              "date": "2026-12-17",
+              "url": "https://www.sec.gov/Archives/edgar/data/106640/000119312526500253/d198236d8k.htm",
+              "signals": []
+            },
+            "detected_at": "2026-12-21T11:12:01.505510-05:00",
             "caught_up": false,
             "daily_trend": {
               "as_of": "2026-12-18",
               "feed": "SIP",
               "sma": {
-                "20": 38.526,
-                "50": 41.3934,
-                "200": 53.1379
+                "20": 23.903,
+                "50": 26.8128,
+                "200": 39.2464
               },
               "pairs": {
                 "20/50": {
@@ -1476,13 +1501,13 @@
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 21.145,
-            "gain_pct": 0.17,
+            "price": 21.15,
+            "gain_pct": 0.19,
             "trigger": 21.155,
-            "relative_volume": 1.283,
-            "shares": 16136,
-            "usual_shares": 12578,
-            "observed_at": "2026-12-21T11:05:00-05:00",
+            "relative_volume": 1.253,
+            "shares": 16265,
+            "usual_shares": 12978,
+            "observed_at": "2026-12-21T11:10:00-05:00",
             "first_flagged_at": "2026-12-21T10:35:00-05:00",
             "first_buy_at": "2026-12-21T10:45:00-05:00",
             "ticker": "ONB",
@@ -1494,7 +1519,7 @@
                 "share repurchase"
               ]
             },
-            "detected_at": "2026-12-21T11:07:00.948017-05:00",
+            "detected_at": "2026-12-21T11:12:01.505510-05:00",
             "caught_up": false,
             "daily_trend": {
               "as_of": "2026-12-18",
@@ -1525,29 +1550,29 @@
           {
             "status": "Buy alert",
             "levels": {
-              "stop": 3.88,
-              "target": 3.99
+              "stop": 12.04,
+              "target": 12.1
             },
-            "price": 3.925,
-            "gain_pct": 3.84,
-            "trigger": 3.92,
-            "relative_volume": 2.315,
-            "shares": 71517,
-            "usual_shares": 30887,
-            "observed_at": "2026-12-21T11:05:00-05:00",
-            "first_flagged_at": "2026-12-21T11:05:00-05:00",
-            "first_buy_at": "2026-12-21T11:05:00-05:00",
-            "ticker": "JOBY",
+            "price": 12.075,
+            "gain_pct": 0.12,
+            "trigger": 12.07,
+            "relative_volume": 1.686,
+            "shares": 53462,
+            "usual_shares": 31704,
+            "observed_at": "2026-12-21T11:10:00-05:00",
+            "first_flagged_at": "2026-12-21T10:25:00-05:00",
+            "first_buy_at": "2026-12-21T10:45:00-05:00",
+            "ticker": "VLY",
             "filing": null,
-            "detected_at": "2026-12-21T11:07:00.948017-05:00",
+            "detected_at": "2026-12-21T11:12:01.505510-05:00",
             "caught_up": false,
             "daily_trend": {
               "as_of": "2026-12-18",
               "feed": "SIP",
               "sma": {
-                "20": 3.7165,
-                "50": 4.4724,
-                "200": 7.4489
+                "20": 13.077,
+                "50": 13.4736,
+                "200": 13.5767
               },
               "pairs": {
                 "20/50": {
@@ -1568,25 +1593,30 @@
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 44.34,
-            "gain_pct": 2.21,
-            "trigger": 44.47,
-            "relative_volume": 2.524,
-            "shares": 4190,
-            "usual_shares": 1660,
-            "observed_at": "2026-12-21T11:05:00-05:00",
-            "first_flagged_at": "2026-12-21T10:30:00-05:00",
-            "ticker": "LMND",
-            "filing": null,
-            "detected_at": "2026-12-21T11:07:00.948017-05:00",
+            "price": 22.53,
+            "gain_pct": 1.35,
+            "trigger": 22.64,
+            "relative_volume": 1.372,
+            "shares": 7193,
+            "usual_shares": 5243,
+            "observed_at": "2026-12-21T11:10:00-05:00",
+            "first_flagged_at": "2026-12-21T11:10:00-05:00",
+            "ticker": "WHR",
+            "filing": {
+              "form": "8-K",
+              "date": "2026-12-17",
+              "url": "https://www.sec.gov/Archives/edgar/data/106640/000119312526500253/d198236d8k.htm",
+              "signals": []
+            },
+            "detected_at": "2026-12-21T11:12:01.505510-05:00",
             "caught_up": false,
             "daily_trend": {
               "as_of": "2026-12-18",
               "feed": "SIP",
               "sma": {
-                "20": 38.526,
-                "50": 41.3934,
-                "200": 53.1379
+                "20": 23.903,
+                "50": 26.8128,
+                "200": 39.2464
               },
               "pairs": {
                 "20/50": {
@@ -1607,13 +1637,13 @@
           {
             "status": "Building toward breakout",
             "levels": null,
-            "price": 21.145,
-            "gain_pct": 0.17,
+            "price": 21.15,
+            "gain_pct": 0.19,
             "trigger": 21.155,
-            "relative_volume": 1.283,
-            "shares": 16136,
-            "usual_shares": 12578,
-            "observed_at": "2026-12-21T11:05:00-05:00",
+            "relative_volume": 1.253,
+            "shares": 16265,
+            "usual_shares": 12978,
+            "observed_at": "2026-12-21T11:10:00-05:00",
             "first_flagged_at": "2026-12-21T10:35:00-05:00",
             "first_buy_at": "2026-12-21T10:45:00-05:00",
             "ticker": "ONB",
@@ -1625,7 +1655,7 @@
                 "share repurchase"
               ]
             },
-            "detected_at": "2026-12-21T11:07:00.948017-05:00",
+            "detected_at": "2026-12-21T11:12:01.505510-05:00",
             "caught_up": false,
             "daily_trend": {
               "as_of": "2026-12-18",
@@ -1790,9 +1820,18 @@
     },
     "TSLA": {
       "first_flagged_at": "2026-12-21T11:05:00-05:00"
+    },
+    "AAPL": {
+      "first_flagged_at": "2026-12-21T11:10:00-05:00"
+    },
+    "DELL": {
+      "first_flagged_at": "2026-12-21T11:10:00-05:00"
+    },
+    "WHR": {
+      "first_flagged_at": "2026-12-21T11:10:00-05:00"
     }
   },
-  "early_checked_through": "2026-12-21T11:05:00-05:00",
+  "early_checked_through": "2026-12-21T11:10:00-05:00",
   "trend_date": "2026-12-18",
   "daily_trends": {
     "AVGO": {
@@ -3820,6 +3859,75 @@
         },
         "50/200": {
           "position": "above",
+          "crossover": null
+        }
+      }
+    },
+    "AAPL": {
+      "as_of": "2026-12-18",
+      "feed": "SIP",
+      "sma": {
+        "20": 344.898,
+        "50": 345.4923,
+        "200": 310.6487
+      },
+      "pairs": {
+        "20/50": {
+          "position": "below",
+          "crossover": null
+        },
+        "20/200": {
+          "position": "above",
+          "crossover": null
+        },
+        "50/200": {
+          "position": "above",
+          "crossover": null
+        }
+      }
+    },
+    "DELL": {
+      "as_of": "2026-12-18",
+      "feed": "SIP",
+      "sma": {
+        "20": 328.8345,
+        "50": 385.5594,
+        "200": 367.5833
+      },
+      "pairs": {
+        "20/50": {
+          "position": "below",
+          "crossover": null
+        },
+        "20/200": {
+          "position": "below",
+          "crossover": null
+        },
+        "50/200": {
+          "position": "above",
+          "crossover": null
+        }
+      }
+    },
+    "WHR": {
+      "as_of": "2026-12-18",
+      "feed": "SIP",
+      "sma": {
+        "20": 23.903,
+        "50": 26.8128,
+        "200": 39.2464
+      },
+      "pairs": {
+        "20/50": {
+          "position": "below",
+          "crossover": null
+        },
+        "20/200": {
+          "position": "below",
+          "crossover": null
+        },
+        "50/200": {
+          "position": "below",
           "crossover": null
         }
       }
