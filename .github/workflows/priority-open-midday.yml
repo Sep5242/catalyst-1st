@@ -108,10 +108,14 @@ jobs:
               d=conf(os.environ["PRIORITY_WATCHLIST_JSON"])
               idx=d.get("index","SPY"); sl=d["symbols"]; syms=set(sl)|{idx}
               day=now().date(); c=get_calendar("XNYS",start=day-15*M*1440,end=day+7*M*1440)
-              if not c.is_session(day.isoformat()):print("Market holiday: no scan.");return
-              opened=c.session_open(day.isoformat()).to_pydatetime().astimezone(ET)
-              closed=c.session_close(day.isoformat()).to_pydatetime().astimezone(ET)
-              prior_day=c.previous_session(day.isoformat()).date()
+              rows=list(c.schedule.itertuples())
+              match=next((i for i,row in enumerate(rows) if row.Index.date()==day),None)
+              if match is None:print("Market holiday: no scan.");return
+              if match==0:raise ValueError("Prior session missing from calendar")
+              row=rows[match]
+              opened=row.open.to_pydatetime().astimezone(ET)
+              closed=row.close.to_pydatetime().astimezone(ET)
+              prior_day=rows[match-1].Index.date()
               prior_start=datetime.combine(prior_day,datetime.min.time(),ET)
               if phase=="open":
                   for lead,t in (("9:25 premarket",opened-5*M),("9:35 opening candle",opened+5*M)):
