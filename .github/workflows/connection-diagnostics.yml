@@ -62,10 +62,13 @@ jobs:
           def calendar():
               day = datetime.now(ZoneInfo("America/New_York")).date()
               cal = get_calendar("XNYS", start=day-timedelta(days=15), end=day+timedelta(days=7))
-              if cal.is_session(day.isoformat()):
-                  cal.session_open(day.isoformat()).to_pydatetime()
-                  cal.session_close(day.isoformat()).to_pydatetime()
-                  cal.previous_session(day.isoformat()).date()
+              rows = list(cal.schedule.itertuples())
+              match = next((i for i, row in enumerate(rows) if row.Index.date() == day), None)
+              if match is not None:
+                  if match == 0: raise ValueError("missing prior session")
+                  row = rows[match]
+                  if not row.open < row.close: raise ValueError("invalid market session")
+                  rows[match-1].Index.date()
               return "exchange-calendar calls valid"
           def market():
               h = {"APCA-API-KEY-ID": os.environ["APCA_API_KEY_ID"],
