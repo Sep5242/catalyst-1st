@@ -1,0 +1,95 @@
+name: Catalyst 1st Connection Diagnostics
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Install exchange calendar
+        run: python3 -m pip install exchange-calendars==4.11.3
+      - name: Validate configuration, data and SMTP without sending
+        env:
+          PRIORITY_WATCHLIST_JSON: ${{ secrets.PRIORITY_WATCHLIST_JSON }}
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+          ALERT_SMTP_USERNAME: ${{ secrets.ALERT_SMTP_USERNAME }}
+          ALERT_SMTP_PASSWORD: ${{ secrets.ALERT_SMTP_PASSWORD }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, ssl, smtplib
+          from datetime import datetime, timedelta
+          from zoneinfo import ZoneInfo
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError
+          from exchange_calendars import get_calendar
+          failures = []
+          def report(stage, function):
+              try:
+                  detail = function()
+                  print(f"PASS {stage}: {detail}", flush=True)
+              except HTTPError as exc:
+                  failures.append(stage)
+                  print(f"FAIL {stage}: HTTP {exc.code}", flush=True)
+              except smtplib.SMTPResponseException as exc:
+                  failures.append(stage)
+                  print(f"FAIL {stage}: SMTP status {exc.smtp_code}", flush=True)
+              except Exception as exc:
+                  failures.append(stage)
+                  print(f"FAIL {stage}: {type(exc).__name__}", flush=True)
+          def priority():
+              raw = json.loads(os.environ["PRIORITY_WATCHLIST_JSON"])
+              names = raw["symbols"]
+              if not isinstance(names, dict) or not 1 <= len(names) <= 20:
+                  raise ValueError("invalid roster")
+              if not all(re.fullmatch(r"[A-Z][A-Z0-9.]{0,11}", s) for s in set(names) | {raw.get("index", "SPY")}):
+                  raise ValueError("invalid ticker")
+              for levels in names.values():
+                  if not isinstance(levels, list) or len(levels) > 5:
+                      raise ValueError("invalid levels")
+                  for level in levels:
+                      if not 0 < level["price"] < 1e7:
+                          raise ValueError("invalid level")
+                      if not datetime.fromisoformat(level["marked_at"].replace("Z", "+00:00")).tzinfo:
+                          raise ValueError("missing timezone")
+              return "private roster schema valid"
+          def calendar():
+              day = datetime.now(ZoneInfo("America/New_York")).date()
+              cal = get_calendar("XNYS", start=day-timedelta(days=15), end=day+timedelta(days=7))
+              if cal.is_session(day.isoformat()):
+                  cal.session_open(day.isoformat()).to_pydatetime()
+                  cal.session_close(day.isoformat()).to_pydatetime()
+                  cal.previous_session(day.isoformat()).date()
+              return "exchange-calendar calls valid"
+          def market():
+              h = {"APCA-API-KEY-ID": os.environ["APCA_API_KEY_ID"],
+                   "APCA-API-SECRET-KEY": os.environ["APCA_API_SECRET_KEY"]}
+              with urlopen(Request("https://data.alpaca.markets/v2/stocks/AAPL/bars/latest?feed=iex", headers=h), timeout=12) as r:
+                  data = json.load(r)
+              if not isinstance(data.get("bar"), dict):
+                  raise ValueError("missing bar")
+              return "IEX bar read"
+          def relay():
+              sender = os.environ["ALERT_SMTP_USERNAME"].strip()
+              destination = os.environ["ALERT_EMAIL_TO"].strip()
+              password = os.environ["ALERT_SMTP_PASSWORD"].strip()
+              if not sender or not destination or not password or "@" not in sender or "@" not in destination:
+                  raise ValueError("missing or invalid mail settings")
+              with smtplib.SMTP("smtp.mail.me.com", 587, timeout=15) as smtp:
+                  smtp.starttls(context=ssl.create_default_context())
+                  smtp.login(sender, password)
+                  status, _ = smtp.noop()
+                  if status != 250:
+                      raise OSError("NOOP not accepted")
+              return "TLS, login and NOOP accepted; no message sent"
+          for stage, fn in [("priority configuration", priority), ("calendar", calendar), ("Alpaca IEX", market), ("SMTP login", relay)]:
+              report(stage, fn)
+          print(f"Finished {4-len(failures)}/4 passed. No orders, emails, or secret values printed.", flush=True)
+          raise SystemExit(bool(failures))
+          PY
