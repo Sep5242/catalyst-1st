@@ -221,15 +221,15 @@ def scan_status_message(snapshot, signals, sender, recipient):
     scanned = datetime.fromisoformat(snapshot["generated_at"]).astimezone(EASTERN)
     indexes = snapshot["indexes"]
     complete = bool(indexes) and all(index["early"]["compared"] > 0 for index in indexes)
-    if signals:
-        result = "SCAN COMPLETE | NO NEW LIVE ALERTS"
-        summary = "The scan found signals, but none qualified for a new email. Signals may have already been sent or aged out."
-    elif complete:
-        result = "SCAN COMPLETE | NO QUALIFYING SETUPS"
-        summary = "Catalyst 1st completed its index scan and found no setups that met the breakout or Buy alert rules among the stocks it evaluated."
-    else:
+    if not complete:
         result = "SCAN STATUS | LIMITED MARKET DATA"
         summary = "The scanner ran, but one or more indexes had no comparable bars. This scan could not fully evaluate breakout setups."
+    elif signals:
+        result = "SCAN COMPLETE | NO NEW LIVE ALERTS"
+        summary = "The scan found signals, but none qualified for a new email. Signals may have already been sent or aged out."
+    else:
+        result = "SCAN COMPLETE | NO QUALIFYING SETUPS"
+        summary = "Catalyst 1st completed its index scan and found no setups that met the breakout or Buy alert rules among the stocks it evaluated."
     message = EmailMessage()
     message["From"], message["To"] = sender, recipient
     message["Subject"] = f"Catalyst 1st | {result}"
@@ -307,6 +307,10 @@ def main():
                 print(f"Skipped live email for {row['ticker']}: signal age {age_seconds:.0f}s.")
         rows = fresh_rows
     if not rows:
+        indexes = snapshot["indexes"]
+        if indexes and all(index["early"]["compared"] > 0 for index in indexes):
+            print("Index scan complete; no new qualifying live alerts. Routine status email suppressed.")
+            return
         scanned = datetime.fromisoformat(snapshot["generated_at"]).astimezone(EASTERN)
         if scanned.hour * 60 + scanned.minute < 10 * 60 + 6:
             print("Opening breakout evaluation is still warming up.")
