@@ -305,7 +305,7 @@ def main():
                 fresh_rows.append(row)
             else:
                 print(f"Skipped live email for {row['ticker']}: signal age {age_seconds:.0f}s.")
-        rows = fresh_rows
+        rows = [] if session >= "2026-12-28" else fresh_rows  # Historical baseline only; discovery-first delivers Heads-Ups.
     if not rows:
         indexes = snapshot["indexes"]
         if indexes and all(index["early"]["compared"] > 0 for index in indexes):
