@@ -1,0 +1,336 @@
+name: Discovery First | Market Heads-Up
+on:
+  schedule:
+    - cron: '7 9 * * 1-5'
+      timezone: America/New_York
+    - cron: '22 9 * * 1-5'
+      timezone: America/New_York
+    - cron: '20 12 * * 1-5'
+      timezone: America/New_York
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Self-test (no email) or live-session (regular session only, starts Dec 28)'
+        required: true
+        default: self-test
+        type: choice
+        options: [self-test, live-session]
+permissions:
+  contents: write
+concurrency:
+  group: discovery-first-${{ inputs.mode == 'self-test' && 'test' || 'live' }}
+  cancel-in-progress: false
+jobs:
+  discovery:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install exchange-calendars==4.11.3
+      - name: Test and scan independently of the legacy Buy lane
+        env:
+          DISCOVERY_MODE: ${{ github.event_name == 'schedule' && 'live-session' || inputs.mode }}
+          PHASE: ${{ github.event.schedule == '20 12 * * 1-5' && 'afternoon' || (github.event_name == 'schedule' && 'morning' || 'manual') }}
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+          ALERT_SMTP_USERNAME: ${{ secrets.ALERT_SMTP_USERNAME }}
+          ALERT_SMTP_PASSWORD: ${{ secrets.ALERT_SMTP_PASSWORD }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+        run: |
+          python3 - <<'PY'
+          import csv,io,json,math,os,re,smtplib,ssl,subprocess,time
+          from collections import Counter
+          from concurrent.futures import ThreadPoolExecutor
+          from datetime import datetime,timedelta,timezone,date
+          from email.message import EmailMessage
+          from email.utils import parsedate_to_datetime
+          from pathlib import Path
+          from urllib.parse import urlencode
+          from urllib.request import Request,urlopen
+          from xml.etree import ElementTree
+          from zoneinfo import ZoneInfo
+          UTC=timezone.utc; ET=ZoneInfo('America/New_York'); M=timedelta(minutes=1)
+          DATA=Path('data/discovery-opportunities.json')
+          FEED='IEX single venue; marketwide Alpaca screener ranks are discovery only'
+          NOTE='Heads-Up only: review the chart and risk; not a Buy recommendation.'
+          CONTROLS='NVDA CCL ASTS INTC ORCL PLTR CDE MRVL COP XOM CVX WMT MRK JNJ ABBV BA ONDS'.split()
+          MAX_AGE=150
+          
+          def stamp(): return datetime.now(UTC)
+          def iso(t): return t.isoformat()
+          def dt(x):
+              try: return datetime.fromisoformat(x.replace('Z','+00:00')).astimezone(UTC)
+              except (TypeError,ValueError,AttributeError): return None
+          
+          def pos(x): return isinstance(x,(int,float)) and not isinstance(x,bool) and math.isfinite(x) and x>0
+          
+          def common(sym,name):
+              return bool(re.fullmatch(r'[A-Z][A-Z0-9.\-]{0,9}',sym) and re.search(r'\b(common (stock|shares)|ordinary shares?)\b',name,re.I) and not re.search(r'\b(warrants?|rights?|preferred|preference|units?|fund|etf|etn|lp|limited partnership|depositary)\b',name,re.I))
+          
+          def request(url,params=None,auth=False):
+              h={'User-Agent':'Catalyst1st-discovery/1.0'}
+              if auth: h.update({'APCA-API-KEY-ID':os.environ['APCA_API_KEY_ID'],'APCA-API-SECRET-KEY':os.environ['APCA_API_SECRET_KEY']})
+              if params: url+='?'+urlencode(params)
+              with urlopen(Request(url,headers=h),timeout=8) as r: return r.read()
+          
+          def api(path,params=None,paper=False):
+              return json.loads(request(('https://paper-api.alpaca.markets' if paper else 'https://data.alpaca.markets')+path,params,True))
+          
+          def roster():
+              names=set(); complete=0
+              for f in ('nasdaqlisted.txt','otherlisted.txt'):
+                  try:
+                      body=request('https://www.nasdaqtrader.com/dynamic/SymDir/'+f).decode('utf-8-sig'); count=0
+                      for row in csv.DictReader(io.StringIO(body),delimiter='|'):
+                          s=row.get('Symbol') or row.get('NASDAQ Symbol') or row.get('ACT Symbol') or ''
+                          if row.get('ETF')!='Y' and row.get('Test Issue')!='Y' and common(s,row.get('Security Name') or ''): names.add(s); count+=1
+                      if count>100: complete+=1
+                  except Exception as e: print('Directory unavailable',f,type(e).__name__,flush=True)
+              if complete==2: return names,'NASDAQ Trader explicit common/ordinary names'
+              try:
+                  assets=api('/v2/assets',{'status':'active','asset_class':'us_equity'},True)
+                  names.update(x['symbol'] for x in assets if x.get('tradable') and x.get('status')=='active' and x.get('exchange') in ('NYSE','NASDAQ','AMEX','ARCA','BATS') and common(x.get('symbol',''),x.get('name','')))
+                  return names,'partial directory plus Alpaca explicit common/ordinary names'
+              except Exception as e: print('Asset roster unavailable',type(e).__name__,flush=True)
+              return names.union(CONTROLS),'partial directory plus fixed public common-stock controls'
+          
+          def halts(now):
+              try:
+                  root=ElementTree.fromstring(request('https://www.nasdaqtrader.com/rss.aspx?feed=tradehalts')); ns={'n':'http://www.nasdaqtrader.com/'}; result=set()
+                  published=parsedate_to_datetime(root.findtext('./channel/pubDate','')); rows=root.findall('.//item')
+                  if abs((now-published).total_seconds())>300 or int(root.findtext('./channel/n:numItems','-1',ns))!=len(rows): raise ValueError('stale or incomplete halt listing')
+                  for row in root.findall('.//item'):
+                      s=row.findtext('n:IssueSymbol','',ns).strip(); resume=row.findtext('n:ResumptionTradeTime','',ns).strip(); day=row.findtext('n:ResumptionDate','',ns).strip()
+                      if not s: continue
+                      try:
+                          if not resume or not day or datetime.strptime(day+' '+resume.split('.')[0],'%m/%d/%Y %H:%M:%S').replace(tzinfo=ET)>now: result.add(s)
+                      except ValueError: result.add(s)
+                  return result,True
+              except Exception as e: print('Halt listing unavailable',type(e).__name__,flush=True); return set(),False
+          
+          def rankings(now,universe):
+              ranked=[]; raw=[]; sources=[]
+              for path,params,keys in [('movers',{'top':50},('gainers','losers')),('most-actives',{'by':'volume','top':100},('most_actives',))]:
+                  try:
+                      obj=api('/v1beta1/screener/stocks/'+path,params); t=dt(obj.get('last_updated'))
+                      if t is None or not 0<=(stamp()-t).total_seconds()<=180: continue
+                      groups=[obj.get(x,[]) for x in keys]
+                      for i in range(max(map(len,groups),default=0)):
+                          for group in groups:
+                              if i<len(group):
+                                  s=group[i].get('symbol',''); raw.append(s)
+                                  if s in universe: ranked.append(s)
+                      sources.append(path)
+                  except Exception as e: print('Rank unavailable',path,type(e).__name__,flush=True)
+              return list(dict.fromkeys(ranked)),len(set(raw)),','.join(sources) or 'unavailable'
+          
+          def batches(v,n): return [v[i:i+n] for i in range(0,len(v),n)]
+          def snapshots(names):
+              def get(group):
+                  try: return api('/v2/stocks/snapshots',{'symbols':','.join(group),'feed':'iex'})
+                  except Exception as e: print('Snapshot batch failed',type(e).__name__,flush=True); return {}
+              out={}
+              with ThreadPoolExecutor(max_workers=6) as pool:
+                  for d in pool.map(get,batches(names,180)): out.update(d)
+              return out
+          
+          def valid(b): return isinstance(b,dict) and all(pos(b.get(k)) for k in ('o','h','l','c')) and b['h']>=max(b['o'],b['c']) and b['l']<=min(b['o'],b['c'])
+          def bars(names,start,end):
+              def get(group):
+                  try:
+                      p={'symbols':','.join(group),'timeframe':'1Min','start':iso(start),'end':iso(end),'limit':10000,'adjustment':'raw','feed':'iex'}; out={}
+                      for _ in range(4):
+                          r=api('/v2/stocks/bars',p)
+                          for s,bb in (r.get('bars') or {}).items(): out.setdefault(s,{}).update({dt(x.get('t')):x for x in bb if valid(x) and dt(x.get('t'))})
+                          if not r.get('next_page_token'): return out
+                          p['page_token']=r['next_page_token']
+                      return {}
+                  except Exception as e: print('Bar batch failed',type(e).__name__,flush=True); return {}
+              out={}
+              with ThreadPoolExecutor(max_workers=6) as pool:
+                  for d in pool.map(get,batches(names,45)): out.update(d)
+              return out
+          
+          def quote(snap,now):
+              q=snap.get('latestQuote') or {}; t=snap.get('latestTrade') or {}; qt=dt(q.get('t')); tt=dt(t.get('t')); bp=q.get('bp'); ap=q.get('ap'); px=t.get('p')
+              if not all(pos(x) and x<200 for x in (bp,ap,px)) or bp>ap: return None
+              if qt is None or tt is None or not 0<=(now-qt).total_seconds()<=120 or not 0<=(now-tt).total_seconds()<=120: return None
+              return {'bid':bp,'ask':ap,'at':iso(qt),'trade_price':px,'trade_at':iso(tt),'spread':round(ap-bp,4)}
+          
+          def rank_snapshot(snap,now,previous_price=None):
+              q=quote(snap,now); b=snap.get('minuteBar') or {}; at=dt(b.get('t'))
+              if not q or not valid(b) or at is None or not 0<=(now-at).total_seconds()<=180: return None
+              low=(snap.get('prevDailyBar') or {}).get('l'); day=snap.get('dailyBar') or {}; op=day.get('o'); dl=day.get('l'); px=q['trade_price']
+              return ((b['c']/b['o']-1)*100,abs(px/low-1) if pos(low) else float('inf'),px/previous_price-1 if pos(previous_price) else 0,px/op-1 if pos(op) else 0,px/dl-1 if pos(dl) else 0,px)
+          
+          def candidate(s,bb,snap,opened,cut,now,halted):
+              if s in halted or not 0<=(now-(cut+M)).total_seconds()<=MAX_AGE: return None,'stale_or_halted'
+              q=quote(snap,now)
+              if not q: return None,'missing_fresh_quote_trade'
+              b=bb.get(cut); prev=bb.get(cut-M)
+              if not valid(b) or not valid(prev): return None,'missing_recent_bars'
+              if b['c']>=200: return None,'price_cap'
+              kind=None; trigger=None; stop=None; elapsed=int((cut-opened)/M)
+              if 1<=elapsed<30:
+                  path=[bb.get(opened+i*M) for i in range(elapsed+1)]
+                  if not all(valid(x) for x in path): return None,'incomplete_opening_path'
+                  for n in (1,5):
+                      if elapsed<n: continue
+                      ref=max(x['h'] for x in path[:n]); floor=min(x['l'] for x in path[:n])
+                      if prev['c']<=ref<b['c'] and not any(x['c']>ref for x in path[n:-1]): kind,trigger,stop='opening-'+str(n)+'m',ref,floor; break
+              if not kind and elapsed>=30:
+                  prior=[bb.get(cut-i*M) for i in range(30,0,-1)]
+                  if not all(valid(x) for x in prior): return None,'incomplete_30m_path'
+                  floor=min(x['l'] for x in prior); ceiling=max(x['h'] for x in prior)
+                  if b['l']<floor<=b['c'] and b['c']>b['o']: kind,trigger,stop='support-reclaim',floor,b['l']
+                  elif prev['c']<=ceiling<b['c']: kind,trigger,stop='30m-breakout',ceiling,min(b['l'],prev['l'])
+              if not kind: return None,'no_pattern'
+              day=snap.get('prevDailyBar') or {}; pc=day.get('c'); ph=day.get('h'); target=ph if pos(ph) and ph>q['ask'] else None
+              risk=q['ask']-stop; rr=(target-q['ask'])/risk if target is not None and risk>0 else None
+              return {'ticker':s,'kind':kind,'status':'Heads-up','observed_at':iso(cut+M),'detected_at':iso(now),'price':b['c'],'trigger':trigger,'stop':stop,'candidate_target':target,'reward_risk':round(rr,2) if rr is not None else None,'volume_shares':b.get('v'),'day_change_pct':round(100*(b['c']/pc-1),2) if pos(pc) else None,'quote':q,'source':'IEX','note':NOTE,'event_key':s+'|'+kind+'|'+iso(cut+M)},'usable_signal'
+          
+          def select_mail(rows,attempts,last_digest,now):
+              prev=dt(last_digest)
+              if prev is not None and (now-prev).total_seconds()<180: return []
+              out=[]
+              for r in rows:
+                  last=dt(attempts.get(r['ticker'])); at=dt(r['observed_at'])
+                  if last is not None and (now-last).total_seconds()<900: continue
+                  if at is None or not 0<=(now-at).total_seconds()<=MAX_AGE: continue
+                  if any(x['ticker']==r['ticker'] for x in out): continue
+                  out.append(r)
+                  if len(out)>=3: break
+              return out
+          
+          def send(rows,coverage,now,warning=False):
+              if not rows and not warning: return False
+              sender=os.environ['ALERT_SMTP_USERNAME'].strip(); password=os.environ['ALERT_SMTP_PASSWORD'].strip(); to=os.environ['ALERT_EMAIL_TO'].strip()
+              msg=EmailMessage(); msg['From']=sender; msg['To']=to
+              msg['Subject']='Catalyst 1st | Discovery coverage limited' if warning else 'Catalyst 1st | EARLY HEADS-UP | '+', '.join(x['ticker'] for x in rows)
+              lines=[NOTE,FEED,'Scanner observation '+now.astimezone(ET).strftime('%H:%M:%S ET')+'; email arrival not measured.','Coverage: '+str(coverage)]
+              for r in rows:
+                  q=r['quote']; t=dt(r['observed_at']); age=(now-t).total_seconds()
+                  lines+=['',f"{r['ticker']} — {r['kind']} | completed minute {t.astimezone(ET):%H:%M ET} | age {age:.0f}s",f"Close {r['price']:.4g}; IEX bid/ask {q['bid']:.4g}/{q['ask']:.4g}; quote {dt(q['at']).astimezone(ET):%H:%M:%S ET}",f"Trigger {r['trigger']:.4g}; structural invalidation {r['stop']:.4g}; prior-day high context {r['candidate_target']}; indicative R:R {r['reward_risk']}",f"One-minute IEX shares {r['volume_shares']}; prior-close change {r['day_change_pct']}%. Volume and R:R contextual only."]
+              if warning: lines.append('Operational warning: missing or unreliable input, not a claim that no tradable setups exist.')
+              msg.set_content('\n'.join(lines))
+              with smtplib.SMTP('smtp.mail.me.com',587,timeout=12) as smtp:
+                  smtp.starttls(context=ssl.create_default_context()); smtp.login(sender,password)
+                  if smtp.send_message(msg): raise RuntimeError('mail not accepted')
+              return True
+          
+          def git(*args): subprocess.run(['git',*args],check=True,timeout=25)
+          def publish(result):
+              git('pull','--rebase','origin','main'); DATA.parent.mkdir(exist_ok=True); DATA.write_text(json.dumps(result,indent=2,allow_nan=False)+'\n'); git('add',str(DATA)); git('commit','-m','Refresh discovery-first market scan')
+              for _ in range(3):
+                  try: git('push','origin','HEAD:main'); return
+                  except subprocess.CalledProcessError: git('pull','--rebase','origin','main')
+              raise RuntimeError('discovery state publication failed')
+          
+          def selftest():
+              op=datetime(2026,12,28,14,30,tzinfo=UTC); cut=op+M; now=cut+M+timedelta(seconds=12)
+              def b(o,h,l,c): return {'o':o,'h':h,'l':l,'c':c,'v':1}
+              bb={op:b(100,101,99,100.5),cut:b(100.5,102,100.4,102)}
+              snap={'latestQuote':{'t':iso(now),'bp':102,'ap':102.01},'latestTrade':{'t':iso(now),'p':102},'prevDailyBar':{'c':90,'h':100.4}}
+              r,reason=candidate('TEST',bb,snap,op,cut,now,set()); assert reason=='usable_signal' and r['kind']=='opening-1m' and r['day_change_pct']>5 and r['reward_risk'] is None and r['volume_shares']==1
+              assert candidate('TEST',bb,snap,op,cut,now,{'TEST'})[0] is None
+              assert candidate('TEST',bb,dict(snap,latestQuote=dict(snap['latestQuote'],t=iso(now-3*M))),op,cut,now,set())[0] is None
+              assert candidate('TEST',bb,dict(snap,latestQuote=dict(snap['latestQuote'],ap=200)),op,cut,now,set())[0] is None
+              assert candidate('TEST',{cut:bb[cut]},snap,op,cut,now,set())[0] is None
+              assert select_mail([r],{},None,now)==[r] and not select_mail([r],{'TEST':iso(now)},None,now) and not select_mail([r],{},iso(now),now) and not select_mail([],{},None,now) and not send([],{},now)
+              assert common('ABC','ABC Common Stock') and not common('ABCW','ABC Common Stock Warrants')
+              path={op:b(100,101,99,100),op+M:b(100,102,100,101.5),op+2*M:b(101.5,102,101,101.7),op+3*M:b(101.7,102,101,101.7),op+4*M:b(101.7,102,101,101.8),op+5*M:b(101.8,103,101.8,102.5)}; c5=op+5*M; n5=c5+M+timedelta(seconds=10); s5=dict(snap,latestQuote=dict(snap['latestQuote'],t=iso(n5)),latestTrade=dict(snap['latestTrade'],t=iso(n5))); assert candidate('TEST',path,s5,op,c5,n5,set())[0]['kind']=='opening-5m'
+              ext={op+i*M:b(100,101,99,100) for i in range(31)}; c2=op+30*M; n2=c2+M+timedelta(seconds=10); s2=dict(snap,latestQuote=dict(snap['latestQuote'],t=iso(n2)),latestTrade=dict(snap['latestTrade'],t=iso(n2)))
+              ext[c2]=b(100,103,98,102); assert candidate('TEST',ext,s2,op,c2,n2,set())[0]['kind']=='support-reclaim'
+              ext[c2]=b(100,103,100,102); assert candidate('TEST',ext,s2,op,c2,n2,set())[0]['kind']=='30m-breakout'
+              print('PASS: early >5%, volume/R:R advisory, price cap, stale, halt, missing, dedup, no empty mail, common types, reclaim, range break',flush=True)
+          
+          def run():
+              from exchange_calendars import get_calendar
+              now=stamp(); day=now.astimezone(ET).date(); ds=day.isoformat()
+              if day<date(2026,12,28): print('Live begins Dec 28; no delivery'); return
+              cal=get_calendar('XNYS',start=day-timedelta(days=7),end=day+timedelta(days=7)); rows=[r for r in cal.schedule.itertuples() if r.Index.date()==day]
+              if not rows: print('Exchange closed; no delivery'); return
+              opened=rows[0].open.to_pydatetime().astimezone(UTC); close=rows[0].close.to_pydatetime().astimezone(UTC); split=opened+timedelta(hours=3)
+              phase=os.environ.get('PHASE','manual'); deadline=min(close,split if phase=='morning' or (phase=='manual' and now<split) else close)
+              if phase=='afternoon' and now<split: time.sleep((split-now).total_seconds())
+              if stamp()>=deadline: print('Run window ended; no stale delivery'); return
+              universe,roster_source=roster(); names_all=sorted(universe); print('Roster:',len(universe),roster_source,flush=True)
+              git('config','user.name','github-actions[bot]'); git('config','user.email','41898282+github-actions[bot]@users.noreply.github.com'); git('pull','--rebase','origin','main')
+              state=json.loads(DATA.read_text()) if DATA.exists() else {}
+              if state.get('session_date')!=ds: state={}
+              attempts=state.get('last_attempt_by_ticker',{}); last_digest=state.get('last_digest_attempt'); last_warning=state.get('last_warning_at'); history=state.get('signals',[])
+              broad=[]; broad_at=None; broad_returned=0; broad_queried=0; last_publish=None; prior_snapshot_prices={}
+              first=opened+2*M+timedelta(seconds=10)
+              if stamp()<first: time.sleep((first-stamp()).total_seconds())
+              while stamp()<deadline:
+                  now=stamp(); cut=now.replace(second=0,microsecond=0)-M; start=max(opened,cut-31*M)
+                  if cut<opened+M: time.sleep(5); continue
+                  if broad_at is None or now-broad_at>=5*M:
+                      broad_at=now; pool=names_all; broad_queried=len(pool)
+                      scanned=snapshots(pool); broad_returned=len(scanned); ranked=[]
+                      for sym,snap in scanned.items():
+                          r=rank_snapshot(snap,stamp(),prior_snapshot_prices.get(sym))
+                          if r is not None: ranked.append((sym,r))
+                      prior_snapshot_prices={s:r[5] for s,r in ranked}
+                      lanes=[iter(sorted(ranked,key=lambda z:(-z[1][k],z[0]))[:40]) for k in (0,2,3,4)]; lanes.append(iter(sorted(ranked,key=lambda z:(z[1][1],z[0]))[:35])); broad=[]
+                      while len(broad)<100:
+                          more=False
+                          for lane in lanes:
+                              for s,_ in lane:
+                                  if s not in broad: broad.append(s); more=True; break
+                              if len(broad)>=100: break
+                          if not more: break
+                  ranked,ranked_raw,rank_source=rankings(stamp(),universe)
+                  sources=[iter([s for s in CONTROLS if s in universe]),iter(broad),iter(ranked)]; names=[]
+                  while len(names)<240:
+                      more=False
+                      for source in sources:
+                          for s in source:
+                              if s not in names: names.append(s); more=True; break
+                          if len(names)>=240: break
+                      if not more: break
+                  halted,halt_ok=halts(stamp()); snaps=snapshots(names); collected=bars(names,start,cut); observed=stamp(); counts=Counter(); hits=[]
+                  fresh=sum(bool(quote(s,observed)) for s in snaps.values())
+                  for s in names:
+                      r,reason=candidate(s,collected.get(s,{}),snaps.get(s,{}),opened,cut,observed,halted); counts[reason]+=1
+                      if r: hits.append(r)
+                  hits.sort(key=lambda r:(-((r['price']/r['trigger'])-1),r['ticker']))
+                  complete=sum(counts[k] for k in ('no_pattern','usable_signal','price_cap'))
+                  cov={'roster':len(universe),'roster_source':roster_source,'broad_queried':broad_queried,'broad_returned':broad_returned,'broad_observed_at':iso(broad_at),'ranked_candidates':ranked_raw,'rank_source':rank_source,'eligible_ranked':len(ranked),'queried':len(names),'snapshot_returned':len(snaps),'fresh_quotes':fresh,'complete_bars':complete,'missing':len(names)-complete,'halt_list_verified':halt_ok,'reasons':dict(counts)}
+                  limited=(rank_source=='unavailable' or not halt_ok or len(snaps)<len(names)/2 or fresh==0 or not collected or len(universe)<500 or broad_returned<broad_queried/2)
+                  print('Coverage',json.dumps(cov),'new events',len(hits),flush=True)
+                  old_keys={r.get('event_key') for r in history}; fresh_hits=[r for r in hits if r['event_key'] not in old_keys]
+                  mail_rows=select_mail(fresh_hits,attempts,last_digest,observed) if halt_ok else []
+                  retained=[r for r in history if dt(r.get('observed_at')) and observed-dt(r['observed_at'])<=35*M]
+                  for r in fresh_hits: r['email_status']='attempt_reserved' if r in mail_rows else 'not_selected'
+                  merged=(fresh_hits+retained)[:50]; wa=dt(last_warning); warning=(fresh==0 or not collected or not halt_ok) and (wa is None or observed-wa>=timedelta(hours=1))
+                  if mail_rows:
+                      last_digest=iso(observed)
+                      for r in mail_rows: attempts[r['ticker']]=iso(observed)
+                  if warning: last_warning=iso(observed)
+                  result={'session_date':ds,'generated_at':iso(observed),'feed':FEED,'status':'limited' if limited else 'ok','coverage':cov,'signals':merged,'last_attempt_by_ticker':attempts,'last_digest_attempt':last_digest,'last_warning_at':last_warning}
+                  if fresh_hits or warning or last_publish is None or observed-last_publish>=5*M:
+                      # Persist reserved attempts before SMTP; no blind retry after uncertain acceptance.
+                      publish(result); last_publish=stamp(); history=merged
+                      if mail_rows or warning:
+                          try:
+                              send_now=stamp(); ready=[r for r in mail_rows if 0<=(send_now-dt(r['observed_at'])).total_seconds()<=MAX_AGE and 0<=(send_now-dt(r['quote']['at'])).total_seconds()<=120 and send_now<close]
+                              if ready and send(ready,cov,send_now):
+                                  print('SMTP accepted heads-up digest',iso(stamp()),flush=True)
+                                  for r in ready: r['email_status']='smtp_accepted'; r['smtp_accepted_at']=iso(stamp())
+                              for r in mail_rows:
+                                  if r not in ready: r['email_status']='expired_before_delivery'
+                              if warning and stamp()<close: send([],cov,stamp(),True)
+                          except Exception as e:
+                              print('::warning::Discovery delivery failed or receipt unknown',type(e).__name__,flush=True)
+                              for r in mail_rows:
+                                  if r.get('email_status')=='attempt_reserved': r['email_status']='failed_or_unknown'
+                          result['updated_at']=iso(stamp()); publish(result)
+                  next_at=stamp().replace(second=0,microsecond=0)+M+timedelta(seconds=10)
+                  if next_at>=deadline: break
+                  time.sleep(max(0,(next_at-stamp()).total_seconds()))
+          selftest()
+          if os.environ.get('DISCOVERY_MODE')=='live-session': run()
+          else: print('Self-test only: no market calls, publication or email')
+          PY
