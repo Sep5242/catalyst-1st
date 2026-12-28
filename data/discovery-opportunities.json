@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T14:35:11.222005+00:00",
+  "generated_at": "2026-12-28T14:36:11.451583+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -9,25 +9,77 @@
     "broad_queried": 5121,
     "broad_returned": 5118,
     "broad_observed_at": "2026-12-28T14:32:10.000083+00:00",
-    "ranked_candidates": 184,
+    "ranked_candidates": 185,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 101,
-    "queried": 198,
-    "snapshot_returned": 198,
-    "fresh_quotes": 113,
-    "complete_bars": 51,
-    "missing": 147,
+    "eligible_ranked": 103,
+    "queried": 200,
+    "snapshot_returned": 200,
+    "fresh_quotes": 116,
+    "complete_bars": 48,
+    "missing": 152,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 47,
-      "missing_recent_bars": 46,
-      "missing_fresh_quote_trade": 83,
-      "usable_signal": 4,
-      "incomplete_opening_path": 16,
-      "stale_or_halted": 2
+      "no_pattern": 46,
+      "missing_fresh_quote_trade": 81,
+      "missing_recent_bars": 42,
+      "incomplete_opening_path": 26,
+      "stale_or_halted": 3,
+      "usable_signal": 2
     }
   },
   "signals": [
+    {
+      "ticker": "CRWV",
+      "kind": "opening-5m",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T14:36:00+00:00",
+      "detected_at": "2026-12-28T14:36:11.451583+00:00",
+      "price": 56.865,
+      "trigger": 56.64,
+      "stop": 54.5,
+      "candidate_target": null,
+      "reward_risk": null,
+      "volume_shares": 3870,
+      "day_change_pct": -0.38,
+      "quote": {
+        "bid": 54.5,
+        "ask": 58.77,
+        "at": "2026-12-28T14:36:09.206597+00:00",
+        "trade_price": 56.815,
+        "trade_at": "2026-12-28T14:36:08.775714+00:00",
+        "spread": 4.27
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "CRWV|opening-5m|2026-12-28T14:36:00+00:00",
+      "email_status": "attempt_reserved"
+    },
+    {
+      "ticker": "KSS",
+      "kind": "opening-5m",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T14:36:00+00:00",
+      "detected_at": "2026-12-28T14:36:11.451583+00:00",
+      "price": 23.19,
+      "trigger": 23.14,
+      "stop": 22.04,
+      "candidate_target": null,
+      "reward_risk": null,
+      "volume_shares": 1281,
+      "day_change_pct": 5.55,
+      "quote": {
+        "bid": 23.13,
+        "ask": 26.34,
+        "at": "2026-12-28T14:36:09.810719+00:00",
+        "trade_price": 23.2,
+        "trade_at": "2026-12-28T14:36:09.803668+00:00",
+        "spread": 3.21
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "KSS|opening-5m|2026-12-28T14:36:00+00:00",
+      "email_status": "attempt_reserved"
+    },
     {
       "ticker": "FBLG",
       "kind": "opening-1m",
@@ -1205,8 +1257,10 @@
   "last_attempt_by_ticker": {
     "TMDE": "2026-12-28T14:32:13.190333+00:00",
     "ZEO": "2026-12-28T14:32:13.190333+00:00",
-    "FOFO": "2026-12-28T14:32:13.190333+00:00"
+    "FOFO": "2026-12-28T14:32:13.190333+00:00",
+    "CRWV": "2026-12-28T14:36:11.451583+00:00",
+    "KSS": "2026-12-28T14:36:11.451583+00:00"
   },
-  "last_digest_attempt": "2026-12-28T14:32:13.190333+00:00",
+  "last_digest_attempt": "2026-12-28T14:36:11.451583+00:00",
   "last_warning_at": null
 }
