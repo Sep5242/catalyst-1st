@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T16:36:12.344483+00:00",
+  "generated_at": "2026-12-28T16:37:10.948343+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -9,25 +9,51 @@
     "broad_queried": 5121,
     "broad_returned": 5118,
     "broad_observed_at": "2026-12-28T16:36:10.000143+00:00",
-    "ranked_candidates": 186,
+    "ranked_candidates": 187,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 101,
-    "queried": 193,
-    "snapshot_returned": 193,
-    "fresh_quotes": 140,
+    "eligible_ranked": 100,
+    "queried": 192,
+    "snapshot_returned": 192,
+    "fresh_quotes": 118,
     "complete_bars": 15,
-    "missing": 178,
+    "missing": 177,
     "halt_list_verified": true,
     "reasons": {
       "usable_signal": 1,
       "no_pattern": 14,
-      "missing_fresh_quote_trade": 52,
-      "missing_recent_bars": 71,
-      "incomplete_30m_path": 54,
+      "missing_fresh_quote_trade": 73,
+      "missing_recent_bars": 45,
+      "incomplete_30m_path": 58,
       "stale_or_halted": 1
     }
   },
   "signals": [
+    {
+      "ticker": "NVDA",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T16:37:00+00:00",
+      "detected_at": "2026-12-28T16:37:10.948343+00:00",
+      "price": 140.715,
+      "trigger": 140.69,
+      "stop": 140.52,
+      "candidate_target": 143.56,
+      "reward_risk": 15.0,
+      "volume_shares": 14407,
+      "day_change_pct": -0.8,
+      "quote": {
+        "bid": 140.69,
+        "ask": 140.71,
+        "at": "2026-12-28T16:37:09.971655+00:00",
+        "trade_price": 140.7,
+        "trade_at": "2026-12-28T16:37:09.812563+00:00",
+        "spread": 0.02
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "NVDA|30m-breakout|2026-12-28T16:37:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "NVDA",
       "kind": "30m-breakout",
@@ -1311,32 +1337,6 @@
       "source": "IEX",
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "F|30m-breakout|2026-12-28T16:08:00+00:00",
-      "email_status": "not_selected"
-    },
-    {
-      "ticker": "XOM",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T16:08:00+00:00",
-      "detected_at": "2026-12-28T16:08:12.679908+00:00",
-      "price": 160.92,
-      "trigger": 160.85,
-      "stop": 160.79,
-      "candidate_target": null,
-      "reward_risk": null,
-      "volume_shares": 1286,
-      "day_change_pct": 0.47,
-      "quote": {
-        "bid": 160.93,
-        "ask": 160.97,
-        "at": "2026-12-28T16:08:12.247953+00:00",
-        "trade_price": 160.92,
-        "trade_at": "2026-12-28T16:08:01.260703+00:00",
-        "spread": 0.04
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "XOM|30m-breakout|2026-12-28T16:08:00+00:00",
       "email_status": "not_selected"
     }
   ],
