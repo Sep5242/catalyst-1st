@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T16:33:11.353631+00:00",
+  "generated_at": "2026-12-28T16:34:11.006266+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -9,24 +9,103 @@
     "broad_queried": 5121,
     "broad_returned": 5118,
     "broad_observed_at": "2026-12-28T16:31:10.000127+00:00",
-    "ranked_candidates": 188,
+    "ranked_candidates": 187,
     "rank_source": "movers,most-actives",
     "eligible_ranked": 101,
     "queried": 196,
     "snapshot_returned": 196,
-    "fresh_quotes": 111,
+    "fresh_quotes": 109,
     "complete_bars": 15,
     "missing": 181,
     "halt_list_verified": true,
     "reasons": {
-      "usable_signal": 4,
-      "missing_fresh_quote_trade": 85,
-      "missing_recent_bars": 51,
-      "no_pattern": 11,
-      "incomplete_30m_path": 45
+      "usable_signal": 3,
+      "missing_fresh_quote_trade": 86,
+      "no_pattern": 12,
+      "missing_recent_bars": 42,
+      "incomplete_30m_path": 52,
+      "stale_or_halted": 1
     }
   },
   "signals": [
+    {
+      "ticker": "QDEL",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T16:34:00+00:00",
+      "detected_at": "2026-12-28T16:34:11.006266+00:00",
+      "price": 8.07,
+      "trigger": 8.06,
+      "stop": 7.995,
+      "candidate_target": 8.495,
+      "reward_risk": 4.88,
+      "volume_shares": 1804,
+      "day_change_pct": -3.81,
+      "quote": {
+        "bid": 8.06,
+        "ask": 8.08,
+        "at": "2026-12-28T16:34:10.247871+00:00",
+        "trade_price": 8.07,
+        "trade_at": "2026-12-28T16:33:59.707655+00:00",
+        "spread": 0.02
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "QDEL|30m-breakout|2026-12-28T16:34:00+00:00",
+      "email_status": "not_selected"
+    },
+    {
+      "ticker": "NVDA",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T16:34:00+00:00",
+      "detected_at": "2026-12-28T16:34:11.006266+00:00",
+      "price": 140.385,
+      "trigger": 140.325,
+      "stop": 140.21,
+      "candidate_target": 143.56,
+      "reward_risk": 19.94,
+      "volume_shares": 5559,
+      "day_change_pct": -1.03,
+      "quote": {
+        "bid": 140.34,
+        "ask": 140.37,
+        "at": "2026-12-28T16:34:10.548448+00:00",
+        "trade_price": 140.36,
+        "trade_at": "2026-12-28T16:34:09.972587+00:00",
+        "spread": 0.03
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "NVDA|30m-breakout|2026-12-28T16:34:00+00:00",
+      "email_status": "not_selected"
+    },
+    {
+      "ticker": "IREN",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T16:34:00+00:00",
+      "detected_at": "2026-12-28T16:34:11.006266+00:00",
+      "price": 13.49,
+      "trigger": 13.485,
+      "stop": 13.455,
+      "candidate_target": 13.95,
+      "reward_risk": 10.0,
+      "volume_shares": 7772,
+      "day_change_pct": -1.82,
+      "quote": {
+        "bid": 13.49,
+        "ask": 13.5,
+        "at": "2026-12-28T16:34:10.046962+00:00",
+        "trade_price": 13.49,
+        "trade_at": "2026-12-28T16:34:08.654283+00:00",
+        "spread": 0.01
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "IREN|30m-breakout|2026-12-28T16:34:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "QDEL",
       "kind": "30m-breakout",
@@ -1260,84 +1339,6 @@
       "event_key": "XOM|30m-breakout|2026-12-28T16:06:00+00:00",
       "email_status": "smtp_accepted",
       "smtp_accepted_at": "2026-12-28T16:06:14.368950+00:00"
-    },
-    {
-      "ticker": "CRML",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T16:05:00+00:00",
-      "detected_at": "2026-12-28T16:05:11.540678+00:00",
-      "price": 3.655,
-      "trigger": 3.62,
-      "stop": 3.58,
-      "candidate_target": null,
-      "reward_risk": null,
-      "volume_shares": 11476,
-      "day_change_pct": 24.32,
-      "quote": {
-        "bid": 3.66,
-        "ask": 3.67,
-        "at": "2026-12-28T16:05:09.826257+00:00",
-        "trade_price": 3.66,
-        "trade_at": "2026-12-28T16:05:01.739269+00:00",
-        "spread": 0.01
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "CRML|30m-breakout|2026-12-28T16:05:00+00:00",
-      "email_status": "not_selected"
-    },
-    {
-      "ticker": "CRML",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T16:04:00+00:00",
-      "detected_at": "2026-12-28T16:04:11.372960+00:00",
-      "price": 3.62,
-      "trigger": 3.6,
-      "stop": 3.56,
-      "candidate_target": null,
-      "reward_risk": null,
-      "volume_shares": 9201,
-      "day_change_pct": 23.13,
-      "quote": {
-        "bid": 3.61,
-        "ask": 3.62,
-        "at": "2026-12-28T16:04:10.685776+00:00",
-        "trade_price": 3.63,
-        "trade_at": "2026-12-28T16:04:02.840405+00:00",
-        "spread": 0.01
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "CRML|30m-breakout|2026-12-28T16:04:00+00:00",
-      "email_status": "not_selected"
-    },
-    {
-      "ticker": "SNDK",
-      "kind": "support-reclaim",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T16:02:00+00:00",
-      "detected_at": "2026-12-28T16:02:12.207906+00:00",
-      "price": 86.41,
-      "trigger": 86.07,
-      "stop": 86.06,
-      "candidate_target": 91.51,
-      "reward_risk": 23.77,
-      "volume_shares": 9261,
-      "day_change_pct": -1.18,
-      "quote": {
-        "bid": 86.26,
-        "ask": 86.28,
-        "at": "2026-12-28T16:02:11.751260+00:00",
-        "trade_price": 86.305,
-        "trade_at": "2026-12-28T16:02:10.286742+00:00",
-        "spread": 0.02
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "SNDK|support-reclaim|2026-12-28T16:02:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1378,6 +1379,5 @@
     "QDEL": "2026-12-28T16:30:11.019841+00:00"
   },
   "last_digest_attempt": "2026-12-28T16:33:11.353631+00:00",
-  "last_warning_at": null,
-  "updated_at": "2026-12-28T16:33:14.193370+00:00"
+  "last_warning_at": null
 }
