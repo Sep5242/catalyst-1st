@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T16:22:11.074214+00:00",
+  "generated_at": "2026-12-28T16:26:12.305571+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -8,26 +8,52 @@
     "roster_source": "NASDAQ Trader explicit common/ordinary names",
     "broad_queried": 5121,
     "broad_returned": 5118,
-    "broad_observed_at": "2026-12-28T16:20:10.000104+00:00",
-    "ranked_candidates": 187,
+    "broad_observed_at": "2026-12-28T16:26:10.000108+00:00",
+    "ranked_candidates": 188,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 102,
-    "queried": 198,
-    "snapshot_returned": 198,
-    "fresh_quotes": 113,
-    "complete_bars": 16,
-    "missing": 182,
+    "eligible_ranked": 103,
+    "queried": 194,
+    "snapshot_returned": 194,
+    "fresh_quotes": 140,
+    "complete_bars": 14,
+    "missing": 180,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 15,
-      "missing_fresh_quote_trade": 84,
-      "missing_recent_bars": 46,
-      "incomplete_30m_path": 51,
-      "stale_or_halted": 1,
-      "usable_signal": 1
+      "no_pattern": 13,
+      "missing_recent_bars": 60,
+      "missing_fresh_quote_trade": 53,
+      "incomplete_30m_path": 66,
+      "usable_signal": 1,
+      "stale_or_halted": 1
     }
   },
   "signals": [
+    {
+      "ticker": "ASTS",
+      "kind": "support-reclaim",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T16:26:00+00:00",
+      "detected_at": "2026-12-28T16:26:12.305571+00:00",
+      "price": 25.945,
+      "trigger": 25.885,
+      "stop": 25.87,
+      "candidate_target": 29.12,
+      "reward_risk": 28.55,
+      "volume_shares": 1230,
+      "day_change_pct": -6.81,
+      "quote": {
+        "bid": 25.97,
+        "ask": 25.98,
+        "at": "2026-12-28T16:26:11.579295+00:00",
+        "trade_price": 25.97,
+        "trade_at": "2026-12-28T16:26:11.466613+00:00",
+        "spread": 0.01
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "ASTS|support-reclaim|2026-12-28T16:26:00+00:00",
+      "email_status": "attempt_reserved"
+    },
     {
       "ticker": "MSTR",
       "kind": "support-reclaim",
@@ -1129,85 +1155,6 @@
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "UUUU|support-reclaim|2026-12-28T15:52:00+00:00",
       "email_status": "not_selected"
-    },
-    {
-      "ticker": "WMT",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:50:00+00:00",
-      "detected_at": "2026-12-28T15:50:11.123871+00:00",
-      "price": 124.82,
-      "trigger": 124.78,
-      "stop": 124.765,
-      "candidate_target": null,
-      "reward_risk": null,
-      "volume_shares": 458,
-      "day_change_pct": 0.1,
-      "quote": {
-        "bid": 124.82,
-        "ask": 131.42,
-        "at": "2026-12-28T15:50:10.520167+00:00",
-        "trade_price": 124.82,
-        "trade_at": "2026-12-28T15:49:46.729704+00:00",
-        "spread": 6.6
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "WMT|30m-breakout|2026-12-28T15:50:00+00:00",
-      "email_status": "smtp_accepted",
-      "smtp_accepted_at": "2026-12-28T15:50:14.206373+00:00"
-    },
-    {
-      "ticker": "SNDK",
-      "kind": "support-reclaim",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:49:00+00:00",
-      "detected_at": "2026-12-28T15:49:11.033237+00:00",
-      "price": 86.845,
-      "trigger": 86.74,
-      "stop": 86.705,
-      "candidate_target": 91.51,
-      "reward_risk": 22.44,
-      "volume_shares": 11376,
-      "day_change_pct": -0.68,
-      "quote": {
-        "bid": 86.9,
-        "ask": 86.91,
-        "at": "2026-12-28T15:49:10.588011+00:00",
-        "trade_price": 86.87,
-        "trade_at": "2026-12-28T15:49:07.198042+00:00",
-        "spread": 0.01
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "SNDK|support-reclaim|2026-12-28T15:49:00+00:00",
-      "email_status": "not_selected"
-    },
-    {
-      "ticker": "NVDA",
-      "kind": "support-reclaim",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:49:00+00:00",
-      "detected_at": "2026-12-28T15:49:11.033237+00:00",
-      "price": 139.48,
-      "trigger": 139.405,
-      "stop": 139.37,
-      "candidate_target": 143.56,
-      "reward_risk": 5.76,
-      "volume_shares": 4890,
-      "day_change_pct": -1.67,
-      "quote": {
-        "bid": 139.53,
-        "ask": 139.99,
-        "at": "2026-12-28T15:49:10.636801+00:00",
-        "trade_price": 139.535,
-        "trade_at": "2026-12-28T15:49:10.481123+00:00",
-        "spread": 0.46
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "NVDA|support-reclaim|2026-12-28T15:49:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1243,8 +1190,9 @@
     "WMT": "2026-12-28T15:50:11.123871+00:00",
     "XOM": "2026-12-28T16:06:11.603811+00:00",
     "MP": "2026-12-28T16:10:11.105311+00:00",
-    "SPCX": "2026-12-28T16:10:11.105311+00:00"
+    "SPCX": "2026-12-28T16:10:11.105311+00:00",
+    "ASTS": "2026-12-28T16:26:12.305571+00:00"
   },
-  "last_digest_attempt": "2026-12-28T16:17:11.185573+00:00",
+  "last_digest_attempt": "2026-12-28T16:26:12.305571+00:00",
   "last_warning_at": null
 }
