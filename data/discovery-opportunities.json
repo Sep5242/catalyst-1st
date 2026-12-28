@@ -51,7 +51,8 @@
       "source": "IEX",
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "CRML|30m-breakout|2026-12-28T15:38:00+00:00",
-      "email_status": "attempt_reserved"
+      "email_status": "smtp_accepted",
+      "smtp_accepted_at": "2026-12-28T15:38:13.957112+00:00"
     },
     {
       "ticker": "NCLH",
@@ -129,7 +130,8 @@
       "source": "IEX",
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "NFLX|30m-breakout|2026-12-28T15:38:00+00:00",
-      "email_status": "attempt_reserved"
+      "email_status": "smtp_accepted",
+      "smtp_accepted_at": "2026-12-28T15:38:13.957114+00:00"
     },
     {
       "ticker": "CRML",
@@ -1369,5 +1371,6 @@
     "NFLX": "2026-12-28T15:38:11.274692+00:00"
   },
   "last_digest_attempt": "2026-12-28T15:38:11.274692+00:00",
-  "last_warning_at": null
+  "last_warning_at": null,
+  "updated_at": "2026-12-28T15:38:13.957117+00:00"
 }
