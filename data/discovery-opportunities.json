@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T15:03:11.255599+00:00",
+  "generated_at": "2026-12-28T15:04:11.346712+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -11,22 +11,48 @@
     "broad_observed_at": "2026-12-28T14:59:10.000113+00:00",
     "ranked_candidates": 185,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 106,
-    "queried": 192,
-    "snapshot_returned": 192,
-    "fresh_quotes": 121,
-    "complete_bars": 27,
-    "missing": 165,
+    "eligible_ranked": 104,
+    "queried": 190,
+    "snapshot_returned": 190,
+    "fresh_quotes": 119,
+    "complete_bars": 28,
+    "missing": 162,
     "halt_list_verified": true,
     "reasons": {
-      "usable_signal": 2,
-      "incomplete_30m_path": 57,
+      "no_pattern": 27,
       "missing_fresh_quote_trade": 71,
-      "no_pattern": 25,
-      "missing_recent_bars": 37
+      "incomplete_30m_path": 47,
+      "missing_recent_bars": 44,
+      "usable_signal": 1
     }
   },
   "signals": [
+    {
+      "ticker": "SNDK",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T15:04:00+00:00",
+      "detected_at": "2026-12-28T15:04:11.346712+00:00",
+      "price": 85.98,
+      "trigger": 85.895,
+      "stop": 85.65,
+      "candidate_target": 91.51,
+      "reward_risk": 6.81,
+      "volume_shares": 15869,
+      "day_change_pct": -1.67,
+      "quote": {
+        "bid": 86.18,
+        "ask": 86.4,
+        "at": "2026-12-28T15:04:10.902550+00:00",
+        "trade_price": 86.19,
+        "trade_at": "2026-12-28T15:04:10.572349+00:00",
+        "spread": 0.22
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "SNDK|30m-breakout|2026-12-28T15:04:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "SNDK",
       "kind": "30m-breakout",
@@ -1313,32 +1339,6 @@
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "ANGX|opening-1m|2026-12-28T14:32:00+00:00",
       "email_status": "not_selected"
-    },
-    {
-      "ticker": "COOT",
-      "kind": "opening-1m",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T14:32:00+00:00",
-      "detected_at": "2026-12-28T14:32:13.190333+00:00",
-      "price": 1.66,
-      "trigger": 1.63,
-      "stop": 1.56,
-      "candidate_target": null,
-      "reward_risk": null,
-      "volume_shares": 13055,
-      "day_change_pct": 64.36,
-      "quote": {
-        "bid": 1.62,
-        "ask": 1.64,
-        "at": "2026-12-28T14:32:12.669568+00:00",
-        "trade_price": 1.625,
-        "trade_at": "2026-12-28T14:32:12.477255+00:00",
-        "spread": 0.02
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "COOT|opening-1m|2026-12-28T14:32:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1357,6 +1357,5 @@
     "NVDA": "2026-12-28T15:03:11.255599+00:00"
   },
   "last_digest_attempt": "2026-12-28T15:03:11.255599+00:00",
-  "last_warning_at": null,
-  "updated_at": "2026-12-28T15:03:14.034827+00:00"
+  "last_warning_at": null
 }
