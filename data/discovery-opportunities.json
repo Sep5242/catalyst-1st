@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T15:26:11.623357+00:00",
+  "generated_at": "2026-12-28T15:27:11.793401+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -11,22 +11,48 @@
     "broad_observed_at": "2026-12-28T15:22:10.000139+00:00",
     "ranked_candidates": 186,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 108,
-    "queried": 195,
-    "snapshot_returned": 195,
-    "fresh_quotes": 115,
+    "eligible_ranked": 107,
+    "queried": 194,
+    "snapshot_returned": 194,
+    "fresh_quotes": 111,
     "complete_bars": 23,
-    "missing": 172,
+    "missing": 171,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 21,
-      "missing_recent_bars": 41,
-      "missing_fresh_quote_trade": 80,
-      "incomplete_30m_path": 51,
-      "usable_signal": 2
+      "no_pattern": 22,
+      "missing_recent_bars": 47,
+      "missing_fresh_quote_trade": 83,
+      "incomplete_30m_path": 41,
+      "usable_signal": 1
     }
   },
   "signals": [
+    {
+      "ticker": "MSTR",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T15:27:00+00:00",
+      "detected_at": "2026-12-28T15:27:11.793401+00:00",
+      "price": 63.76,
+      "trigger": 63.69,
+      "stop": 63.54,
+      "candidate_target": null,
+      "reward_risk": null,
+      "volume_shares": 1629,
+      "day_change_pct": -3.09,
+      "quote": {
+        "bid": 62.51,
+        "ask": 66.32,
+        "at": "2026-12-28T15:27:09.256098+00:00",
+        "trade_price": 63.77,
+        "trade_at": "2026-12-28T15:27:04.204899+00:00",
+        "spread": 3.81
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "MSTR|30m-breakout|2026-12-28T15:27:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "XE",
       "kind": "30m-breakout",
@@ -1307,32 +1333,6 @@
       "source": "IEX",
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "SMCI|30m-breakout|2026-12-28T15:11:00+00:00",
-      "email_status": "not_selected"
-    },
-    {
-      "ticker": "APLD",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:10:00+00:00",
-      "detected_at": "2026-12-28T15:10:11.745695+00:00",
-      "price": 11.66,
-      "trigger": 11.645,
-      "stop": 11.55,
-      "candidate_target": 11.855,
-      "reward_risk": 5.1,
-      "volume_shares": 1540,
-      "day_change_pct": -0.77,
-      "quote": {
-        "bid": 11.59,
-        "ask": 11.6,
-        "at": "2026-12-28T15:10:11.072142+00:00",
-        "trade_price": 11.66,
-        "trade_at": "2026-12-28T15:09:48.995962+00:00",
-        "spread": 0.01
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "APLD|30m-breakout|2026-12-28T15:10:00+00:00",
       "email_status": "not_selected"
     }
   ],
