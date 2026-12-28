@@ -52,7 +52,8 @@
       "source": "IEX",
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "CRWV|opening-5m|2026-12-28T14:36:00+00:00",
-      "email_status": "attempt_reserved"
+      "email_status": "smtp_accepted",
+      "smtp_accepted_at": "2026-12-28T14:36:14.479988+00:00"
     },
     {
       "ticker": "KSS",
@@ -78,7 +79,8 @@
       "source": "IEX",
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "KSS|opening-5m|2026-12-28T14:36:00+00:00",
-      "email_status": "attempt_reserved"
+      "email_status": "smtp_accepted",
+      "smtp_accepted_at": "2026-12-28T14:36:14.479991+00:00"
     },
     {
       "ticker": "FBLG",
@@ -1262,5 +1264,6 @@
     "KSS": "2026-12-28T14:36:11.451583+00:00"
   },
   "last_digest_attempt": "2026-12-28T14:36:11.451583+00:00",
-  "last_warning_at": null
+  "last_warning_at": null,
+  "updated_at": "2026-12-28T14:36:14.479996+00:00"
 }
