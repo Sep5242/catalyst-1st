@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T16:35:11.829114+00:00",
+  "generated_at": "2026-12-28T16:36:12.344483+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -8,26 +8,52 @@
     "roster_source": "NASDAQ Trader explicit common/ordinary names",
     "broad_queried": 5121,
     "broad_returned": 5118,
-    "broad_observed_at": "2026-12-28T16:31:10.000127+00:00",
-    "ranked_candidates": 187,
+    "broad_observed_at": "2026-12-28T16:36:10.000143+00:00",
+    "ranked_candidates": 186,
     "rank_source": "movers,most-actives",
     "eligible_ranked": 101,
-    "queried": 196,
-    "snapshot_returned": 196,
-    "fresh_quotes": 113,
+    "queried": 193,
+    "snapshot_returned": 193,
+    "fresh_quotes": 140,
     "complete_bars": 15,
-    "missing": 181,
+    "missing": 178,
     "halt_list_verified": true,
     "reasons": {
-      "usable_signal": 4,
-      "missing_fresh_quote_trade": 82,
-      "no_pattern": 11,
-      "incomplete_30m_path": 53,
-      "stale_or_halted": 1,
-      "missing_recent_bars": 45
+      "usable_signal": 1,
+      "no_pattern": 14,
+      "missing_fresh_quote_trade": 52,
+      "missing_recent_bars": 71,
+      "incomplete_30m_path": 54,
+      "stale_or_halted": 1
     }
   },
   "signals": [
+    {
+      "ticker": "NVDA",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T16:36:00+00:00",
+      "detected_at": "2026-12-28T16:36:12.344483+00:00",
+      "price": 140.55,
+      "trigger": 140.49,
+      "stop": 140.31,
+      "candidate_target": 143.56,
+      "reward_risk": 9.83,
+      "volume_shares": 19220,
+      "day_change_pct": -0.92,
+      "quote": {
+        "bid": 140.59,
+        "ask": 140.61,
+        "at": "2026-12-28T16:36:11.901211+00:00",
+        "trade_price": 140.55,
+        "trade_at": "2026-12-28T16:36:06.924254+00:00",
+        "spread": 0.02
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "NVDA|30m-breakout|2026-12-28T16:36:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "IREN",
       "kind": "30m-breakout",
@@ -1311,32 +1337,6 @@
       "source": "IEX",
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "XOM|30m-breakout|2026-12-28T16:08:00+00:00",
-      "email_status": "not_selected"
-    },
-    {
-      "ticker": "ASST",
-      "kind": "support-reclaim",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T16:07:00+00:00",
-      "detected_at": "2026-12-28T16:07:11.197589+00:00",
-      "price": 12.13,
-      "trigger": 12.1,
-      "stop": 12.095,
-      "candidate_target": 12.56,
-      "reward_risk": 12.29,
-      "volume_shares": 1226,
-      "day_change_pct": 0.0,
-      "quote": {
-        "bid": 12.11,
-        "ask": 12.13,
-        "at": "2026-12-28T16:07:10.800320+00:00",
-        "trade_price": 12.13,
-        "trade_at": "2026-12-28T16:06:44.072386+00:00",
-        "spread": 0.02
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "ASST|support-reclaim|2026-12-28T16:07:00+00:00",
       "email_status": "not_selected"
     }
   ],
