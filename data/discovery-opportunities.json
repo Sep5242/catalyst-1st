@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T15:21:11.799991+00:00",
+  "generated_at": "2026-12-28T15:25:11.207893+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -8,25 +8,51 @@
     "roster_source": "NASDAQ Trader explicit common/ordinary names",
     "broad_queried": 5121,
     "broad_returned": 5118,
-    "broad_observed_at": "2026-12-28T15:17:10.000113+00:00",
-    "ranked_candidates": 186,
+    "broad_observed_at": "2026-12-28T15:22:10.000139+00:00",
+    "ranked_candidates": 187,
     "rank_source": "movers,most-actives",
     "eligible_ranked": 109,
-    "queried": 198,
-    "snapshot_returned": 198,
-    "fresh_quotes": 115,
-    "complete_bars": 24,
-    "missing": 174,
+    "queried": 197,
+    "snapshot_returned": 197,
+    "fresh_quotes": 119,
+    "complete_bars": 22,
+    "missing": 175,
     "halt_list_verified": true,
     "reasons": {
-      "usable_signal": 2,
-      "missing_recent_bars": 39,
-      "missing_fresh_quote_trade": 83,
-      "no_pattern": 22,
-      "incomplete_30m_path": 52
+      "no_pattern": 21,
+      "missing_fresh_quote_trade": 78,
+      "incomplete_30m_path": 50,
+      "missing_recent_bars": 47,
+      "usable_signal": 1
     }
   },
   "signals": [
+    {
+      "ticker": "ANT",
+      "kind": "support-reclaim",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T15:25:00+00:00",
+      "detected_at": "2026-12-28T15:25:11.207893+00:00",
+      "price": 155.39,
+      "trigger": 155.08,
+      "stop": 155.04,
+      "candidate_target": 161.855,
+      "reward_risk": 1.48,
+      "volume_shares": 6953,
+      "day_change_pct": -1.1,
+      "quote": {
+        "bid": 155,
+        "ask": 157.79,
+        "at": "2026-12-28T15:25:08.910709+00:00",
+        "trade_price": 155.525,
+        "trade_at": "2026-12-28T15:25:10.454193+00:00",
+        "spread": 2.79
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "ANT|support-reclaim|2026-12-28T15:25:00+00:00",
+      "email_status": "attempt_reserved"
+    },
     {
       "ticker": "ASST",
       "kind": "30m-breakout",
@@ -1307,32 +1333,6 @@
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "SMCI|30m-breakout|2026-12-28T15:10:00+00:00",
       "email_status": "not_selected"
-    },
-    {
-      "ticker": "MP",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:09:00+00:00",
-      "detected_at": "2026-12-28T15:09:11.222735+00:00",
-      "price": 42.33,
-      "trigger": 42.17,
-      "stop": 42.02,
-      "candidate_target": null,
-      "reward_risk": null,
-      "volume_shares": 3695,
-      "day_change_pct": 1.77,
-      "quote": {
-        "bid": 42.18,
-        "ask": 42.21,
-        "at": "2026-12-28T15:09:10.572609+00:00",
-        "trade_price": 42.22,
-        "trade_at": "2026-12-28T15:09:09.275887+00:00",
-        "spread": 0.03
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "MP|30m-breakout|2026-12-28T15:09:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1357,8 +1357,9 @@
     "INTC": "2026-12-28T15:11:13.404556+00:00",
     "APLD": "2026-12-28T15:15:11.181083+00:00",
     "CIFR": "2026-12-28T15:15:11.181083+00:00",
-    "B": "2026-12-28T15:18:11.807041+00:00"
+    "B": "2026-12-28T15:18:11.807041+00:00",
+    "ANT": "2026-12-28T15:25:11.207893+00:00"
   },
-  "last_digest_attempt": "2026-12-28T15:18:11.807041+00:00",
+  "last_digest_attempt": "2026-12-28T15:25:11.207893+00:00",
   "last_warning_at": null
 }
