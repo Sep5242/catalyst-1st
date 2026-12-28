@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T14:36:11.451583+00:00",
+  "generated_at": "2026-12-28T14:37:12.370970+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -8,26 +8,78 @@
     "roster_source": "NASDAQ Trader explicit common/ordinary names",
     "broad_queried": 5121,
     "broad_returned": 5118,
-    "broad_observed_at": "2026-12-28T14:32:10.000083+00:00",
+    "broad_observed_at": "2026-12-28T14:37:10.000134+00:00",
     "ranked_candidates": 185,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 103,
-    "queried": 200,
-    "snapshot_returned": 200,
-    "fresh_quotes": 116,
-    "complete_bars": 48,
-    "missing": 152,
+    "eligible_ranked": 102,
+    "queried": 192,
+    "snapshot_returned": 192,
+    "fresh_quotes": 142,
+    "complete_bars": 47,
+    "missing": 145,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 46,
-      "missing_fresh_quote_trade": 81,
-      "missing_recent_bars": 42,
-      "incomplete_opening_path": 26,
-      "stale_or_halted": 3,
+      "no_pattern": 45,
+      "missing_recent_bars": 61,
+      "missing_fresh_quote_trade": 49,
+      "stale_or_halted": 2,
+      "incomplete_opening_path": 33,
       "usable_signal": 2
     }
   },
   "signals": [
+    {
+      "ticker": "AAOI",
+      "kind": "opening-1m",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T14:37:00+00:00",
+      "detected_at": "2026-12-28T14:37:12.370970+00:00",
+      "price": 31.38,
+      "trigger": 31.15,
+      "stop": 30.88,
+      "candidate_target": 33.09,
+      "reward_risk": 0.38,
+      "volume_shares": 630,
+      "day_change_pct": -2.46,
+      "quote": {
+        "bid": 30.6,
+        "ask": 32.48,
+        "at": "2026-12-28T14:35:56.646726+00:00",
+        "trade_price": 31.38,
+        "trade_at": "2026-12-28T14:36:22.668791+00:00",
+        "spread": 1.88
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "AAOI|opening-1m|2026-12-28T14:37:00+00:00",
+      "email_status": "not_selected"
+    },
+    {
+      "ticker": "MRVL",
+      "kind": "opening-5m",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T14:37:00+00:00",
+      "detected_at": "2026-12-28T14:37:12.370970+00:00",
+      "price": 157.65,
+      "trigger": 157.63,
+      "stop": 155.81,
+      "candidate_target": null,
+      "reward_risk": null,
+      "volume_shares": 1260,
+      "day_change_pct": -1.94,
+      "quote": {
+        "bid": 157.32,
+        "ask": 164.55,
+        "at": "2026-12-28T14:37:12.023192+00:00",
+        "trade_price": 157.65,
+        "trade_at": "2026-12-28T14:36:49.699435+00:00",
+        "spread": 7.23
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "MRVL|opening-5m|2026-12-28T14:37:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "CRWV",
       "kind": "opening-5m",
@@ -1264,6 +1316,5 @@
     "KSS": "2026-12-28T14:36:11.451583+00:00"
   },
   "last_digest_attempt": "2026-12-28T14:36:11.451583+00:00",
-  "last_warning_at": null,
-  "updated_at": "2026-12-28T14:36:14.479996+00:00"
+  "last_warning_at": null
 }
