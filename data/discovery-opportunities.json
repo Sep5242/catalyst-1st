@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T14:45:11.679540+00:00",
+  "generated_at": "2026-12-28T14:46:11.068687+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -9,24 +9,76 @@
     "broad_queried": 5121,
     "broad_returned": 5118,
     "broad_observed_at": "2026-12-28T14:43:10.000095+00:00",
-    "ranked_candidates": 185,
+    "ranked_candidates": 184,
     "rank_source": "movers,most-actives",
     "eligible_ranked": 107,
     "queried": 195,
     "snapshot_returned": 195,
-    "fresh_quotes": 110,
-    "complete_bars": 33,
-    "missing": 162,
+    "fresh_quotes": 111,
+    "complete_bars": 34,
+    "missing": 161,
     "halt_list_verified": true,
     "reasons": {
       "no_pattern": 32,
-      "missing_fresh_quote_trade": 85,
-      "incomplete_opening_path": 42,
-      "missing_recent_bars": 35,
-      "usable_signal": 1
+      "missing_fresh_quote_trade": 84,
+      "incomplete_opening_path": 44,
+      "missing_recent_bars": 33,
+      "usable_signal": 2
     }
   },
   "signals": [
+    {
+      "ticker": "MARA",
+      "kind": "opening-5m",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T14:46:00+00:00",
+      "detected_at": "2026-12-28T14:46:11.068687+00:00",
+      "price": 4.9,
+      "trigger": 4.875,
+      "stop": 4.74,
+      "candidate_target": 4.935,
+      "reward_risk": 0.5,
+      "volume_shares": 1069,
+      "day_change_pct": 0.2,
+      "quote": {
+        "bid": 4.86,
+        "ask": 4.87,
+        "at": "2026-12-28T14:46:10.595681+00:00",
+        "trade_price": 4.9,
+        "trade_at": "2026-12-28T14:45:41.000603+00:00",
+        "spread": 0.01
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "MARA|opening-5m|2026-12-28T14:46:00+00:00",
+      "email_status": "not_selected"
+    },
+    {
+      "ticker": "SNDK",
+      "kind": "opening-5m",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T14:46:00+00:00",
+      "detected_at": "2026-12-28T14:46:11.068687+00:00",
+      "price": 84.36,
+      "trigger": 84.34,
+      "stop": 82.8,
+      "candidate_target": 91.51,
+      "reward_risk": 4.06,
+      "volume_shares": 8476,
+      "day_change_pct": -3.52,
+      "quote": {
+        "bid": 83.5,
+        "ask": 84.52,
+        "at": "2026-12-28T14:46:10.028372+00:00",
+        "trade_price": 84.2,
+        "trade_at": "2026-12-28T14:46:10.445672+00:00",
+        "spread": 1.02
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "SNDK|opening-5m|2026-12-28T14:46:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "EOSE",
       "kind": "opening-1m",
@@ -1281,58 +1333,6 @@
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "ACRS|opening-1m|2026-12-28T14:32:00+00:00",
       "email_status": "not_selected"
-    },
-    {
-      "ticker": "ACRE",
-      "kind": "opening-1m",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T14:32:00+00:00",
-      "detected_at": "2026-12-28T14:32:13.190333+00:00",
-      "price": 3.89,
-      "trigger": 3.87,
-      "stop": 3.83,
-      "candidate_target": null,
-      "reward_risk": null,
-      "volume_shares": 530,
-      "day_change_pct": 1.43,
-      "quote": {
-        "bid": 3.88,
-        "ask": 3.9,
-        "at": "2026-12-28T14:32:07.374650+00:00",
-        "trade_price": 3.89,
-        "trade_at": "2026-12-28T14:32:06.505685+00:00",
-        "spread": 0.02
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "ACRE|opening-1m|2026-12-28T14:32:00+00:00",
-      "email_status": "not_selected"
-    },
-    {
-      "ticker": "AMC",
-      "kind": "opening-1m",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T14:32:00+00:00",
-      "detected_at": "2026-12-28T14:32:13.190333+00:00",
-      "price": 3.87,
-      "trigger": 3.855,
-      "stop": 3.82,
-      "candidate_target": 3.97,
-      "reward_risk": 2.0,
-      "volume_shares": 406,
-      "day_change_pct": -0.77,
-      "quote": {
-        "bid": 3.85,
-        "ask": 3.87,
-        "at": "2026-12-28T14:32:11.652448+00:00",
-        "trade_price": 3.87,
-        "trade_at": "2026-12-28T14:31:57.934742+00:00",
-        "spread": 0.02
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "AMC|opening-1m|2026-12-28T14:32:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1345,6 +1345,5 @@
     "EOSE": "2026-12-28T14:45:11.679540+00:00"
   },
   "last_digest_attempt": "2026-12-28T14:45:11.679540+00:00",
-  "last_warning_at": null,
-  "updated_at": "2026-12-28T14:45:14.542023+00:00"
+  "last_warning_at": null
 }
