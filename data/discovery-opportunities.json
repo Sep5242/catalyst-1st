@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T15:43:11.434305+00:00",
+  "generated_at": "2026-12-28T15:44:11.487118+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -11,22 +11,100 @@
     "broad_observed_at": "2026-12-28T15:40:10.000110+00:00",
     "ranked_candidates": 186,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 105,
-    "queried": 191,
-    "snapshot_returned": 191,
-    "fresh_quotes": 114,
-    "complete_bars": 22,
-    "missing": 169,
+    "eligible_ranked": 103,
+    "queried": 189,
+    "snapshot_returned": 189,
+    "fresh_quotes": 110,
+    "complete_bars": 21,
+    "missing": 168,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 21,
-      "incomplete_30m_path": 49,
-      "missing_fresh_quote_trade": 77,
-      "usable_signal": 1,
-      "missing_recent_bars": 43
+      "no_pattern": 18,
+      "incomplete_30m_path": 42,
+      "missing_fresh_quote_trade": 79,
+      "missing_recent_bars": 47,
+      "usable_signal": 3
     }
   },
   "signals": [
+    {
+      "ticker": "CRML",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T15:44:00+00:00",
+      "detected_at": "2026-12-28T15:44:11.487118+00:00",
+      "price": 3.52,
+      "trigger": 3.49,
+      "stop": 3.47,
+      "candidate_target": null,
+      "reward_risk": null,
+      "volume_shares": 72945,
+      "day_change_pct": 19.73,
+      "quote": {
+        "bid": 3.49,
+        "ask": 3.51,
+        "at": "2026-12-28T15:44:10.927681+00:00",
+        "trade_price": 3.5,
+        "trade_at": "2026-12-28T15:44:10.174159+00:00",
+        "spread": 0.02
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "CRML|30m-breakout|2026-12-28T15:44:00+00:00",
+      "email_status": "not_selected"
+    },
+    {
+      "ticker": "SPCX",
+      "kind": "support-reclaim",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T15:44:00+00:00",
+      "detected_at": "2026-12-28T15:44:11.487118+00:00",
+      "price": 153.03,
+      "trigger": 152.91,
+      "stop": 152.88,
+      "candidate_target": 157.11,
+      "reward_risk": 31.54,
+      "volume_shares": 5156,
+      "day_change_pct": -1.35,
+      "quote": {
+        "bid": 152.66,
+        "ask": 153.01,
+        "at": "2026-12-28T15:44:10.853527+00:00",
+        "trade_price": 152.935,
+        "trade_at": "2026-12-28T15:44:05.492113+00:00",
+        "spread": 0.35
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "SPCX|support-reclaim|2026-12-28T15:44:00+00:00",
+      "email_status": "not_selected"
+    },
+    {
+      "ticker": "SMCI",
+      "kind": "support-reclaim",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T15:44:00+00:00",
+      "detected_at": "2026-12-28T15:44:11.487118+00:00",
+      "price": 26.835,
+      "trigger": 26.83,
+      "stop": 26.825,
+      "candidate_target": 28.3,
+      "reward_risk": 97.33,
+      "volume_shares": 618,
+      "day_change_pct": -3.05,
+      "quote": {
+        "bid": 26.82,
+        "ask": 26.84,
+        "at": "2026-12-28T15:44:10.927654+00:00",
+        "trade_price": 26.83,
+        "trade_at": "2026-12-28T15:44:05.157947+00:00",
+        "spread": 0.02
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "SMCI|support-reclaim|2026-12-28T15:44:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "INTC",
       "kind": "support-reclaim",
@@ -1260,84 +1338,6 @@
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "BMNR|30m-breakout|2026-12-28T15:15:00+00:00",
       "email_status": "not_selected"
-    },
-    {
-      "ticker": "SMCI",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:15:00+00:00",
-      "detected_at": "2026-12-28T15:15:11.181083+00:00",
-      "price": 27.085,
-      "trigger": 27.08,
-      "stop": 27.05,
-      "candidate_target": 28.3,
-      "reward_risk": 61.5,
-      "volume_shares": 3477,
-      "day_change_pct": -2.15,
-      "quote": {
-        "bid": 27.05,
-        "ask": 27.07,
-        "at": "2026-12-28T15:15:10.665257+00:00",
-        "trade_price": 27.085,
-        "trade_at": "2026-12-28T15:14:54.641967+00:00",
-        "spread": 0.02
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "SMCI|30m-breakout|2026-12-28T15:15:00+00:00",
-      "email_status": "not_selected"
-    },
-    {
-      "ticker": "CIFR",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:14:00+00:00",
-      "detected_at": "2026-12-28T15:14:11.097944+00:00",
-      "price": 7.02,
-      "trigger": 6.98,
-      "stop": 6.97,
-      "candidate_target": null,
-      "reward_risk": null,
-      "volume_shares": 12900,
-      "day_change_pct": 1.74,
-      "quote": {
-        "bid": 7.03,
-        "ask": 7.04,
-        "at": "2026-12-28T15:14:09.876174+00:00",
-        "trade_price": 7.02,
-        "trade_at": "2026-12-28T15:13:44.182611+00:00",
-        "spread": 0.01
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "CIFR|30m-breakout|2026-12-28T15:14:00+00:00",
-      "email_status": "not_selected"
-    },
-    {
-      "ticker": "SOFI",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:14:00+00:00",
-      "detected_at": "2026-12-28T15:14:11.097944+00:00",
-      "price": 13.1,
-      "trigger": 13.07,
-      "stop": 13.03,
-      "candidate_target": 13.495,
-      "reward_risk": 4.81,
-      "volume_shares": 2345,
-      "day_change_pct": -1.87,
-      "quote": {
-        "bid": 13.1,
-        "ask": 13.11,
-        "at": "2026-12-28T15:14:10.646345+00:00",
-        "trade_price": 13.1,
-        "trade_at": "2026-12-28T15:13:59.653976+00:00",
-        "spread": 0.01
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "SOFI|30m-breakout|2026-12-28T15:14:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1372,6 +1372,5 @@
     "NFLX": "2026-12-28T15:38:11.274692+00:00"
   },
   "last_digest_attempt": "2026-12-28T15:43:11.434305+00:00",
-  "last_warning_at": null,
-  "updated_at": "2026-12-28T15:43:14.229424+00:00"
+  "last_warning_at": null
 }
