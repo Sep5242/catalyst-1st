@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T15:28:12.401238+00:00",
+  "generated_at": "2026-12-28T15:29:11.639182+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -12,21 +12,47 @@
     "ranked_candidates": 186,
     "rank_source": "movers,most-actives",
     "eligible_ranked": 107,
-    "queried": 203,
-    "snapshot_returned": 203,
-    "fresh_quotes": 136,
-    "complete_bars": 23,
-    "missing": 180,
+    "queried": 202,
+    "snapshot_returned": 202,
+    "fresh_quotes": 113,
+    "complete_bars": 24,
+    "missing": 178,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 21,
-      "incomplete_30m_path": 48,
-      "missing_fresh_quote_trade": 67,
-      "usable_signal": 2,
-      "missing_recent_bars": 65
+      "no_pattern": 23,
+      "incomplete_30m_path": 52,
+      "missing_fresh_quote_trade": 89,
+      "usable_signal": 1,
+      "missing_recent_bars": 37
     }
   },
   "signals": [
+    {
+      "ticker": "CCL",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T15:29:00+00:00",
+      "detected_at": "2026-12-28T15:29:11.639182+00:00",
+      "price": 29.88,
+      "trigger": 29.85,
+      "stop": 29.815,
+      "candidate_target": 30.8,
+      "reward_risk": 9.37,
+      "volume_shares": 2804,
+      "day_change_pct": -2.06,
+      "quote": {
+        "bid": 29.9,
+        "ask": 29.91,
+        "at": "2026-12-28T15:29:10.868251+00:00",
+        "trade_price": 29.9,
+        "trade_at": "2026-12-28T15:29:10.322064+00:00",
+        "spread": 0.01
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "CCL|30m-breakout|2026-12-28T15:29:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "MSTR",
       "kind": "30m-breakout",
@@ -1309,32 +1335,6 @@
       "event_key": "WULF|30m-breakout|2026-12-28T15:11:00+00:00",
       "email_status": "smtp_accepted",
       "smtp_accepted_at": "2026-12-28T15:11:16.138366+00:00"
-    },
-    {
-      "ticker": "SNDK",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:11:00+00:00",
-      "detected_at": "2026-12-28T15:11:13.404556+00:00",
-      "price": 86.55,
-      "trigger": 86.41,
-      "stop": 86.1,
-      "candidate_target": 91.51,
-      "reward_risk": 6.73,
-      "volume_shares": 8303,
-      "day_change_pct": -1.02,
-      "quote": {
-        "bid": 86.6,
-        "ask": 86.8,
-        "at": "2026-12-28T15:11:12.988926+00:00",
-        "trade_price": 86.59,
-        "trade_at": "2026-12-28T15:11:12.269725+00:00",
-        "spread": 0.2
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "SNDK|30m-breakout|2026-12-28T15:11:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1365,6 +1365,5 @@
     "CCL": "2026-12-28T15:28:12.401238+00:00"
   },
   "last_digest_attempt": "2026-12-28T15:28:12.401238+00:00",
-  "last_warning_at": null,
-  "updated_at": "2026-12-28T15:28:15.041885+00:00"
+  "last_warning_at": null
 }
