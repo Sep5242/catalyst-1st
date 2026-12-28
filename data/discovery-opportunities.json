@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T16:16:10.888170+00:00",
+  "generated_at": "2026-12-28T16:17:11.185573+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -14,20 +14,72 @@
     "eligible_ranked": 102,
     "queried": 195,
     "snapshot_returned": 195,
-    "fresh_quotes": 111,
+    "fresh_quotes": 109,
     "complete_bars": 18,
     "missing": 177,
     "halt_list_verified": true,
     "reasons": {
       "no_pattern": 16,
-      "incomplete_30m_path": 47,
-      "missing_fresh_quote_trade": 83,
-      "missing_recent_bars": 46,
+      "incomplete_30m_path": 49,
+      "missing_fresh_quote_trade": 85,
+      "missing_recent_bars": 42,
       "stale_or_halted": 1,
       "usable_signal": 2
     }
   },
   "signals": [
+    {
+      "ticker": "SMCI",
+      "kind": "support-reclaim",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T16:17:00+00:00",
+      "detected_at": "2026-12-28T16:17:11.185573+00:00",
+      "price": 26.565,
+      "trigger": 26.555,
+      "stop": 26.54,
+      "candidate_target": 28.3,
+      "reward_risk": 34.2,
+      "volume_shares": 1588,
+      "day_change_pct": -4.03,
+      "quote": {
+        "bid": 26.58,
+        "ask": 26.59,
+        "at": "2026-12-28T16:17:10.684467+00:00",
+        "trade_price": 26.565,
+        "trade_at": "2026-12-28T16:16:48.330281+00:00",
+        "spread": 0.01
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "SMCI|support-reclaim|2026-12-28T16:17:00+00:00",
+      "email_status": "not_selected"
+    },
+    {
+      "ticker": "NCLH",
+      "kind": "support-reclaim",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T16:17:00+00:00",
+      "detected_at": "2026-12-28T16:17:11.185573+00:00",
+      "price": 17.755,
+      "trigger": 17.755,
+      "stop": 17.745,
+      "candidate_target": 18.785,
+      "reward_risk": 68.33,
+      "volume_shares": 8011,
+      "day_change_pct": -3.82,
+      "quote": {
+        "bid": 17.75,
+        "ask": 17.76,
+        "at": "2026-12-28T16:17:10.637267+00:00",
+        "trade_price": 17.755,
+        "trade_at": "2026-12-28T16:16:58.906559+00:00",
+        "spread": 0.01
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "NCLH|support-reclaim|2026-12-28T16:17:00+00:00",
+      "email_status": "attempt_reserved"
+    },
     {
       "ticker": "MSTR",
       "kind": "support-reclaim",
@@ -1288,58 +1340,6 @@
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "CRML|30m-breakout|2026-12-28T15:44:00+00:00",
       "email_status": "not_selected"
-    },
-    {
-      "ticker": "SPCX",
-      "kind": "support-reclaim",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:44:00+00:00",
-      "detected_at": "2026-12-28T15:44:11.487118+00:00",
-      "price": 153.03,
-      "trigger": 152.91,
-      "stop": 152.88,
-      "candidate_target": 157.11,
-      "reward_risk": 31.54,
-      "volume_shares": 5156,
-      "day_change_pct": -1.35,
-      "quote": {
-        "bid": 152.66,
-        "ask": 153.01,
-        "at": "2026-12-28T15:44:10.853527+00:00",
-        "trade_price": 152.935,
-        "trade_at": "2026-12-28T15:44:05.492113+00:00",
-        "spread": 0.35
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "SPCX|support-reclaim|2026-12-28T15:44:00+00:00",
-      "email_status": "not_selected"
-    },
-    {
-      "ticker": "SMCI",
-      "kind": "support-reclaim",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:44:00+00:00",
-      "detected_at": "2026-12-28T15:44:11.487118+00:00",
-      "price": 26.835,
-      "trigger": 26.83,
-      "stop": 26.825,
-      "candidate_target": 28.3,
-      "reward_risk": 97.33,
-      "volume_shares": 618,
-      "day_change_pct": -3.05,
-      "quote": {
-        "bid": 26.82,
-        "ask": 26.84,
-        "at": "2026-12-28T15:44:10.927654+00:00",
-        "trade_price": 26.83,
-        "trade_at": "2026-12-28T15:44:05.157947+00:00",
-        "spread": 0.02
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "SMCI|support-reclaim|2026-12-28T15:44:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1369,7 +1369,7 @@
     "MSTR": "2026-12-28T16:13:11.242252+00:00",
     "CCL": "2026-12-28T15:28:12.401238+00:00",
     "ASST": "2026-12-28T15:32:11.005739+00:00",
-    "NCLH": "2026-12-28T15:35:11.027328+00:00",
+    "NCLH": "2026-12-28T16:17:11.185573+00:00",
     "CRML": "2026-12-28T16:01:11.565431+00:00",
     "NFLX": "2026-12-28T15:38:11.274692+00:00",
     "WMT": "2026-12-28T15:50:11.123871+00:00",
@@ -1377,6 +1377,6 @@
     "MP": "2026-12-28T16:10:11.105311+00:00",
     "SPCX": "2026-12-28T16:10:11.105311+00:00"
   },
-  "last_digest_attempt": "2026-12-28T16:13:11.242252+00:00",
+  "last_digest_attempt": "2026-12-28T16:17:11.185573+00:00",
   "last_warning_at": null
 }
