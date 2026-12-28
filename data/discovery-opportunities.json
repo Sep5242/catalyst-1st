@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T15:32:11.005739+00:00",
+  "generated_at": "2026-12-28T15:33:11.393957+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -11,22 +11,48 @@
     "broad_observed_at": "2026-12-28T15:28:10.000108+00:00",
     "ranked_candidates": 186,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 109,
-    "queried": 203,
-    "snapshot_returned": 203,
-    "fresh_quotes": 117,
+    "eligible_ranked": 106,
+    "queried": 202,
+    "snapshot_returned": 202,
+    "fresh_quotes": 119,
     "complete_bars": 24,
-    "missing": 179,
+    "missing": 178,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 21,
-      "incomplete_30m_path": 53,
-      "missing_fresh_quote_trade": 86,
-      "usable_signal": 3,
+      "no_pattern": 23,
+      "incomplete_30m_path": 55,
+      "missing_fresh_quote_trade": 83,
+      "usable_signal": 1,
       "missing_recent_bars": 40
     }
   },
   "signals": [
+    {
+      "ticker": "ASTS",
+      "kind": "support-reclaim",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T15:33:00+00:00",
+      "detected_at": "2026-12-28T15:33:11.393957+00:00",
+      "price": 26.48,
+      "trigger": 26.445,
+      "stop": 26.44,
+      "candidate_target": 29.12,
+      "reward_risk": 66.0,
+      "volume_shares": 1517,
+      "day_change_pct": -4.89,
+      "quote": {
+        "bid": 26.46,
+        "ask": 26.48,
+        "at": "2026-12-28T15:33:09.611731+00:00",
+        "trade_price": 26.465,
+        "trade_at": "2026-12-28T15:33:02.883193+00:00",
+        "spread": 0.02
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "ASTS|support-reclaim|2026-12-28T15:33:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "MSTR",
       "kind": "30m-breakout",
@@ -1308,32 +1334,6 @@
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "SMCI|30m-breakout|2026-12-28T15:12:00+00:00",
       "email_status": "not_selected"
-    },
-    {
-      "ticker": "CIFR",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:12:00+00:00",
-      "detected_at": "2026-12-28T15:12:10.919624+00:00",
-      "price": 6.97,
-      "trigger": 6.95,
-      "stop": 6.91,
-      "candidate_target": 7.02,
-      "reward_risk": 0.57,
-      "volume_shares": 14429,
-      "day_change_pct": 1.01,
-      "quote": {
-        "bid": 6.97,
-        "ask": 6.98,
-        "at": "2026-12-28T15:12:10.553529+00:00",
-        "trade_price": 6.98,
-        "trade_at": "2026-12-28T15:12:05.290534+00:00",
-        "spread": 0.01
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "CIFR|30m-breakout|2026-12-28T15:12:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1365,6 +1365,5 @@
     "ASST": "2026-12-28T15:32:11.005739+00:00"
   },
   "last_digest_attempt": "2026-12-28T15:32:11.005739+00:00",
-  "last_warning_at": null,
-  "updated_at": "2026-12-28T15:32:14.323666+00:00"
+  "last_warning_at": null
 }
