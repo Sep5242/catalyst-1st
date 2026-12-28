@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T17:05:11.241642+00:00",
+  "generated_at": "2026-12-28T17:07:11.063019+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -11,23 +11,49 @@
     "broad_observed_at": "2026-12-28T17:03:10.000133+00:00",
     "ranked_candidates": 187,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 102,
-    "queried": 196,
-    "snapshot_returned": 196,
-    "fresh_quotes": 117,
+    "eligible_ranked": 103,
+    "queried": 197,
+    "snapshot_returned": 197,
+    "fresh_quotes": 106,
     "complete_bars": 16,
-    "missing": 180,
+    "missing": 181,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 13,
-      "missing_recent_bars": 59,
-      "missing_fresh_quote_trade": 79,
-      "incomplete_30m_path": 41,
+      "no_pattern": 15,
+      "missing_recent_bars": 42,
+      "missing_fresh_quote_trade": 90,
+      "incomplete_30m_path": 48,
       "stale_or_halted": 1,
-      "usable_signal": 3
+      "usable_signal": 1
     }
   },
   "signals": [
+    {
+      "ticker": "NFLX",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T17:07:00+00:00",
+      "detected_at": "2026-12-28T17:07:11.063019+00:00",
+      "price": 64.795,
+      "trigger": 64.735,
+      "stop": 64.72,
+      "candidate_target": 65.745,
+      "reward_risk": 13.64,
+      "volume_shares": 3450,
+      "day_change_pct": -1.23,
+      "quote": {
+        "bid": 64.78,
+        "ask": 64.79,
+        "at": "2026-12-28T17:07:09.244102+00:00",
+        "trade_price": 64.785,
+        "trade_at": "2026-12-28T17:07:05.380292+00:00",
+        "spread": 0.01
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "NFLX|30m-breakout|2026-12-28T17:07:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "IREN",
       "kind": "30m-breakout",
@@ -1313,32 +1339,6 @@
       "source": "IEX",
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "NVDA|30m-breakout|2026-12-28T16:37:00+00:00",
-      "email_status": "not_selected"
-    },
-    {
-      "ticker": "NVDA",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T16:36:00+00:00",
-      "detected_at": "2026-12-28T16:36:12.344483+00:00",
-      "price": 140.55,
-      "trigger": 140.49,
-      "stop": 140.31,
-      "candidate_target": 143.56,
-      "reward_risk": 9.83,
-      "volume_shares": 19220,
-      "day_change_pct": -0.92,
-      "quote": {
-        "bid": 140.59,
-        "ask": 140.61,
-        "at": "2026-12-28T16:36:11.901211+00:00",
-        "trade_price": 140.55,
-        "trade_at": "2026-12-28T16:36:06.924254+00:00",
-        "spread": 0.02
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "NVDA|30m-breakout|2026-12-28T16:36:00+00:00",
       "email_status": "not_selected"
     }
   ],
