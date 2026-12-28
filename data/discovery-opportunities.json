@@ -77,7 +77,8 @@
       "source": "IEX",
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "MP|30m-breakout|2026-12-28T16:10:00+00:00",
-      "email_status": "attempt_reserved"
+      "email_status": "smtp_accepted",
+      "smtp_accepted_at": "2026-12-28T16:10:13.927567+00:00"
     },
     {
       "ticker": "XOM",
@@ -129,7 +130,8 @@
       "source": "IEX",
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "SPCX|30m-breakout|2026-12-28T16:10:00+00:00",
-      "email_status": "attempt_reserved"
+      "email_status": "smtp_accepted",
+      "smtp_accepted_at": "2026-12-28T16:10:13.927569+00:00"
     },
     {
       "ticker": "MP",
@@ -1375,5 +1377,6 @@
     "SPCX": "2026-12-28T16:10:11.105311+00:00"
   },
   "last_digest_attempt": "2026-12-28T16:10:11.105311+00:00",
-  "last_warning_at": null
+  "last_warning_at": null,
+  "updated_at": "2026-12-28T16:10:13.927573+00:00"
 }
