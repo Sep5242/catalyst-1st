@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T16:11:11.019796+00:00",
+  "generated_at": "2026-12-28T16:12:11.007479+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -11,22 +11,48 @@
     "broad_observed_at": "2026-12-28T16:08:10.000103+00:00",
     "ranked_candidates": 188,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 101,
-    "queried": 198,
-    "snapshot_returned": 198,
-    "fresh_quotes": 114,
+    "eligible_ranked": 102,
+    "queried": 199,
+    "snapshot_returned": 199,
+    "fresh_quotes": 119,
     "complete_bars": 19,
-    "missing": 179,
+    "missing": 180,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 17,
-      "missing_fresh_quote_trade": 84,
-      "incomplete_30m_path": 51,
-      "missing_recent_bars": 44,
-      "usable_signal": 2
+      "no_pattern": 18,
+      "missing_fresh_quote_trade": 80,
+      "incomplete_30m_path": 58,
+      "missing_recent_bars": 42,
+      "usable_signal": 1
     }
   },
   "signals": [
+    {
+      "ticker": "XOM",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T16:12:00+00:00",
+      "detected_at": "2026-12-28T16:12:11.007479+00:00",
+      "price": 161.19,
+      "trigger": 161.13,
+      "stop": 160.99,
+      "candidate_target": null,
+      "reward_risk": null,
+      "volume_shares": 3151,
+      "day_change_pct": 0.64,
+      "quote": {
+        "bid": 160.46,
+        "ask": 161.21,
+        "at": "2026-12-28T16:12:09.333844+00:00",
+        "trade_price": 161.19,
+        "trade_at": "2026-12-28T16:11:59.858004+00:00",
+        "spread": 0.75
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "XOM|30m-breakout|2026-12-28T16:12:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "SNDK",
       "kind": "support-reclaim",
@@ -1313,32 +1339,6 @@
       "event_key": "NFLX|30m-breakout|2026-12-28T15:38:00+00:00",
       "email_status": "smtp_accepted",
       "smtp_accepted_at": "2026-12-28T15:38:13.957114+00:00"
-    },
-    {
-      "ticker": "CRML",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:37:00+00:00",
-      "detected_at": "2026-12-28T15:37:11.675851+00:00",
-      "price": 3.42,
-      "trigger": 3.39,
-      "stop": 3.37,
-      "candidate_target": null,
-      "reward_risk": null,
-      "volume_shares": 5207,
-      "day_change_pct": 16.33,
-      "quote": {
-        "bid": 3.43,
-        "ask": 3.44,
-        "at": "2026-12-28T15:37:11.271910+00:00",
-        "trade_price": 3.43,
-        "trade_at": "2026-12-28T15:37:03.982462+00:00",
-        "spread": 0.01
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "CRML|30m-breakout|2026-12-28T15:37:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
