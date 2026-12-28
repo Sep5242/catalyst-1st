@@ -51,7 +51,8 @@
       "source": "IEX",
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "SPPL|opening-1m|2026-12-28T15:00:00+00:00",
-      "email_status": "attempt_reserved"
+      "email_status": "smtp_accepted",
+      "smtp_accepted_at": "2026-12-28T15:00:13.995598+00:00"
     },
     {
       "ticker": "UUUU",
@@ -77,7 +78,8 @@
       "source": "IEX",
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "UUUU|opening-1m|2026-12-28T15:00:00+00:00",
-      "email_status": "attempt_reserved"
+      "email_status": "smtp_accepted",
+      "smtp_accepted_at": "2026-12-28T15:00:13.995601+00:00"
     },
     {
       "ticker": "COOT",
@@ -1351,5 +1353,6 @@
     "UUUU": "2026-12-28T15:00:11.245205+00:00"
   },
   "last_digest_attempt": "2026-12-28T15:00:11.245205+00:00",
-  "last_warning_at": null
+  "last_warning_at": null,
+  "updated_at": "2026-12-28T15:00:13.995604+00:00"
 }
