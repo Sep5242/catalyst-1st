@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T14:40:10.911866+00:00",
+  "generated_at": "2026-12-28T14:41:11.061562+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -11,23 +11,101 @@
     "broad_observed_at": "2026-12-28T14:37:10.000134+00:00",
     "ranked_candidates": 183,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 100,
-    "queried": 190,
-    "snapshot_returned": 190,
-    "fresh_quotes": 108,
-    "complete_bars": 41,
-    "missing": 149,
+    "eligible_ranked": 103,
+    "queried": 192,
+    "snapshot_returned": 192,
+    "fresh_quotes": 113,
+    "complete_bars": 42,
+    "missing": 150,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 40,
-      "missing_fresh_quote_trade": 80,
-      "stale_or_halted": 2,
-      "incomplete_opening_path": 31,
-      "missing_recent_bars": 36,
-      "usable_signal": 1
+      "no_pattern": 39,
+      "missing_recent_bars": 34,
+      "missing_fresh_quote_trade": 79,
+      "stale_or_halted": 1,
+      "incomplete_opening_path": 36,
+      "usable_signal": 3
     }
   },
   "signals": [
+    {
+      "ticker": "APLD",
+      "kind": "opening-5m",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T14:41:00+00:00",
+      "detected_at": "2026-12-28T14:41:11.061562+00:00",
+      "price": 11.62,
+      "trigger": 11.57,
+      "stop": 11.2,
+      "candidate_target": 11.855,
+      "reward_risk": 0.52,
+      "volume_shares": 5409,
+      "day_change_pct": -1.11,
+      "quote": {
+        "bid": 11.61,
+        "ask": 11.63,
+        "at": "2026-12-28T14:41:10.705464+00:00",
+        "trade_price": 11.62,
+        "trade_at": "2026-12-28T14:41:10.416598+00:00",
+        "spread": 0.02
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "APLD|opening-5m|2026-12-28T14:41:00+00:00",
+      "email_status": "not_selected"
+    },
+    {
+      "ticker": "AXTI",
+      "kind": "opening-5m",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T14:41:00+00:00",
+      "detected_at": "2026-12-28T14:41:11.061562+00:00",
+      "price": 34.23,
+      "trigger": 34.09,
+      "stop": 32.42,
+      "candidate_target": 37.31,
+      "reward_risk": 0.57,
+      "volume_shares": 1061,
+      "day_change_pct": -2.73,
+      "quote": {
+        "bid": 32.75,
+        "ask": 35.53,
+        "at": "2026-12-28T14:41:00.603943+00:00",
+        "trade_price": 34.23,
+        "trade_at": "2026-12-28T14:40:43.537378+00:00",
+        "spread": 2.78
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "AXTI|opening-5m|2026-12-28T14:41:00+00:00",
+      "email_status": "not_selected"
+    },
+    {
+      "ticker": "BTDR",
+      "kind": "opening-5m",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T14:41:00+00:00",
+      "detected_at": "2026-12-28T14:41:11.061562+00:00",
+      "price": 3.35,
+      "trigger": 3.34,
+      "stop": 3.23,
+      "candidate_target": 3.46,
+      "reward_risk": 0.77,
+      "volume_shares": 1100,
+      "day_change_pct": -2.62,
+      "quote": {
+        "bid": 3.35,
+        "ask": 3.36,
+        "at": "2026-12-28T14:41:10.447963+00:00",
+        "trade_price": 3.35,
+        "trade_at": "2026-12-28T14:40:40.134607+00:00",
+        "spread": 0.01
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "BTDR|opening-5m|2026-12-28T14:41:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "RCAT",
       "kind": "opening-5m",
@@ -1255,84 +1333,6 @@
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "ELMT|opening-1m|2026-12-28T14:32:00+00:00",
       "email_status": "not_selected"
-    },
-    {
-      "ticker": "QMCO",
-      "kind": "opening-1m",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T14:32:00+00:00",
-      "detected_at": "2026-12-28T14:32:13.190333+00:00",
-      "price": 20.32,
-      "trigger": 20.26,
-      "stop": 20.26,
-      "candidate_target": null,
-      "reward_risk": null,
-      "volume_shares": 100,
-      "day_change_pct": -2.59,
-      "quote": {
-        "bid": 17.21,
-        "ask": 23.48,
-        "at": "2026-12-28T14:31:29.620670+00:00",
-        "trade_price": 20.32,
-        "trade_at": "2026-12-28T14:31:57.436456+00:00",
-        "spread": 6.27
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "QMCO|opening-1m|2026-12-28T14:32:00+00:00",
-      "email_status": "not_selected"
-    },
-    {
-      "ticker": "ADAM",
-      "kind": "opening-1m",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T14:32:00+00:00",
-      "detected_at": "2026-12-28T14:32:13.190333+00:00",
-      "price": 4.64,
-      "trigger": 4.63,
-      "stop": 4.63,
-      "candidate_target": 4.7,
-      "reward_risk": 1.33,
-      "volume_shares": 300,
-      "day_change_pct": -0.75,
-      "quote": {
-        "bid": 4.64,
-        "ask": 4.66,
-        "at": "2026-12-28T14:32:11.155326+00:00",
-        "trade_price": 4.64,
-        "trade_at": "2026-12-28T14:31:54.004776+00:00",
-        "spread": 0.02
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "ADAM|opening-1m|2026-12-28T14:32:00+00:00",
-      "email_status": "not_selected"
-    },
-    {
-      "ticker": "NVDA",
-      "kind": "opening-1m",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T14:32:00+00:00",
-      "detected_at": "2026-12-28T14:32:13.190333+00:00",
-      "price": 139.095,
-      "trigger": 139.06,
-      "stop": 137.765,
-      "candidate_target": 143.56,
-      "reward_risk": 4.34,
-      "volume_shares": 41968,
-      "day_change_pct": -1.94,
-      "quote": {
-        "bid": 136.14,
-        "ask": 138.85,
-        "at": "2026-12-28T14:32:12.887909+00:00",
-        "trade_price": 138.81,
-        "trade_at": "2026-12-28T14:32:12.477731+00:00",
-        "spread": 2.71
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "NVDA|opening-1m|2026-12-28T14:32:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1344,6 +1344,5 @@
     "RCAT": "2026-12-28T14:40:10.911866+00:00"
   },
   "last_digest_attempt": "2026-12-28T14:40:10.911866+00:00",
-  "last_warning_at": null,
-  "updated_at": "2026-12-28T14:40:15.354393+00:00"
+  "last_warning_at": null
 }
