@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T15:16:11.014779+00:00",
+  "generated_at": "2026-12-28T15:17:12.749342+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -8,25 +8,51 @@
     "roster_source": "NASDAQ Trader explicit common/ordinary names",
     "broad_queried": 5121,
     "broad_returned": 5118,
-    "broad_observed_at": "2026-12-28T15:11:10.000114+00:00",
-    "ranked_candidates": 187,
+    "broad_observed_at": "2026-12-28T15:17:10.000113+00:00",
+    "ranked_candidates": 186,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 108,
+    "eligible_ranked": 107,
     "queried": 197,
     "snapshot_returned": 197,
-    "fresh_quotes": 120,
+    "fresh_quotes": 144,
     "complete_bars": 28,
     "missing": 169,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 21,
-      "missing_fresh_quote_trade": 77,
-      "incomplete_30m_path": 54,
-      "usable_signal": 7,
-      "missing_recent_bars": 38
+      "no_pattern": 27,
+      "incomplete_30m_path": 56,
+      "missing_fresh_quote_trade": 53,
+      "missing_recent_bars": 60,
+      "usable_signal": 1
     }
   },
   "signals": [
+    {
+      "ticker": "XOM",
+      "kind": "support-reclaim",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T15:17:00+00:00",
+      "detected_at": "2026-12-28T15:17:12.749342+00:00",
+      "price": 160.705,
+      "trigger": 160.7,
+      "stop": 160.605,
+      "candidate_target": null,
+      "reward_risk": null,
+      "volume_shares": 2066,
+      "day_change_pct": 0.34,
+      "quote": {
+        "bid": 152.57,
+        "ask": 160.7,
+        "at": "2026-12-28T15:17:12.178548+00:00",
+        "trade_price": 160.68,
+        "trade_at": "2026-12-28T15:17:10.503313+00:00",
+        "spread": 8.13
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "XOM|support-reclaim|2026-12-28T15:17:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "WULF",
       "kind": "30m-breakout",
@@ -1306,33 +1332,6 @@
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "MP|30m-breakout|2026-12-28T15:08:00+00:00",
       "email_status": "not_selected"
-    },
-    {
-      "ticker": "USAR",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:07:00+00:00",
-      "detected_at": "2026-12-28T15:07:11.796878+00:00",
-      "price": 6.6,
-      "trigger": 6.59,
-      "stop": 6.57,
-      "candidate_target": null,
-      "reward_risk": null,
-      "volume_shares": 9830,
-      "day_change_pct": 8.37,
-      "quote": {
-        "bid": 6.57,
-        "ask": 6.59,
-        "at": "2026-12-28T15:07:11.036252+00:00",
-        "trade_price": 6.58,
-        "trade_at": "2026-12-28T15:07:10.986428+00:00",
-        "spread": 0.02
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "USAR|30m-breakout|2026-12-28T15:07:00+00:00",
-      "email_status": "smtp_accepted",
-      "smtp_accepted_at": "2026-12-28T15:07:15.290772+00:00"
     }
   ],
   "last_attempt_by_ticker": {
