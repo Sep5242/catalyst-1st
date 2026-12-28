@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T17:20:11.322910+00:00",
+  "generated_at": "2026-12-28T17:21:11.311837+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -14,20 +14,72 @@
     "eligible_ranked": 102,
     "queried": 190,
     "snapshot_returned": 190,
-    "fresh_quotes": 114,
+    "fresh_quotes": 101,
     "complete_bars": 12,
     "missing": 178,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 11,
-      "incomplete_30m_path": 46,
-      "missing_fresh_quote_trade": 75,
-      "missing_recent_bars": 56,
+      "no_pattern": 10,
+      "incomplete_30m_path": 39,
+      "missing_fresh_quote_trade": 88,
+      "missing_recent_bars": 50,
       "stale_or_halted": 1,
-      "usable_signal": 1
+      "usable_signal": 2
     }
   },
   "signals": [
+    {
+      "ticker": "USAR",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T17:21:00+00:00",
+      "detected_at": "2026-12-28T17:21:11.311837+00:00",
+      "price": 6.91,
+      "trigger": 6.87,
+      "stop": 6.83,
+      "candidate_target": null,
+      "reward_risk": null,
+      "volume_shares": 16015,
+      "day_change_pct": 13.46,
+      "quote": {
+        "bid": 6.93,
+        "ask": 6.94,
+        "at": "2026-12-28T17:21:10.820925+00:00",
+        "trade_price": 6.93,
+        "trade_at": "2026-12-28T17:21:10.720120+00:00",
+        "spread": 0.01
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "USAR|30m-breakout|2026-12-28T17:21:00+00:00",
+      "email_status": "not_selected"
+    },
+    {
+      "ticker": "IREN",
+      "kind": "support-reclaim",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T17:21:00+00:00",
+      "detected_at": "2026-12-28T17:21:11.311837+00:00",
+      "price": 13.48,
+      "trigger": 13.48,
+      "stop": 13.475,
+      "candidate_target": 13.95,
+      "reward_risk": 18.0,
+      "volume_shares": 3606,
+      "day_change_pct": -1.89,
+      "quote": {
+        "bid": 13.49,
+        "ask": 13.5,
+        "at": "2026-12-28T17:21:10.790132+00:00",
+        "trade_price": 13.48,
+        "trade_at": "2026-12-28T17:20:45.521782+00:00",
+        "spread": 0.01
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "IREN|support-reclaim|2026-12-28T17:21:00+00:00",
+      "email_status": "attempt_reserved"
+    },
     {
       "ticker": "USAR",
       "kind": "30m-breakout",
@@ -1285,33 +1337,6 @@
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "ANT|30m-breakout|2026-12-28T16:48:00+00:00",
       "email_status": "not_selected"
-    },
-    {
-      "ticker": "SNDK",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T16:48:00+00:00",
-      "detected_at": "2026-12-28T16:48:12.380681+00:00",
-      "price": 86.415,
-      "trigger": 86.405,
-      "stop": 86.245,
-      "candidate_target": 91.51,
-      "reward_risk": 30.91,
-      "volume_shares": 5707,
-      "day_change_pct": -1.17,
-      "quote": {
-        "bid": 86.4,
-        "ask": 86.41,
-        "at": "2026-12-28T16:48:11.892552+00:00",
-        "trade_price": 86.415,
-        "trade_at": "2026-12-28T16:48:09.408071+00:00",
-        "spread": 0.01
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "SNDK|30m-breakout|2026-12-28T16:48:00+00:00",
-      "email_status": "smtp_accepted",
-      "smtp_accepted_at": "2026-12-28T16:48:15.115410+00:00"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1329,7 +1354,7 @@
     "SNDK": "2026-12-28T16:48:12.380681+00:00",
     "NVDA": "2026-12-28T16:33:11.353631+00:00",
     "USAR": "2026-12-28T17:12:11.325173+00:00",
-    "IREN": "2026-12-28T15:07:11.796878+00:00",
+    "IREN": "2026-12-28T17:21:11.311837+00:00",
     "SMCI": "2026-12-28T16:13:11.242252+00:00",
     "EHGO": "2026-12-28T15:11:13.404556+00:00",
     "WULF": "2026-12-28T17:02:11.533819+00:00",
@@ -1354,6 +1379,6 @@
     "F": "2026-12-28T17:02:11.533819+00:00",
     "IONQ": "2026-12-28T17:16:11.550169+00:00"
   },
-  "last_digest_attempt": "2026-12-28T17:16:11.550169+00:00",
+  "last_digest_attempt": "2026-12-28T17:21:11.311837+00:00",
   "last_warning_at": null
 }
