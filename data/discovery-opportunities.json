@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T16:29:11.191591+00:00",
+  "generated_at": "2026-12-28T16:30:11.019841+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -11,23 +11,75 @@
     "broad_observed_at": "2026-12-28T16:26:10.000108+00:00",
     "ranked_candidates": 187,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 102,
-    "queried": 193,
-    "snapshot_returned": 193,
-    "fresh_quotes": 113,
+    "eligible_ranked": 101,
+    "queried": 192,
+    "snapshot_returned": 192,
+    "fresh_quotes": 108,
     "complete_bars": 16,
-    "missing": 177,
+    "missing": 176,
     "halt_list_verified": true,
     "reasons": {
       "no_pattern": 14,
-      "missing_fresh_quote_trade": 79,
-      "missing_recent_bars": 49,
-      "incomplete_30m_path": 48,
+      "missing_fresh_quote_trade": 83,
+      "missing_recent_bars": 48,
+      "incomplete_30m_path": 44,
       "stale_or_halted": 1,
       "usable_signal": 2
     }
   },
   "signals": [
+    {
+      "ticker": "QDEL",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T16:30:00+00:00",
+      "detected_at": "2026-12-28T16:30:11.019841+00:00",
+      "price": 8,
+      "trigger": 7.995,
+      "stop": 7.96,
+      "candidate_target": 8.495,
+      "reward_risk": 9.7,
+      "volume_shares": 3317,
+      "day_change_pct": -4.65,
+      "quote": {
+        "bid": 7.99,
+        "ask": 8.01,
+        "at": "2026-12-28T16:30:01.556478+00:00",
+        "trade_price": 8,
+        "trade_at": "2026-12-28T16:29:27.139730+00:00",
+        "spread": 0.02
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "QDEL|30m-breakout|2026-12-28T16:30:00+00:00",
+      "email_status": "attempt_reserved"
+    },
+    {
+      "ticker": "CRWV",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T16:30:00+00:00",
+      "detected_at": "2026-12-28T16:30:11.019841+00:00",
+      "price": 55.71,
+      "trigger": 55.705,
+      "stop": 55.645,
+      "candidate_target": 58.065,
+      "reward_risk": 0.85,
+      "volume_shares": 1642,
+      "day_change_pct": -2.4,
+      "quote": {
+        "bid": 55.73,
+        "ask": 56.95,
+        "at": "2026-12-28T16:30:10.467211+00:00",
+        "trade_price": 55.71,
+        "trade_at": "2026-12-28T16:29:20.514657+00:00",
+        "spread": 1.22
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "CRWV|30m-breakout|2026-12-28T16:30:00+00:00",
+      "email_status": "attempt_reserved"
+    },
     {
       "ticker": "QDEL",
       "kind": "30m-breakout",
@@ -1155,40 +1207,13 @@
       "event_key": "SNDK|support-reclaim|2026-12-28T15:58:00+00:00",
       "email_status": "smtp_accepted",
       "smtp_accepted_at": "2026-12-28T15:58:14.485782+00:00"
-    },
-    {
-      "ticker": "MSTR",
-      "kind": "support-reclaim",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:55:00+00:00",
-      "detected_at": "2026-12-28T15:55:11.099626+00:00",
-      "price": 63.26,
-      "trigger": 63.23,
-      "stop": 63.205,
-      "candidate_target": 66.32,
-      "reward_risk": 10.75,
-      "volume_shares": 745,
-      "day_change_pct": -3.85,
-      "quote": {
-        "bid": 62.51,
-        "ask": 63.47,
-        "at": "2026-12-28T15:54:58.132478+00:00",
-        "trade_price": 63.23,
-        "trade_at": "2026-12-28T15:55:05.631010+00:00",
-        "spread": 0.96
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "MSTR|support-reclaim|2026-12-28T15:55:00+00:00",
-      "email_status": "smtp_accepted",
-      "smtp_accepted_at": "2026-12-28T15:55:14.031228+00:00"
     }
   ],
   "last_attempt_by_ticker": {
     "TMDE": "2026-12-28T14:32:13.190333+00:00",
     "ZEO": "2026-12-28T14:32:13.190333+00:00",
     "FOFO": "2026-12-28T14:32:13.190333+00:00",
-    "CRWV": "2026-12-28T15:46:12.284722+00:00",
+    "CRWV": "2026-12-28T16:30:11.019841+00:00",
     "KSS": "2026-12-28T14:36:11.451583+00:00",
     "RCAT": "2026-12-28T14:40:10.911866+00:00",
     "EOSE": "2026-12-28T14:45:11.679540+00:00",
@@ -1218,8 +1243,9 @@
     "XOM": "2026-12-28T16:06:11.603811+00:00",
     "MP": "2026-12-28T16:10:11.105311+00:00",
     "SPCX": "2026-12-28T16:10:11.105311+00:00",
-    "ASTS": "2026-12-28T16:26:12.305571+00:00"
+    "ASTS": "2026-12-28T16:26:12.305571+00:00",
+    "QDEL": "2026-12-28T16:30:11.019841+00:00"
   },
-  "last_digest_attempt": "2026-12-28T16:26:12.305571+00:00",
+  "last_digest_attempt": "2026-12-28T16:30:11.019841+00:00",
   "last_warning_at": null
 }
