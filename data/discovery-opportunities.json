@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T17:02:11.533819+00:00",
+  "generated_at": "2026-12-28T17:03:12.593427+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -8,26 +8,52 @@
     "roster_source": "NASDAQ Trader explicit common/ordinary names",
     "broad_queried": 5121,
     "broad_returned": 5118,
-    "broad_observed_at": "2026-12-28T16:58:10.000111+00:00",
+    "broad_observed_at": "2026-12-28T17:03:10.000133+00:00",
     "ranked_candidates": 187,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 103,
-    "queried": 197,
-    "snapshot_returned": 197,
-    "fresh_quotes": 112,
-    "complete_bars": 14,
-    "missing": 183,
+    "eligible_ranked": 102,
+    "queried": 196,
+    "snapshot_returned": 196,
+    "fresh_quotes": 141,
+    "complete_bars": 16,
+    "missing": 180,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 12,
-      "missing_fresh_quote_trade": 84,
-      "incomplete_30m_path": 54,
-      "missing_recent_bars": 44,
+      "no_pattern": 15,
+      "incomplete_30m_path": 52,
+      "missing_fresh_quote_trade": 54,
+      "missing_recent_bars": 73,
       "stale_or_halted": 1,
-      "usable_signal": 2
+      "usable_signal": 1
     }
   },
   "signals": [
+    {
+      "ticker": "CRWV",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T17:03:00+00:00",
+      "detected_at": "2026-12-28T17:03:12.593427+00:00",
+      "price": 56.42,
+      "trigger": 56.39,
+      "stop": 56.34,
+      "candidate_target": 58.065,
+      "reward_risk": 1.88,
+      "volume_shares": 1760,
+      "day_change_pct": -1.16,
+      "quote": {
+        "bid": 56.37,
+        "ask": 56.94,
+        "at": "2026-12-28T17:03:08.892231+00:00",
+        "trade_price": 56.395,
+        "trade_at": "2026-12-28T17:03:02.131498+00:00",
+        "spread": 0.57
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "CRWV|30m-breakout|2026-12-28T17:03:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "WULF",
       "kind": "30m-breakout",
@@ -1314,32 +1340,6 @@
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "NVDA|30m-breakout|2026-12-28T16:35:00+00:00",
       "email_status": "not_selected"
-    },
-    {
-      "ticker": "QDEL",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T16:34:00+00:00",
-      "detected_at": "2026-12-28T16:34:11.006266+00:00",
-      "price": 8.07,
-      "trigger": 8.06,
-      "stop": 7.995,
-      "candidate_target": 8.495,
-      "reward_risk": 4.88,
-      "volume_shares": 1804,
-      "day_change_pct": -3.81,
-      "quote": {
-        "bid": 8.06,
-        "ask": 8.08,
-        "at": "2026-12-28T16:34:10.247871+00:00",
-        "trade_price": 8.07,
-        "trade_at": "2026-12-28T16:33:59.707655+00:00",
-        "spread": 0.02
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "QDEL|30m-breakout|2026-12-28T16:34:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1382,6 +1382,5 @@
     "F": "2026-12-28T17:02:11.533819+00:00"
   },
   "last_digest_attempt": "2026-12-28T17:02:11.533819+00:00",
-  "last_warning_at": null,
-  "updated_at": "2026-12-28T17:02:14.249024+00:00"
+  "last_warning_at": null
 }
