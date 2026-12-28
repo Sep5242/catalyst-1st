@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T15:02:11.336119+00:00",
+  "generated_at": "2026-12-28T15:03:11.255599+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -14,19 +14,71 @@
     "eligible_ranked": 106,
     "queried": 192,
     "snapshot_returned": 192,
-    "fresh_quotes": 124,
+    "fresh_quotes": 121,
     "complete_bars": 27,
     "missing": 165,
     "halt_list_verified": true,
     "reasons": {
       "usable_signal": 2,
-      "missing_recent_bars": 34,
-      "missing_fresh_quote_trade": 68,
+      "incomplete_30m_path": 57,
+      "missing_fresh_quote_trade": 71,
       "no_pattern": 25,
-      "incomplete_30m_path": 63
+      "missing_recent_bars": 37
     }
   },
   "signals": [
+    {
+      "ticker": "SNDK",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T15:03:00+00:00",
+      "detected_at": "2026-12-28T15:03:11.255599+00:00",
+      "price": 85.805,
+      "trigger": 85.65,
+      "stop": 85.38,
+      "candidate_target": 91.51,
+      "reward_risk": 8.29,
+      "volume_shares": 15025,
+      "day_change_pct": -1.87,
+      "quote": {
+        "bid": 86.02,
+        "ask": 86.04,
+        "at": "2026-12-28T15:03:10.864778+00:00",
+        "trade_price": 86.03,
+        "trade_at": "2026-12-28T15:03:10.864531+00:00",
+        "spread": 0.02
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "SNDK|30m-breakout|2026-12-28T15:03:00+00:00",
+      "email_status": "attempt_reserved"
+    },
+    {
+      "ticker": "NVDA",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T15:03:00+00:00",
+      "detected_at": "2026-12-28T15:03:11.255599+00:00",
+      "price": 139.64,
+      "trigger": 139.57,
+      "stop": 139.36,
+      "candidate_target": 143.56,
+      "reward_risk": 15.8,
+      "volume_shares": 10313,
+      "day_change_pct": -1.56,
+      "quote": {
+        "bid": 139.59,
+        "ask": 139.61,
+        "at": "2026-12-28T15:03:10.863172+00:00",
+        "trade_price": 139.59,
+        "trade_at": "2026-12-28T15:03:04.850601+00:00",
+        "spread": 0.02
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "NVDA|30m-breakout|2026-12-28T15:03:00+00:00",
+      "email_status": "attempt_reserved"
+    },
     {
       "ticker": "SNDK",
       "kind": "30m-breakout",
@@ -1285,58 +1337,6 @@
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "COOT|opening-1m|2026-12-28T14:32:00+00:00",
       "email_status": "not_selected"
-    },
-    {
-      "ticker": "KSS",
-      "kind": "opening-1m",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T14:32:00+00:00",
-      "detected_at": "2026-12-28T14:32:13.190333+00:00",
-      "price": 22.755,
-      "trigger": 22.38,
-      "stop": 22.04,
-      "candidate_target": null,
-      "reward_risk": null,
-      "volume_shares": 847,
-      "day_change_pct": 3.57,
-      "quote": {
-        "bid": 22.3,
-        "ask": 25.77,
-        "at": "2026-12-28T14:31:40.729106+00:00",
-        "trade_price": 22.875,
-        "trade_at": "2026-12-28T14:32:06.956271+00:00",
-        "spread": 3.47
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "KSS|opening-1m|2026-12-28T14:32:00+00:00",
-      "email_status": "not_selected"
-    },
-    {
-      "ticker": "CYPH",
-      "kind": "opening-1m",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T14:32:00+00:00",
-      "detected_at": "2026-12-28T14:32:13.190333+00:00",
-      "price": 13.16,
-      "trigger": 12.96,
-      "stop": 12.86,
-      "candidate_target": null,
-      "reward_risk": null,
-      "volume_shares": 1136,
-      "day_change_pct": -3.13,
-      "quote": {
-        "bid": 11.31,
-        "ask": 15,
-        "at": "2026-12-28T14:31:52.753000+00:00",
-        "trade_price": 13.16,
-        "trade_at": "2026-12-28T14:31:59.947759+00:00",
-        "spread": 3.69
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "CYPH|opening-1m|2026-12-28T14:32:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1350,8 +1350,10 @@
     "COOT": "2026-12-28T14:49:12.867723+00:00",
     "U": "2026-12-28T14:49:12.867723+00:00",
     "SPPL": "2026-12-28T15:00:11.245205+00:00",
-    "UUUU": "2026-12-28T15:00:11.245205+00:00"
+    "UUUU": "2026-12-28T15:00:11.245205+00:00",
+    "SNDK": "2026-12-28T15:03:11.255599+00:00",
+    "NVDA": "2026-12-28T15:03:11.255599+00:00"
   },
-  "last_digest_attempt": "2026-12-28T15:00:11.245205+00:00",
+  "last_digest_attempt": "2026-12-28T15:03:11.255599+00:00",
   "last_warning_at": null
 }
