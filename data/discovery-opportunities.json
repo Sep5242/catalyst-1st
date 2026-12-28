@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T16:17:11.185573+00:00",
+  "generated_at": "2026-12-28T16:18:11.028377+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -9,25 +9,51 @@
     "broad_queried": 5121,
     "broad_returned": 5118,
     "broad_observed_at": "2026-12-28T16:14:10.000112+00:00",
-    "ranked_candidates": 188,
+    "ranked_candidates": 187,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 102,
-    "queried": 195,
-    "snapshot_returned": 195,
-    "fresh_quotes": 109,
+    "eligible_ranked": 101,
+    "queried": 194,
+    "snapshot_returned": 194,
+    "fresh_quotes": 105,
     "complete_bars": 18,
-    "missing": 177,
+    "missing": 176,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 16,
-      "incomplete_30m_path": 49,
-      "missing_fresh_quote_trade": 85,
-      "missing_recent_bars": 42,
-      "stale_or_halted": 1,
-      "usable_signal": 2
+      "no_pattern": 17,
+      "incomplete_30m_path": 38,
+      "missing_fresh_quote_trade": 87,
+      "missing_recent_bars": 49,
+      "stale_or_halted": 2,
+      "usable_signal": 1
     }
   },
   "signals": [
+    {
+      "ticker": "NFLX",
+      "kind": "support-reclaim",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T16:18:00+00:00",
+      "detected_at": "2026-12-28T16:18:11.028377+00:00",
+      "price": 64.5,
+      "trigger": 64.465,
+      "stop": 64.455,
+      "candidate_target": 65.745,
+      "reward_risk": 22.45,
+      "volume_shares": 1715,
+      "day_change_pct": -1.68,
+      "quote": {
+        "bid": 64.49,
+        "ask": 64.51,
+        "at": "2026-12-28T16:18:10.351102+00:00",
+        "trade_price": 64.495,
+        "trade_at": "2026-12-28T16:18:10.089294+00:00",
+        "spread": 0.02
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "NFLX|support-reclaim|2026-12-28T16:18:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "SMCI",
       "kind": "support-reclaim",
@@ -1315,32 +1341,6 @@
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "CRML|30m-breakout|2026-12-28T15:45:00+00:00",
       "email_status": "not_selected"
-    },
-    {
-      "ticker": "CRML",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:44:00+00:00",
-      "detected_at": "2026-12-28T15:44:11.487118+00:00",
-      "price": 3.52,
-      "trigger": 3.49,
-      "stop": 3.47,
-      "candidate_target": null,
-      "reward_risk": null,
-      "volume_shares": 72945,
-      "day_change_pct": 19.73,
-      "quote": {
-        "bid": 3.49,
-        "ask": 3.51,
-        "at": "2026-12-28T15:44:10.927681+00:00",
-        "trade_price": 3.5,
-        "trade_at": "2026-12-28T15:44:10.174159+00:00",
-        "spread": 0.02
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "CRML|30m-breakout|2026-12-28T15:44:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1379,6 +1379,5 @@
     "SPCX": "2026-12-28T16:10:11.105311+00:00"
   },
   "last_digest_attempt": "2026-12-28T16:17:11.185573+00:00",
-  "last_warning_at": null,
-  "updated_at": "2026-12-28T16:17:15.096008+00:00"
+  "last_warning_at": null
 }
