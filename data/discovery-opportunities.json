@@ -51,7 +51,8 @@
       "source": "IEX",
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "MSTR|30m-breakout|2026-12-28T16:48:00+00:00",
-      "email_status": "attempt_reserved"
+      "email_status": "smtp_accepted",
+      "smtp_accepted_at": "2026-12-28T16:48:15.115407+00:00"
     },
     {
       "ticker": "ANT",
@@ -103,7 +104,8 @@
       "source": "IEX",
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "SNDK|30m-breakout|2026-12-28T16:48:00+00:00",
-      "email_status": "attempt_reserved"
+      "email_status": "smtp_accepted",
+      "smtp_accepted_at": "2026-12-28T16:48:15.115410+00:00"
     },
     {
       "ticker": "CRML",
@@ -1379,5 +1381,6 @@
     "SXTC": "2026-12-28T16:38:10.956079+00:00"
   },
   "last_digest_attempt": "2026-12-28T16:48:12.380681+00:00",
-  "last_warning_at": null
+  "last_warning_at": null,
+  "updated_at": "2026-12-28T16:48:15.115413+00:00"
 }
