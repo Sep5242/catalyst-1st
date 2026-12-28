@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T17:03:12.593427+00:00",
+  "generated_at": "2026-12-28T17:04:11.026865+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -14,20 +14,45 @@
     "eligible_ranked": 102,
     "queried": 196,
     "snapshot_returned": 196,
-    "fresh_quotes": 141,
+    "fresh_quotes": 130,
     "complete_bars": 16,
     "missing": 180,
     "halt_list_verified": true,
     "reasons": {
       "no_pattern": 15,
-      "incomplete_30m_path": 52,
-      "missing_fresh_quote_trade": 54,
-      "missing_recent_bars": 73,
-      "stale_or_halted": 1,
+      "incomplete_30m_path": 58,
+      "missing_fresh_quote_trade": 66,
+      "missing_recent_bars": 56,
       "usable_signal": 1
     }
   },
   "signals": [
+    {
+      "ticker": "SPCX",
+      "kind": "support-reclaim",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T17:04:00+00:00",
+      "detected_at": "2026-12-28T17:04:11.026865+00:00",
+      "price": 153.84,
+      "trigger": 153.765,
+      "stop": 153.745,
+      "candidate_target": 157.11,
+      "reward_risk": 25.92,
+      "volume_shares": 3877,
+      "day_change_pct": -0.83,
+      "quote": {
+        "bid": 153.83,
+        "ask": 153.87,
+        "at": "2026-12-28T17:04:10.466408+00:00",
+        "trade_price": 153.86,
+        "trade_at": "2026-12-28T17:04:02.648389+00:00",
+        "spread": 0.04
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "SPCX|support-reclaim|2026-12-28T17:04:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "CRWV",
       "kind": "30m-breakout",
@@ -1313,32 +1338,6 @@
       "source": "IEX",
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "SNDK|30m-breakout|2026-12-28T16:35:00+00:00",
-      "email_status": "not_selected"
-    },
-    {
-      "ticker": "NVDA",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T16:35:00+00:00",
-      "detected_at": "2026-12-28T16:35:11.829114+00:00",
-      "price": 140.49,
-      "trigger": 140.435,
-      "stop": 140.31,
-      "candidate_target": 143.56,
-      "reward_risk": 9.16,
-      "volume_shares": 9999,
-      "day_change_pct": -0.96,
-      "quote": {
-        "bid": 140.62,
-        "ask": 140.63,
-        "at": "2026-12-28T16:35:11.353678+00:00",
-        "trade_price": 140.63,
-        "trade_at": "2026-12-28T16:35:09.642036+00:00",
-        "spread": 0.01
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "NVDA|30m-breakout|2026-12-28T16:35:00+00:00",
       "email_status": "not_selected"
     }
   ],
