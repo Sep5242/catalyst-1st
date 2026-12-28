@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T14:55:12.181440+00:00",
+  "generated_at": "2026-12-28T15:00:11.245205+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -8,25 +8,77 @@
     "roster_source": "NASDAQ Trader explicit common/ordinary names",
     "broad_queried": 5121,
     "broad_returned": 5118,
-    "broad_observed_at": "2026-12-28T14:54:10.000094+00:00",
-    "ranked_candidates": 186,
+    "broad_observed_at": "2026-12-28T14:59:10.000113+00:00",
+    "ranked_candidates": 184,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 108,
-    "queried": 196,
-    "snapshot_returned": 196,
-    "fresh_quotes": 122,
-    "complete_bars": 31,
-    "missing": 165,
+    "eligible_ranked": 103,
+    "queried": 190,
+    "snapshot_returned": 190,
+    "fresh_quotes": 125,
+    "complete_bars": 27,
+    "missing": 163,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 31,
+      "no_pattern": 25,
+      "missing_recent_bars": 46,
+      "missing_fresh_quote_trade": 65,
       "incomplete_opening_path": 52,
-      "missing_fresh_quote_trade": 73,
-      "missing_recent_bars": 39,
-      "stale_or_halted": 1
+      "usable_signal": 2
     }
   },
   "signals": [
+    {
+      "ticker": "SPPL",
+      "kind": "opening-1m",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T15:00:00+00:00",
+      "detected_at": "2026-12-28T15:00:11.245205+00:00",
+      "price": 3.05,
+      "trigger": 3.03,
+      "stop": 2.84,
+      "candidate_target": null,
+      "reward_risk": null,
+      "volume_shares": 1924,
+      "day_change_pct": 44.55,
+      "quote": {
+        "bid": 3.05,
+        "ask": 3.07,
+        "at": "2026-12-28T15:00:10.655587+00:00",
+        "trade_price": 3.06,
+        "trade_at": "2026-12-28T15:00:08.625113+00:00",
+        "spread": 0.02
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "SPPL|opening-1m|2026-12-28T15:00:00+00:00",
+      "email_status": "attempt_reserved"
+    },
+    {
+      "ticker": "UUUU",
+      "kind": "opening-1m",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T15:00:00+00:00",
+      "detected_at": "2026-12-28T15:00:11.245205+00:00",
+      "price": 7.29,
+      "trigger": 7.275,
+      "stop": 7.125,
+      "candidate_target": null,
+      "reward_risk": null,
+      "volume_shares": 4142,
+      "day_change_pct": 7.52,
+      "quote": {
+        "bid": 7.28,
+        "ask": 7.29,
+        "at": "2026-12-28T15:00:10.115725+00:00",
+        "trade_price": 7.28,
+        "trade_at": "2026-12-28T15:00:08.028461+00:00",
+        "spread": 0.01
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "UUUU|opening-1m|2026-12-28T15:00:00+00:00",
+      "email_status": "attempt_reserved"
+    },
     {
       "ticker": "COOT",
       "kind": "opening-5m",
@@ -1283,58 +1335,6 @@
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "WOOF|opening-1m|2026-12-28T14:32:00+00:00",
       "email_status": "not_selected"
-    },
-    {
-      "ticker": "ALT",
-      "kind": "opening-1m",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T14:32:00+00:00",
-      "detected_at": "2026-12-28T14:32:13.190333+00:00",
-      "price": 1.41,
-      "trigger": 1.4,
-      "stop": 1.39,
-      "candidate_target": 1.47,
-      "reward_risk": 1.67,
-      "volume_shares": 604,
-      "day_change_pct": 0.0,
-      "quote": {
-        "bid": 1.41,
-        "ask": 1.42,
-        "at": "2026-12-28T14:32:12.402803+00:00",
-        "trade_price": 1.41,
-        "trade_at": "2026-12-28T14:31:15.392196+00:00",
-        "spread": 0.01
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "ALT|opening-1m|2026-12-28T14:32:00+00:00",
-      "email_status": "not_selected"
-    },
-    {
-      "ticker": "AEO",
-      "kind": "opening-1m",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T14:32:00+00:00",
-      "detected_at": "2026-12-28T14:32:13.190333+00:00",
-      "price": 19.31,
-      "trigger": 19.18,
-      "stop": 19.18,
-      "candidate_target": 19.445,
-      "reward_risk": 0.2,
-      "volume_shares": 510,
-      "day_change_pct": 1.26,
-      "quote": {
-        "bid": 19.05,
-        "ask": 19.4,
-        "at": "2026-12-28T14:32:12.896029+00:00",
-        "trade_price": 19.31,
-        "trade_at": "2026-12-28T14:31:58.905856+00:00",
-        "spread": 0.35
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "AEO|opening-1m|2026-12-28T14:32:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1346,8 +1346,10 @@
     "RCAT": "2026-12-28T14:40:10.911866+00:00",
     "EOSE": "2026-12-28T14:45:11.679540+00:00",
     "COOT": "2026-12-28T14:49:12.867723+00:00",
-    "U": "2026-12-28T14:49:12.867723+00:00"
+    "U": "2026-12-28T14:49:12.867723+00:00",
+    "SPPL": "2026-12-28T15:00:11.245205+00:00",
+    "UUUU": "2026-12-28T15:00:11.245205+00:00"
   },
-  "last_digest_attempt": "2026-12-28T14:49:12.867723+00:00",
+  "last_digest_attempt": "2026-12-28T15:00:11.245205+00:00",
   "last_warning_at": null
 }
