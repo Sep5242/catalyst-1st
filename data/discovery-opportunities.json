@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T17:21:11.311837+00:00",
+  "generated_at": "2026-12-28T17:22:11.372726+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -14,20 +14,46 @@
     "eligible_ranked": 102,
     "queried": 190,
     "snapshot_returned": 190,
-    "fresh_quotes": 101,
+    "fresh_quotes": 99,
     "complete_bars": 12,
     "missing": 178,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 10,
-      "incomplete_30m_path": 39,
-      "missing_fresh_quote_trade": 88,
-      "missing_recent_bars": 50,
+      "no_pattern": 11,
+      "incomplete_30m_path": 41,
+      "missing_fresh_quote_trade": 90,
+      "missing_recent_bars": 46,
       "stale_or_halted": 1,
-      "usable_signal": 2
+      "usable_signal": 1
     }
   },
   "signals": [
+    {
+      "ticker": "CRML",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T17:22:00+00:00",
+      "detected_at": "2026-12-28T17:22:11.372726+00:00",
+      "price": 3.71,
+      "trigger": 3.66,
+      "stop": 3.645,
+      "candidate_target": null,
+      "reward_risk": null,
+      "volume_shares": 4634,
+      "day_change_pct": 26.19,
+      "quote": {
+        "bid": 3.7,
+        "ask": 3.71,
+        "at": "2026-12-28T17:22:10.237765+00:00",
+        "trade_price": 3.71,
+        "trade_at": "2026-12-28T17:22:09.566158+00:00",
+        "spread": 0.01
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "CRML|30m-breakout|2026-12-28T17:22:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "USAR",
       "kind": "30m-breakout",
@@ -1312,32 +1338,6 @@
       "event_key": "MSTR|30m-breakout|2026-12-28T16:48:00+00:00",
       "email_status": "smtp_accepted",
       "smtp_accepted_at": "2026-12-28T16:48:15.115407+00:00"
-    },
-    {
-      "ticker": "ANT",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T16:48:00+00:00",
-      "detected_at": "2026-12-28T16:48:12.380681+00:00",
-      "price": 155.89,
-      "trigger": 155.855,
-      "stop": 155.64,
-      "candidate_target": 161.855,
-      "reward_risk": 10.1,
-      "volume_shares": 6598,
-      "day_change_pct": -0.79,
-      "quote": {
-        "bid": 155.41,
-        "ask": 156.2,
-        "at": "2026-12-28T16:47:52.432151+00:00",
-        "trade_price": 155.925,
-        "trade_at": "2026-12-28T16:48:04.211786+00:00",
-        "spread": 0.79
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "ANT|30m-breakout|2026-12-28T16:48:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1381,6 +1381,5 @@
     "IONQ": "2026-12-28T17:16:11.550169+00:00"
   },
   "last_digest_attempt": "2026-12-28T17:21:11.311837+00:00",
-  "last_warning_at": null,
-  "updated_at": "2026-12-28T17:21:14.097124+00:00"
+  "last_warning_at": null
 }
