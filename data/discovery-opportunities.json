@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T15:00:11.245205+00:00",
+  "generated_at": "2026-12-28T15:01:11.487423+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -9,24 +9,50 @@
     "broad_queried": 5121,
     "broad_returned": 5118,
     "broad_observed_at": "2026-12-28T14:59:10.000113+00:00",
-    "ranked_candidates": 184,
+    "ranked_candidates": 186,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 103,
-    "queried": 190,
-    "snapshot_returned": 190,
-    "fresh_quotes": 125,
+    "eligible_ranked": 105,
+    "queried": 191,
+    "snapshot_returned": 191,
+    "fresh_quotes": 121,
     "complete_bars": 27,
-    "missing": 163,
+    "missing": 164,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 25,
-      "missing_recent_bars": 46,
-      "missing_fresh_quote_trade": 65,
-      "incomplete_opening_path": 52,
-      "usable_signal": 2
+      "no_pattern": 26,
+      "missing_recent_bars": 37,
+      "missing_fresh_quote_trade": 70,
+      "incomplete_30m_path": 57,
+      "usable_signal": 1
     }
   },
   "signals": [
+    {
+      "ticker": "ORCL",
+      "kind": "support-reclaim",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T15:01:00+00:00",
+      "detected_at": "2026-12-28T15:01:11.487423+00:00",
+      "price": 116.18,
+      "trigger": 116.165,
+      "stop": 115.99,
+      "candidate_target": 120.81,
+      "reward_risk": 1.41,
+      "volume_shares": 2282,
+      "day_change_pct": -3.17,
+      "quote": {
+        "bid": 116.19,
+        "ask": 117.99,
+        "at": "2026-12-28T15:01:09.994378+00:00",
+        "trade_price": 116.22,
+        "trade_at": "2026-12-28T15:01:09.995241+00:00",
+        "spread": 1.8
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "ORCL|support-reclaim|2026-12-28T15:01:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "SPPL",
       "kind": "opening-1m",
@@ -1311,32 +1337,6 @@
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "OPEN|opening-1m|2026-12-28T14:32:00+00:00",
       "email_status": "not_selected"
-    },
-    {
-      "ticker": "WOOF",
-      "kind": "opening-1m",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T14:32:00+00:00",
-      "detected_at": "2026-12-28T14:32:13.190333+00:00",
-      "price": 1.38,
-      "trigger": 1.365,
-      "stop": 1.35,
-      "candidate_target": null,
-      "reward_risk": null,
-      "volume_shares": 6164,
-      "day_change_pct": 0.73,
-      "quote": {
-        "bid": 1.38,
-        "ask": 1.39,
-        "at": "2026-12-28T14:31:45.653053+00:00",
-        "trade_price": 1.38,
-        "trade_at": "2026-12-28T14:31:19.612002+00:00",
-        "spread": 0.01
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "WOOF|opening-1m|2026-12-28T14:32:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1353,6 +1353,5 @@
     "UUUU": "2026-12-28T15:00:11.245205+00:00"
   },
   "last_digest_attempt": "2026-12-28T15:00:11.245205+00:00",
-  "last_warning_at": null,
-  "updated_at": "2026-12-28T15:00:13.995604+00:00"
+  "last_warning_at": null
 }
