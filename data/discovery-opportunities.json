@@ -51,7 +51,8 @@
       "source": "IEX",
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "ASTS|30m-breakout|2026-12-28T16:44:00+00:00",
-      "email_status": "attempt_reserved"
+      "email_status": "smtp_accepted",
+      "smtp_accepted_at": "2026-12-28T16:44:16.028541+00:00"
     },
     {
       "ticker": "ANT",
@@ -77,7 +78,8 @@
       "source": "IEX",
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "ANT|30m-breakout|2026-12-28T16:44:00+00:00",
-      "email_status": "attempt_reserved"
+      "email_status": "smtp_accepted",
+      "smtp_accepted_at": "2026-12-28T16:44:16.028543+00:00"
     },
     {
       "ticker": "SPCX",
@@ -1380,5 +1382,6 @@
     "SXTC": "2026-12-28T16:38:10.956079+00:00"
   },
   "last_digest_attempt": "2026-12-28T16:44:11.406944+00:00",
-  "last_warning_at": null
+  "last_warning_at": null,
+  "updated_at": "2026-12-28T16:44:16.028546+00:00"
 }
