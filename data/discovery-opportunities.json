@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T16:10:11.105311+00:00",
+  "generated_at": "2026-12-28T16:11:11.019796+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -11,22 +11,74 @@
     "broad_observed_at": "2026-12-28T16:08:10.000103+00:00",
     "ranked_candidates": 188,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 100,
-    "queried": 197,
-    "snapshot_returned": 197,
-    "fresh_quotes": 115,
+    "eligible_ranked": 101,
+    "queried": 198,
+    "snapshot_returned": 198,
+    "fresh_quotes": 114,
     "complete_bars": 19,
-    "missing": 178,
+    "missing": 179,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 15,
-      "incomplete_30m_path": 48,
-      "missing_fresh_quote_trade": 82,
-      "usable_signal": 4,
-      "missing_recent_bars": 48
+      "no_pattern": 17,
+      "missing_fresh_quote_trade": 84,
+      "incomplete_30m_path": 51,
+      "missing_recent_bars": 44,
+      "usable_signal": 2
     }
   },
   "signals": [
+    {
+      "ticker": "SNDK",
+      "kind": "support-reclaim",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T16:11:00+00:00",
+      "detected_at": "2026-12-28T16:11:11.019796+00:00",
+      "price": 85.72,
+      "trigger": 85.62,
+      "stop": 85.575,
+      "candidate_target": 91.51,
+      "reward_risk": 90.31,
+      "volume_shares": 5404,
+      "day_change_pct": -1.97,
+      "quote": {
+        "bid": 85.63,
+        "ask": 85.64,
+        "at": "2026-12-28T16:11:10.370377+00:00",
+        "trade_price": 85.635,
+        "trade_at": "2026-12-28T16:11:07.819761+00:00",
+        "spread": 0.01
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "SNDK|support-reclaim|2026-12-28T16:11:00+00:00",
+      "email_status": "not_selected"
+    },
+    {
+      "ticker": "XOM",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T16:11:00+00:00",
+      "detected_at": "2026-12-28T16:11:11.019796+00:00",
+      "price": 161.12,
+      "trigger": 160.98,
+      "stop": 160.94,
+      "candidate_target": null,
+      "reward_risk": null,
+      "volume_shares": 2199,
+      "day_change_pct": 0.6,
+      "quote": {
+        "bid": 161.13,
+        "ask": 161.15,
+        "at": "2026-12-28T16:11:10.623562+00:00",
+        "trade_price": 161.12,
+        "trade_at": "2026-12-28T16:10:58.523352+00:00",
+        "spread": 0.02
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "XOM|30m-breakout|2026-12-28T16:11:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "CRML",
       "kind": "30m-breakout",
@@ -1287,58 +1339,6 @@
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "CRML|30m-breakout|2026-12-28T15:37:00+00:00",
       "email_status": "not_selected"
-    },
-    {
-      "ticker": "HPE",
-      "kind": "support-reclaim",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:37:00+00:00",
-      "detected_at": "2026-12-28T15:37:11.675851+00:00",
-      "price": 49.865,
-      "trigger": 49.835,
-      "stop": 49.81,
-      "candidate_target": 51.34,
-      "reward_risk": 24.5,
-      "volume_shares": 1437,
-      "day_change_pct": -2.14,
-      "quote": {
-        "bid": 49.85,
-        "ask": 49.87,
-        "at": "2026-12-28T15:37:11.174020+00:00",
-        "trade_price": 49.89,
-        "trade_at": "2026-12-28T15:37:06.526592+00:00",
-        "spread": 0.02
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "HPE|support-reclaim|2026-12-28T15:37:00+00:00",
-      "email_status": "not_selected"
-    },
-    {
-      "ticker": "NFLX",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:37:00+00:00",
-      "detected_at": "2026-12-28T15:37:11.675851+00:00",
-      "price": 64.865,
-      "trigger": 64.85,
-      "stop": 64.775,
-      "candidate_target": 65.745,
-      "reward_risk": 9.21,
-      "volume_shares": 7503,
-      "day_change_pct": -1.12,
-      "quote": {
-        "bid": 64.85,
-        "ask": 64.87,
-        "at": "2026-12-28T15:37:11.204729+00:00",
-        "trade_price": 64.83,
-        "trade_at": "2026-12-28T15:37:03.606949+00:00",
-        "spread": 0.02
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "NFLX|30m-breakout|2026-12-28T15:37:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1377,6 +1377,5 @@
     "SPCX": "2026-12-28T16:10:11.105311+00:00"
   },
   "last_digest_attempt": "2026-12-28T16:10:11.105311+00:00",
-  "last_warning_at": null,
-  "updated_at": "2026-12-28T16:10:13.927573+00:00"
+  "last_warning_at": null
 }
