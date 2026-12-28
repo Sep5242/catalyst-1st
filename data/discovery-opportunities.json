@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T16:06:11.603811+00:00",
+  "generated_at": "2026-12-28T16:07:11.197589+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -11,22 +11,74 @@
     "broad_observed_at": "2026-12-28T16:03:10.000091+00:00",
     "ranked_candidates": 188,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 104,
-    "queried": 199,
-    "snapshot_returned": 199,
-    "fresh_quotes": 116,
+    "eligible_ranked": 102,
+    "queried": 197,
+    "snapshot_returned": 197,
+    "fresh_quotes": 115,
     "complete_bars": 19,
-    "missing": 180,
+    "missing": 178,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 16,
-      "incomplete_30m_path": 48,
-      "missing_fresh_quote_trade": 83,
-      "missing_recent_bars": 49,
-      "usable_signal": 3
+      "no_pattern": 17,
+      "incomplete_30m_path": 37,
+      "missing_fresh_quote_trade": 82,
+      "missing_recent_bars": 59,
+      "usable_signal": 2
     }
   },
   "signals": [
+    {
+      "ticker": "ASST",
+      "kind": "support-reclaim",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T16:07:00+00:00",
+      "detected_at": "2026-12-28T16:07:11.197589+00:00",
+      "price": 12.13,
+      "trigger": 12.1,
+      "stop": 12.095,
+      "candidate_target": 12.56,
+      "reward_risk": 12.29,
+      "volume_shares": 1226,
+      "day_change_pct": 0.0,
+      "quote": {
+        "bid": 12.11,
+        "ask": 12.13,
+        "at": "2026-12-28T16:07:10.800320+00:00",
+        "trade_price": 12.13,
+        "trade_at": "2026-12-28T16:06:44.072386+00:00",
+        "spread": 0.02
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "ASST|support-reclaim|2026-12-28T16:07:00+00:00",
+      "email_status": "not_selected"
+    },
+    {
+      "ticker": "XOM",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T16:07:00+00:00",
+      "detected_at": "2026-12-28T16:07:11.197589+00:00",
+      "price": 160.82,
+      "trigger": 160.8,
+      "stop": 160.58,
+      "candidate_target": null,
+      "reward_risk": null,
+      "volume_shares": 3402,
+      "day_change_pct": 0.41,
+      "quote": {
+        "bid": 160.83,
+        "ask": 160.86,
+        "at": "2026-12-28T16:07:10.289977+00:00",
+        "trade_price": 160.82,
+        "trade_at": "2026-12-28T16:06:56.837366+00:00",
+        "spread": 0.03
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "XOM|30m-breakout|2026-12-28T16:07:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "CRML",
       "kind": "30m-breakout",
@@ -1156,85 +1208,6 @@
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "ASTS|support-reclaim|2026-12-28T15:33:00+00:00",
       "email_status": "not_selected"
-    },
-    {
-      "ticker": "MSTR",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:32:00+00:00",
-      "detected_at": "2026-12-28T15:32:11.005739+00:00",
-      "price": 64.16,
-      "trigger": 63.99,
-      "stop": 63.84,
-      "candidate_target": 66.32,
-      "reward_risk": 0.15,
-      "volume_shares": 3925,
-      "day_change_pct": -2.48,
-      "quote": {
-        "bid": 62.51,
-        "ask": 66,
-        "at": "2026-12-28T15:32:08.187827+00:00",
-        "trade_price": 64.11,
-        "trade_at": "2026-12-28T15:32:05.893856+00:00",
-        "spread": 3.49
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "MSTR|30m-breakout|2026-12-28T15:32:00+00:00",
-      "email_status": "not_selected"
-    },
-    {
-      "ticker": "ASST",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:32:00+00:00",
-      "detected_at": "2026-12-28T15:32:11.005739+00:00",
-      "price": 12.305,
-      "trigger": 12.295,
-      "stop": 12.25,
-      "candidate_target": 12.56,
-      "reward_risk": 6.75,
-      "volume_shares": 2017,
-      "day_change_pct": 1.44,
-      "quote": {
-        "bid": 12.28,
-        "ask": 12.29,
-        "at": "2026-12-28T15:32:10.317964+00:00",
-        "trade_price": 12.3,
-        "trade_at": "2026-12-28T15:32:03.842015+00:00",
-        "spread": 0.01
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "ASST|30m-breakout|2026-12-28T15:32:00+00:00",
-      "email_status": "smtp_accepted",
-      "smtp_accepted_at": "2026-12-28T15:32:14.323662+00:00"
-    },
-    {
-      "ticker": "CCL",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:32:00+00:00",
-      "detected_at": "2026-12-28T15:32:11.005739+00:00",
-      "price": 29.915,
-      "trigger": 29.9,
-      "stop": 29.88,
-      "candidate_target": 30.8,
-      "reward_risk": 22.0,
-      "volume_shares": 1610,
-      "day_change_pct": -1.95,
-      "quote": {
-        "bid": 29.91,
-        "ask": 29.92,
-        "at": "2026-12-28T15:32:10.015554+00:00",
-        "trade_price": 29.925,
-        "trade_at": "2026-12-28T15:32:08.089321+00:00",
-        "spread": 0.01
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "CCL|30m-breakout|2026-12-28T15:32:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1271,6 +1244,5 @@
     "XOM": "2026-12-28T16:06:11.603811+00:00"
   },
   "last_digest_attempt": "2026-12-28T16:06:11.603811+00:00",
-  "last_warning_at": null,
-  "updated_at": "2026-12-28T16:06:14.368954+00:00"
+  "last_warning_at": null
 }
