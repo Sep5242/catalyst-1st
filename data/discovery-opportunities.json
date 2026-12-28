@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T16:14:12.196240+00:00",
+  "generated_at": "2026-12-28T16:15:11.054988+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -14,20 +14,46 @@
     "eligible_ranked": 103,
     "queried": 196,
     "snapshot_returned": 196,
-    "fresh_quotes": 143,
+    "fresh_quotes": 128,
     "complete_bars": 18,
     "missing": 178,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 16,
-      "incomplete_30m_path": 55,
-      "missing_fresh_quote_trade": 52,
-      "missing_recent_bars": 70,
-      "usable_signal": 2,
-      "stale_or_halted": 1
+      "no_pattern": 17,
+      "incomplete_30m_path": 48,
+      "missing_fresh_quote_trade": 67,
+      "missing_recent_bars": 62,
+      "stale_or_halted": 1,
+      "usable_signal": 1
     }
   },
   "signals": [
+    {
+      "ticker": "XOM",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T16:15:00+00:00",
+      "detected_at": "2026-12-28T16:15:11.054988+00:00",
+      "price": 161.37,
+      "trigger": 161.32,
+      "stop": 161.3,
+      "candidate_target": null,
+      "reward_risk": null,
+      "volume_shares": 4061,
+      "day_change_pct": 0.76,
+      "quote": {
+        "bid": 161.43,
+        "ask": 161.45,
+        "at": "2026-12-28T16:15:10.593873+00:00",
+        "trade_price": 161.41,
+        "trade_at": "2026-12-28T16:15:04.697678+00:00",
+        "spread": 0.02
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "XOM|30m-breakout|2026-12-28T16:15:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "ASTS",
       "kind": "support-reclaim",
@@ -1314,32 +1340,6 @@
       "source": "IEX",
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "CRWV|support-reclaim|2026-12-28T15:41:00+00:00",
-      "email_status": "not_selected"
-    },
-    {
-      "ticker": "SPCX",
-      "kind": "support-reclaim",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:41:00+00:00",
-      "detected_at": "2026-12-28T15:41:11.208788+00:00",
-      "price": 153.02,
-      "trigger": 152.95,
-      "stop": 152.91,
-      "candidate_target": 157.11,
-      "reward_risk": 51.5,
-      "volume_shares": 1858,
-      "day_change_pct": -1.36,
-      "quote": {
-        "bid": 152.66,
-        "ask": 152.99,
-        "at": "2026-12-28T15:41:10.515099+00:00",
-        "trade_price": 152.99,
-        "trade_at": "2026-12-28T15:41:08.245434+00:00",
-        "spread": 0.33
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "SPCX|support-reclaim|2026-12-28T15:41:00+00:00",
       "email_status": "not_selected"
     }
   ],
