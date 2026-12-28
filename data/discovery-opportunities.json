@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T15:41:11.208788+00:00",
+  "generated_at": "2026-12-28T15:43:11.434305+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -11,22 +11,48 @@
     "broad_observed_at": "2026-12-28T15:40:10.000110+00:00",
     "ranked_candidates": 186,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 108,
-    "queried": 194,
-    "snapshot_returned": 194,
-    "fresh_quotes": 126,
-    "complete_bars": 23,
-    "missing": 171,
+    "eligible_ranked": 105,
+    "queried": 191,
+    "snapshot_returned": 191,
+    "fresh_quotes": 114,
+    "complete_bars": 22,
+    "missing": 169,
     "halt_list_verified": true,
     "reasons": {
       "no_pattern": 21,
-      "incomplete_30m_path": 51,
-      "missing_fresh_quote_trade": 68,
-      "missing_recent_bars": 52,
-      "usable_signal": 2
+      "incomplete_30m_path": 49,
+      "missing_fresh_quote_trade": 77,
+      "usable_signal": 1,
+      "missing_recent_bars": 43
     }
   },
   "signals": [
+    {
+      "ticker": "INTC",
+      "kind": "support-reclaim",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T15:43:00+00:00",
+      "detected_at": "2026-12-28T15:43:11.434305+00:00",
+      "price": 56.895,
+      "trigger": 56.82,
+      "stop": 56.81,
+      "candidate_target": 58.165,
+      "reward_risk": 12.55,
+      "volume_shares": 4183,
+      "day_change_pct": -0.32,
+      "quote": {
+        "bid": 56.9,
+        "ask": 56.91,
+        "at": "2026-12-28T15:43:11.023139+00:00",
+        "trade_price": 56.915,
+        "trade_at": "2026-12-28T15:43:03.635519+00:00",
+        "spread": 0.01
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "INTC|support-reclaim|2026-12-28T15:43:00+00:00",
+      "email_status": "attempt_reserved"
+    },
     {
       "ticker": "CRWV",
       "kind": "support-reclaim",
@@ -1311,32 +1337,6 @@
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "SOFI|30m-breakout|2026-12-28T15:14:00+00:00",
       "email_status": "not_selected"
-    },
-    {
-      "ticker": "APLD",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:14:00+00:00",
-      "detected_at": "2026-12-28T15:14:11.097944+00:00",
-      "price": 11.68,
-      "trigger": 11.66,
-      "stop": 11.65,
-      "candidate_target": 11.855,
-      "reward_risk": 4.13,
-      "volume_shares": 2583,
-      "day_change_pct": -0.6,
-      "quote": {
-        "bid": 11.68,
-        "ask": 11.69,
-        "at": "2026-12-28T15:14:10.710222+00:00",
-        "trade_price": 11.69,
-        "trade_at": "2026-12-28T15:14:09.730644+00:00",
-        "spread": 0.01
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "APLD|30m-breakout|2026-12-28T15:14:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1358,7 +1358,7 @@
     "SMCI": "2026-12-28T15:07:11.796878+00:00",
     "EHGO": "2026-12-28T15:11:13.404556+00:00",
     "WULF": "2026-12-28T15:11:13.404556+00:00",
-    "INTC": "2026-12-28T15:11:13.404556+00:00",
+    "INTC": "2026-12-28T15:43:11.434305+00:00",
     "APLD": "2026-12-28T15:15:11.181083+00:00",
     "CIFR": "2026-12-28T15:15:11.181083+00:00",
     "B": "2026-12-28T15:18:11.807041+00:00",
@@ -1370,6 +1370,6 @@
     "CRML": "2026-12-28T15:38:11.274692+00:00",
     "NFLX": "2026-12-28T15:38:11.274692+00:00"
   },
-  "last_digest_attempt": "2026-12-28T15:38:11.274692+00:00",
+  "last_digest_attempt": "2026-12-28T15:43:11.434305+00:00",
   "last_warning_at": null
 }
