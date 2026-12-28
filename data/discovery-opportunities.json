@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T14:41:11.061562+00:00",
+  "generated_at": "2026-12-28T14:45:11.679540+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -8,26 +8,51 @@
     "roster_source": "NASDAQ Trader explicit common/ordinary names",
     "broad_queried": 5121,
     "broad_returned": 5118,
-    "broad_observed_at": "2026-12-28T14:37:10.000134+00:00",
-    "ranked_candidates": 183,
+    "broad_observed_at": "2026-12-28T14:43:10.000095+00:00",
+    "ranked_candidates": 185,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 103,
-    "queried": 192,
-    "snapshot_returned": 192,
-    "fresh_quotes": 113,
-    "complete_bars": 42,
-    "missing": 150,
+    "eligible_ranked": 107,
+    "queried": 195,
+    "snapshot_returned": 195,
+    "fresh_quotes": 110,
+    "complete_bars": 33,
+    "missing": 162,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 39,
-      "missing_recent_bars": 34,
-      "missing_fresh_quote_trade": 79,
-      "stale_or_halted": 1,
-      "incomplete_opening_path": 36,
-      "usable_signal": 3
+      "no_pattern": 32,
+      "missing_fresh_quote_trade": 85,
+      "incomplete_opening_path": 42,
+      "missing_recent_bars": 35,
+      "usable_signal": 1
     }
   },
   "signals": [
+    {
+      "ticker": "EOSE",
+      "kind": "opening-1m",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T14:45:00+00:00",
+      "detected_at": "2026-12-28T14:45:11.679540+00:00",
+      "price": 1.77,
+      "trigger": 1.76,
+      "stop": 1.665,
+      "candidate_target": null,
+      "reward_risk": null,
+      "volume_shares": 377,
+      "day_change_pct": 1.14,
+      "quote": {
+        "bid": 1.76,
+        "ask": 1.77,
+        "at": "2026-12-28T14:45:11.166779+00:00",
+        "trade_price": 1.77,
+        "trade_at": "2026-12-28T14:44:09.327026+00:00",
+        "spread": 0.01
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "EOSE|opening-1m|2026-12-28T14:45:00+00:00",
+      "email_status": "attempt_reserved"
+    },
     {
       "ticker": "APLD",
       "kind": "opening-5m",
@@ -1307,32 +1332,6 @@
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "AMC|opening-1m|2026-12-28T14:32:00+00:00",
       "email_status": "not_selected"
-    },
-    {
-      "ticker": "ELMT",
-      "kind": "opening-1m",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T14:32:00+00:00",
-      "detected_at": "2026-12-28T14:32:13.190333+00:00",
-      "price": 23.28,
-      "trigger": 23.2,
-      "stop": 22.81,
-      "candidate_target": null,
-      "reward_risk": null,
-      "volume_shares": 1019,
-      "day_change_pct": 1.53,
-      "quote": {
-        "bid": 19.89,
-        "ask": 26.95,
-        "at": "2026-12-28T14:30:53.762971+00:00",
-        "trade_price": 23.28,
-        "trade_at": "2026-12-28T14:31:32.090803+00:00",
-        "spread": 7.06
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "ELMT|opening-1m|2026-12-28T14:32:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1341,8 +1340,9 @@
     "FOFO": "2026-12-28T14:32:13.190333+00:00",
     "CRWV": "2026-12-28T14:36:11.451583+00:00",
     "KSS": "2026-12-28T14:36:11.451583+00:00",
-    "RCAT": "2026-12-28T14:40:10.911866+00:00"
+    "RCAT": "2026-12-28T14:40:10.911866+00:00",
+    "EOSE": "2026-12-28T14:45:11.679540+00:00"
   },
-  "last_digest_attempt": "2026-12-28T14:40:10.911866+00:00",
+  "last_digest_attempt": "2026-12-28T14:45:11.679540+00:00",
   "last_warning_at": null
 }
