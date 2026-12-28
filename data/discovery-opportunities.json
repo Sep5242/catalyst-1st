@@ -52,7 +52,8 @@
       "source": "IEX",
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "WULF|30m-breakout|2026-12-28T17:02:00+00:00",
-      "email_status": "attempt_reserved"
+      "email_status": "smtp_accepted",
+      "smtp_accepted_at": "2026-12-28T17:02:14.249019+00:00"
     },
     {
       "ticker": "F",
@@ -78,7 +79,8 @@
       "source": "IEX",
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "F|30m-breakout|2026-12-28T17:02:00+00:00",
-      "email_status": "attempt_reserved"
+      "email_status": "smtp_accepted",
+      "smtp_accepted_at": "2026-12-28T17:02:14.249021+00:00"
     },
     {
       "ticker": "MSTR",
@@ -1380,5 +1382,6 @@
     "F": "2026-12-28T17:02:11.533819+00:00"
   },
   "last_digest_attempt": "2026-12-28T17:02:11.533819+00:00",
-  "last_warning_at": null
+  "last_warning_at": null,
+  "updated_at": "2026-12-28T17:02:14.249024+00:00"
 }
