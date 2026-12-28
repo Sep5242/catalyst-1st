@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T16:38:10.956079+00:00",
+  "generated_at": "2026-12-28T16:39:10.954122+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -11,23 +11,48 @@
     "broad_observed_at": "2026-12-28T16:36:10.000143+00:00",
     "ranked_candidates": 187,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 100,
-    "queried": 192,
-    "snapshot_returned": 192,
-    "fresh_quotes": 103,
+    "eligible_ranked": 102,
+    "queried": 194,
+    "snapshot_returned": 194,
+    "fresh_quotes": 106,
     "complete_bars": 14,
-    "missing": 178,
+    "missing": 180,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 11,
-      "usable_signal": 3,
+      "no_pattern": 13,
       "missing_fresh_quote_trade": 88,
-      "missing_recent_bars": 38,
-      "incomplete_30m_path": 51,
-      "stale_or_halted": 1
+      "missing_recent_bars": 49,
+      "incomplete_30m_path": 43,
+      "usable_signal": 1
     }
   },
   "signals": [
+    {
+      "ticker": "CRWV",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T16:39:00+00:00",
+      "detected_at": "2026-12-28T16:39:10.954122+00:00",
+      "price": 55.96,
+      "trigger": 55.89,
+      "stop": 55.735,
+      "candidate_target": 58.065,
+      "reward_risk": 0.93,
+      "volume_shares": 1770,
+      "day_change_pct": -1.96,
+      "quote": {
+        "bid": 55.89,
+        "ask": 56.94,
+        "at": "2026-12-28T16:39:10.283707+00:00",
+        "trade_price": 55.975,
+        "trade_at": "2026-12-28T16:39:03.935872+00:00",
+        "spread": 1.05
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "CRWV|30m-breakout|2026-12-28T16:39:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "SXTC",
       "kind": "30m-breakout",
@@ -1315,32 +1340,6 @@
       "event_key": "SPCX|30m-breakout|2026-12-28T16:10:00+00:00",
       "email_status": "smtp_accepted",
       "smtp_accepted_at": "2026-12-28T16:10:13.927569+00:00"
-    },
-    {
-      "ticker": "MP",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T16:09:00+00:00",
-      "detected_at": "2026-12-28T16:09:11.115820+00:00",
-      "price": 42.42,
-      "trigger": 42.28,
-      "stop": 42.03,
-      "candidate_target": null,
-      "reward_risk": null,
-      "volume_shares": 2541,
-      "day_change_pct": 1.98,
-      "quote": {
-        "bid": 42.44,
-        "ask": 42.46,
-        "at": "2026-12-28T16:09:10.482728+00:00",
-        "trade_price": 42.44,
-        "trade_at": "2026-12-28T16:09:07.135150+00:00",
-        "spread": 0.02
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "MP|30m-breakout|2026-12-28T16:09:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1382,6 +1381,5 @@
     "SXTC": "2026-12-28T16:38:10.956079+00:00"
   },
   "last_digest_attempt": "2026-12-28T16:38:10.956079+00:00",
-  "last_warning_at": null,
-  "updated_at": "2026-12-28T16:38:13.561580+00:00"
+  "last_warning_at": null
 }
