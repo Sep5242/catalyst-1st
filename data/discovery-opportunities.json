@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T17:22:11.372726+00:00",
+  "generated_at": "2026-12-28T17:24:11.457985+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -14,20 +14,72 @@
     "eligible_ranked": 102,
     "queried": 190,
     "snapshot_returned": 190,
-    "fresh_quotes": 99,
+    "fresh_quotes": 101,
     "complete_bars": 12,
     "missing": 178,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 11,
-      "incomplete_30m_path": 41,
-      "missing_fresh_quote_trade": 90,
-      "missing_recent_bars": 46,
+      "no_pattern": 10,
+      "incomplete_30m_path": 42,
+      "missing_fresh_quote_trade": 88,
+      "missing_recent_bars": 47,
       "stale_or_halted": 1,
-      "usable_signal": 1
+      "usable_signal": 2
     }
   },
   "signals": [
+    {
+      "ticker": "USAR",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T17:24:00+00:00",
+      "detected_at": "2026-12-28T17:24:11.457985+00:00",
+      "price": 6.995,
+      "trigger": 6.93,
+      "stop": 6.88,
+      "candidate_target": null,
+      "reward_risk": null,
+      "volume_shares": 13411,
+      "day_change_pct": 14.86,
+      "quote": {
+        "bid": 6.97,
+        "ask": 6.98,
+        "at": "2026-12-28T17:24:11.065713+00:00",
+        "trade_price": 6.99,
+        "trade_at": "2026-12-28T17:24:10.206929+00:00",
+        "spread": 0.01
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "USAR|30m-breakout|2026-12-28T17:24:00+00:00",
+      "email_status": "not_selected"
+    },
+    {
+      "ticker": "CRML",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T17:24:00+00:00",
+      "detected_at": "2026-12-28T17:24:11.457985+00:00",
+      "price": 3.73,
+      "trigger": 3.715,
+      "stop": 3.7,
+      "candidate_target": null,
+      "reward_risk": null,
+      "volume_shares": 16203,
+      "day_change_pct": 26.87,
+      "quote": {
+        "bid": 3.73,
+        "ask": 3.74,
+        "at": "2026-12-28T17:24:11.029436+00:00",
+        "trade_price": 3.73,
+        "trade_at": "2026-12-28T17:23:44.232944+00:00",
+        "spread": 0.01
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "CRML|30m-breakout|2026-12-28T17:24:00+00:00",
+      "email_status": "attempt_reserved"
+    },
     {
       "ticker": "CRML",
       "kind": "30m-breakout",
@@ -1233,111 +1285,6 @@
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "NVDA|30m-breakout|2026-12-28T16:50:00+00:00",
       "email_status": "not_selected"
-    },
-    {
-      "ticker": "SNDK",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T16:49:00+00:00",
-      "detected_at": "2026-12-28T16:49:11.230010+00:00",
-      "price": 86.56,
-      "trigger": 86.45,
-      "stop": 86.27,
-      "candidate_target": 91.51,
-      "reward_risk": 15.9,
-      "volume_shares": 3216,
-      "day_change_pct": -1.01,
-      "quote": {
-        "bid": 86.57,
-        "ask": 86.58,
-        "at": "2026-12-28T16:49:10.612887+00:00",
-        "trade_price": 86.575,
-        "trade_at": "2026-12-28T16:49:08.198122+00:00",
-        "spread": 0.01
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "SNDK|30m-breakout|2026-12-28T16:49:00+00:00",
-      "email_status": "not_selected"
-    },
-    {
-      "ticker": "CRWV",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T16:49:00+00:00",
-      "detected_at": "2026-12-28T16:49:11.230010+00:00",
-      "price": 56.04,
-      "trigger": 55.975,
-      "stop": 55.92,
-      "candidate_target": 58.065,
-      "reward_risk": 1.1,
-      "volume_shares": 705,
-      "day_change_pct": -1.82,
-      "quote": {
-        "bid": 56.05,
-        "ask": 56.94,
-        "at": "2026-12-28T16:49:10.813638+00:00",
-        "trade_price": 56.08,
-        "trade_at": "2026-12-28T16:49:03.958315+00:00",
-        "spread": 0.89
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "CRWV|30m-breakout|2026-12-28T16:49:00+00:00",
-      "email_status": "not_selected"
-    },
-    {
-      "ticker": "NVDA",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T16:49:00+00:00",
-      "detected_at": "2026-12-28T16:49:11.230010+00:00",
-      "price": 140.86,
-      "trigger": 140.74,
-      "stop": 140.62,
-      "candidate_target": 143.56,
-      "reward_risk": 10.76,
-      "volume_shares": 3043,
-      "day_change_pct": -0.7,
-      "quote": {
-        "bid": 140.84,
-        "ask": 140.87,
-        "at": "2026-12-28T16:49:10.824865+00:00",
-        "trade_price": 140.86,
-        "trade_at": "2026-12-28T16:49:08.433845+00:00",
-        "spread": 0.03
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "NVDA|30m-breakout|2026-12-28T16:49:00+00:00",
-      "email_status": "not_selected"
-    },
-    {
-      "ticker": "MSTR",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T16:48:00+00:00",
-      "detected_at": "2026-12-28T16:48:12.380681+00:00",
-      "price": 62.855,
-      "trigger": 62.8,
-      "stop": 62.61,
-      "candidate_target": 66.32,
-      "reward_risk": 0.09,
-      "volume_shares": 625,
-      "day_change_pct": -4.46,
-      "quote": {
-        "bid": 62.8,
-        "ask": 66.01,
-        "at": "2026-12-28T16:48:07.001701+00:00",
-        "trade_price": 62.855,
-        "trade_at": "2026-12-28T16:47:53.922789+00:00",
-        "spread": 3.21
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "MSTR|30m-breakout|2026-12-28T16:48:00+00:00",
-      "email_status": "smtp_accepted",
-      "smtp_accepted_at": "2026-12-28T16:48:15.115407+00:00"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1368,7 +1315,7 @@
     "CCL": "2026-12-28T16:38:10.956079+00:00",
     "ASST": "2026-12-28T15:32:11.005739+00:00",
     "NCLH": "2026-12-28T16:17:11.185573+00:00",
-    "CRML": "2026-12-28T16:38:10.956079+00:00",
+    "CRML": "2026-12-28T17:24:11.457985+00:00",
     "NFLX": "2026-12-28T16:56:10.992008+00:00",
     "WMT": "2026-12-28T15:50:11.123871+00:00",
     "XOM": "2026-12-28T16:06:11.603811+00:00",
@@ -1380,6 +1327,6 @@
     "F": "2026-12-28T17:02:11.533819+00:00",
     "IONQ": "2026-12-28T17:16:11.550169+00:00"
   },
-  "last_digest_attempt": "2026-12-28T17:21:11.311837+00:00",
+  "last_digest_attempt": "2026-12-28T17:24:11.457985+00:00",
   "last_warning_at": null
 }
