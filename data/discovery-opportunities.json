@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T17:16:11.550169+00:00",
+  "generated_at": "2026-12-28T17:17:11.668407+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -14,19 +14,71 @@
     "eligible_ranked": 102,
     "queried": 202,
     "snapshot_returned": 202,
-    "fresh_quotes": 112,
+    "fresh_quotes": 111,
     "complete_bars": 12,
     "missing": 190,
     "halt_list_verified": true,
     "reasons": {
       "no_pattern": 10,
-      "missing_fresh_quote_trade": 90,
-      "incomplete_30m_path": 42,
-      "missing_recent_bars": 58,
+      "missing_fresh_quote_trade": 91,
+      "incomplete_30m_path": 48,
+      "missing_recent_bars": 51,
       "usable_signal": 2
     }
   },
   "signals": [
+    {
+      "ticker": "USAR",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T17:17:00+00:00",
+      "detected_at": "2026-12-28T17:17:11.668407+00:00",
+      "price": 6.78,
+      "trigger": 6.745,
+      "stop": 6.69,
+      "candidate_target": null,
+      "reward_risk": null,
+      "volume_shares": 6449,
+      "day_change_pct": 11.33,
+      "quote": {
+        "bid": 6.78,
+        "ask": 6.79,
+        "at": "2026-12-28T17:17:11.249688+00:00",
+        "trade_price": 6.78,
+        "trade_at": "2026-12-28T17:17:10.750845+00:00",
+        "spread": 0.01
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "USAR|30m-breakout|2026-12-28T17:17:00+00:00",
+      "email_status": "not_selected"
+    },
+    {
+      "ticker": "MP",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T17:17:00+00:00",
+      "detected_at": "2026-12-28T17:17:11.668407+00:00",
+      "price": 42.85,
+      "trigger": 42.77,
+      "stop": 42.67,
+      "candidate_target": null,
+      "reward_risk": null,
+      "volume_shares": 3182,
+      "day_change_pct": 3.02,
+      "quote": {
+        "bid": 42.84,
+        "ask": 42.86,
+        "at": "2026-12-28T17:17:09.748120+00:00",
+        "trade_price": 42.83,
+        "trade_at": "2026-12-28T17:17:06.827173+00:00",
+        "spread": 0.02
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "MP|30m-breakout|2026-12-28T17:17:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "MP",
       "kind": "30m-breakout",
@@ -1286,59 +1338,6 @@
       "event_key": "ASTS|30m-breakout|2026-12-28T16:44:00+00:00",
       "email_status": "smtp_accepted",
       "smtp_accepted_at": "2026-12-28T16:44:16.028541+00:00"
-    },
-    {
-      "ticker": "ANT",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T16:44:00+00:00",
-      "detected_at": "2026-12-28T16:44:11.406944+00:00",
-      "price": 155.855,
-      "trigger": 155.69,
-      "stop": 155.5,
-      "candidate_target": 161.855,
-      "reward_risk": 5.35,
-      "volume_shares": 2902,
-      "day_change_pct": -0.81,
-      "quote": {
-        "bid": 154.61,
-        "ask": 156.5,
-        "at": "2026-12-28T16:44:10.581956+00:00",
-        "trade_price": 155.855,
-        "trade_at": "2026-12-28T16:43:58.315797+00:00",
-        "spread": 1.89
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "ANT|30m-breakout|2026-12-28T16:44:00+00:00",
-      "email_status": "smtp_accepted",
-      "smtp_accepted_at": "2026-12-28T16:44:16.028543+00:00"
-    },
-    {
-      "ticker": "SPCX",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T16:44:00+00:00",
-      "detected_at": "2026-12-28T16:44:11.406944+00:00",
-      "price": 154.39,
-      "trigger": 154.31,
-      "stop": 154.16,
-      "candidate_target": 157.11,
-      "reward_risk": 13.75,
-      "volume_shares": 13470,
-      "day_change_pct": -0.48,
-      "quote": {
-        "bid": 154.32,
-        "ask": 154.36,
-        "at": "2026-12-28T16:44:10.164666+00:00",
-        "trade_price": 154.385,
-        "trade_at": "2026-12-28T16:44:03.013863+00:00",
-        "spread": 0.04
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "SPCX|30m-breakout|2026-12-28T16:44:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1382,6 +1381,5 @@
     "IONQ": "2026-12-28T17:16:11.550169+00:00"
   },
   "last_digest_attempt": "2026-12-28T17:16:11.550169+00:00",
-  "last_warning_at": null,
-  "updated_at": "2026-12-28T17:16:14.173436+00:00"
+  "last_warning_at": null
 }
