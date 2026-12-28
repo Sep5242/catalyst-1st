@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T15:33:11.393957+00:00",
+  "generated_at": "2026-12-28T15:35:11.027328+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -8,25 +8,51 @@
     "roster_source": "NASDAQ Trader explicit common/ordinary names",
     "broad_queried": 5121,
     "broad_returned": 5118,
-    "broad_observed_at": "2026-12-28T15:28:10.000108+00:00",
+    "broad_observed_at": "2026-12-28T15:34:10.000102+00:00",
     "ranked_candidates": 186,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 106,
-    "queried": 202,
-    "snapshot_returned": 202,
-    "fresh_quotes": 119,
-    "complete_bars": 24,
+    "eligible_ranked": 111,
+    "queried": 201,
+    "snapshot_returned": 201,
+    "fresh_quotes": 129,
+    "complete_bars": 23,
     "missing": 178,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 23,
-      "incomplete_30m_path": 55,
-      "missing_fresh_quote_trade": 83,
-      "usable_signal": 1,
-      "missing_recent_bars": 40
+      "no_pattern": 22,
+      "incomplete_30m_path": 62,
+      "missing_fresh_quote_trade": 72,
+      "missing_recent_bars": 44,
+      "usable_signal": 1
     }
   },
   "signals": [
+    {
+      "ticker": "NCLH",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T15:35:00+00:00",
+      "detected_at": "2026-12-28T15:35:11.027328+00:00",
+      "price": 17.745,
+      "trigger": 17.72,
+      "stop": 17.71,
+      "candidate_target": 18.785,
+      "reward_risk": 20.5,
+      "volume_shares": 10588,
+      "day_change_pct": -3.87,
+      "quote": {
+        "bid": 17.75,
+        "ask": 17.76,
+        "at": "2026-12-28T15:35:10.596568+00:00",
+        "trade_price": 17.755,
+        "trade_at": "2026-12-28T15:35:08.073176+00:00",
+        "spread": 0.01
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "NCLH|30m-breakout|2026-12-28T15:35:00+00:00",
+      "email_status": "attempt_reserved"
+    },
     {
       "ticker": "ASTS",
       "kind": "support-reclaim",
@@ -1308,32 +1334,6 @@
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "NVDA|30m-breakout|2026-12-28T15:13:00+00:00",
       "email_status": "not_selected"
-    },
-    {
-      "ticker": "SMCI",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:12:00+00:00",
-      "detected_at": "2026-12-28T15:12:10.919624+00:00",
-      "price": 27.025,
-      "trigger": 26.93,
-      "stop": 26.9,
-      "candidate_target": 28.3,
-      "reward_risk": 7.24,
-      "volume_shares": 10631,
-      "day_change_pct": -2.37,
-      "quote": {
-        "bid": 27.06,
-        "ask": 27.07,
-        "at": "2026-12-28T15:12:10.549217+00:00",
-        "trade_price": 27.065,
-        "trade_at": "2026-12-28T15:12:10.408864+00:00",
-        "spread": 0.01
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "SMCI|30m-breakout|2026-12-28T15:12:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1362,8 +1362,9 @@
     "ANT": "2026-12-28T15:25:11.207893+00:00",
     "MSTR": "2026-12-28T15:28:12.401238+00:00",
     "CCL": "2026-12-28T15:28:12.401238+00:00",
-    "ASST": "2026-12-28T15:32:11.005739+00:00"
+    "ASST": "2026-12-28T15:32:11.005739+00:00",
+    "NCLH": "2026-12-28T15:35:11.027328+00:00"
   },
-  "last_digest_attempt": "2026-12-28T15:32:11.005739+00:00",
+  "last_digest_attempt": "2026-12-28T15:35:11.027328+00:00",
   "last_warning_at": null
 }
