@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T14:38:10.927481+00:00",
+  "generated_at": "2026-12-28T14:40:10.911866+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -9,25 +9,51 @@
     "broad_queried": 5121,
     "broad_returned": 5118,
     "broad_observed_at": "2026-12-28T14:37:10.000134+00:00",
-    "ranked_candidates": 182,
+    "ranked_candidates": 183,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 101,
-    "queried": 191,
-    "snapshot_returned": 191,
-    "fresh_quotes": 122,
-    "complete_bars": 43,
-    "missing": 148,
+    "eligible_ranked": 100,
+    "queried": 190,
+    "snapshot_returned": 190,
+    "fresh_quotes": 108,
+    "complete_bars": 41,
+    "missing": 149,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 42,
-      "missing_recent_bars": 45,
-      "missing_fresh_quote_trade": 67,
+      "no_pattern": 40,
+      "missing_fresh_quote_trade": 80,
       "stale_or_halted": 2,
-      "incomplete_opening_path": 34,
+      "incomplete_opening_path": 31,
+      "missing_recent_bars": 36,
       "usable_signal": 1
     }
   },
   "signals": [
+    {
+      "ticker": "RCAT",
+      "kind": "opening-5m",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T14:40:00+00:00",
+      "detected_at": "2026-12-28T14:40:10.911866+00:00",
+      "price": 2.655,
+      "trigger": 2.65,
+      "stop": 2.54,
+      "candidate_target": null,
+      "reward_risk": null,
+      "volume_shares": 5643,
+      "day_change_pct": 8.81,
+      "quote": {
+        "bid": 2.63,
+        "ask": 2.64,
+        "at": "2026-12-28T14:40:08.475019+00:00",
+        "trade_price": 2.635,
+        "trade_at": "2026-12-28T14:40:08.589066+00:00",
+        "spread": 0.01
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "RCAT|opening-5m|2026-12-28T14:40:00+00:00",
+      "email_status": "attempt_reserved"
+    },
     {
       "ticker": "SNDK",
       "kind": "opening-1m",
@@ -1306,32 +1332,6 @@
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "NVDA|opening-1m|2026-12-28T14:32:00+00:00",
       "email_status": "not_selected"
-    },
-    {
-      "ticker": "WMT",
-      "kind": "opening-1m",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T14:32:00+00:00",
-      "detected_at": "2026-12-28T14:32:13.190333+00:00",
-      "price": 125.46,
-      "trigger": 125.45,
-      "stop": 124.755,
-      "candidate_target": null,
-      "reward_risk": null,
-      "volume_shares": 1811,
-      "day_change_pct": 0.62,
-      "quote": {
-        "bid": 118.65,
-        "ask": 125.54,
-        "at": "2026-12-28T14:32:12.271493+00:00",
-        "trade_price": 125.49,
-        "trade_at": "2026-12-28T14:32:02.988402+00:00",
-        "spread": 6.89
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "WMT|opening-1m|2026-12-28T14:32:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1339,8 +1339,9 @@
     "ZEO": "2026-12-28T14:32:13.190333+00:00",
     "FOFO": "2026-12-28T14:32:13.190333+00:00",
     "CRWV": "2026-12-28T14:36:11.451583+00:00",
-    "KSS": "2026-12-28T14:36:11.451583+00:00"
+    "KSS": "2026-12-28T14:36:11.451583+00:00",
+    "RCAT": "2026-12-28T14:40:10.911866+00:00"
   },
-  "last_digest_attempt": "2026-12-28T14:36:11.451583+00:00",
+  "last_digest_attempt": "2026-12-28T14:40:10.911866+00:00",
   "last_warning_at": null
 }
