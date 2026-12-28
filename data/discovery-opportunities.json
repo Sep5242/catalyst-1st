@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T17:19:12.964792+00:00",
+  "generated_at": "2026-12-28T17:20:11.322910+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -11,23 +11,49 @@
     "broad_observed_at": "2026-12-28T17:19:10.000117+00:00",
     "ranked_candidates": 188,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 103,
-    "queried": 191,
-    "snapshot_returned": 191,
-    "fresh_quotes": 138,
+    "eligible_ranked": 102,
+    "queried": 190,
+    "snapshot_returned": 190,
+    "fresh_quotes": 114,
     "complete_bars": 12,
-    "missing": 179,
+    "missing": 178,
     "halt_list_verified": true,
     "reasons": {
       "no_pattern": 11,
-      "incomplete_30m_path": 51,
-      "missing_fresh_quote_trade": 52,
-      "missing_recent_bars": 75,
+      "incomplete_30m_path": 46,
+      "missing_fresh_quote_trade": 75,
+      "missing_recent_bars": 56,
       "stale_or_halted": 1,
       "usable_signal": 1
     }
   },
   "signals": [
+    {
+      "ticker": "USAR",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T17:20:00+00:00",
+      "detected_at": "2026-12-28T17:20:11.322910+00:00",
+      "price": 6.865,
+      "trigger": 6.85,
+      "stop": 6.795,
+      "candidate_target": null,
+      "reward_risk": null,
+      "volume_shares": 10680,
+      "day_change_pct": 12.73,
+      "quote": {
+        "bid": 6.87,
+        "ask": 6.88,
+        "at": "2026-12-28T17:20:10.283888+00:00",
+        "trade_price": 6.87,
+        "trade_at": "2026-12-28T17:20:04.304863+00:00",
+        "spread": 0.01
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "USAR|30m-breakout|2026-12-28T17:20:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "USAR",
       "kind": "30m-breakout",
@@ -1286,58 +1312,6 @@
       "event_key": "SNDK|30m-breakout|2026-12-28T16:48:00+00:00",
       "email_status": "smtp_accepted",
       "smtp_accepted_at": "2026-12-28T16:48:15.115410+00:00"
-    },
-    {
-      "ticker": "CRML",
-      "kind": "support-reclaim",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T16:45:00+00:00",
-      "detected_at": "2026-12-28T16:45:11.143730+00:00",
-      "price": 3.52,
-      "trigger": 3.48,
-      "stop": 3.47,
-      "candidate_target": null,
-      "reward_risk": null,
-      "volume_shares": 5567,
-      "day_change_pct": 19.73,
-      "quote": {
-        "bid": 3.52,
-        "ask": 3.53,
-        "at": "2026-12-28T16:45:10.023374+00:00",
-        "trade_price": 3.525,
-        "trade_at": "2026-12-28T16:45:03.245975+00:00",
-        "spread": 0.01
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "CRML|support-reclaim|2026-12-28T16:45:00+00:00",
-      "email_status": "not_selected"
-    },
-    {
-      "ticker": "IREN",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T16:45:00+00:00",
-      "detected_at": "2026-12-28T16:45:11.143730+00:00",
-      "price": 13.53,
-      "trigger": 13.52,
-      "stop": 13.49,
-      "candidate_target": 13.95,
-      "reward_risk": 10.5,
-      "volume_shares": 790,
-      "day_change_pct": -1.53,
-      "quote": {
-        "bid": 13.52,
-        "ask": 13.53,
-        "at": "2026-12-28T16:45:10.625904+00:00",
-        "trade_price": 13.53,
-        "trade_at": "2026-12-28T16:44:56.566804+00:00",
-        "spread": 0.01
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "IREN|30m-breakout|2026-12-28T16:45:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
