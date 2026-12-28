@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T14:37:12.370970+00:00",
+  "generated_at": "2026-12-28T14:38:10.927481+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -9,25 +9,51 @@
     "broad_queried": 5121,
     "broad_returned": 5118,
     "broad_observed_at": "2026-12-28T14:37:10.000134+00:00",
-    "ranked_candidates": 185,
+    "ranked_candidates": 182,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 102,
-    "queried": 192,
-    "snapshot_returned": 192,
-    "fresh_quotes": 142,
-    "complete_bars": 47,
-    "missing": 145,
+    "eligible_ranked": 101,
+    "queried": 191,
+    "snapshot_returned": 191,
+    "fresh_quotes": 122,
+    "complete_bars": 43,
+    "missing": 148,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 45,
-      "missing_recent_bars": 61,
-      "missing_fresh_quote_trade": 49,
+      "no_pattern": 42,
+      "missing_recent_bars": 45,
+      "missing_fresh_quote_trade": 67,
       "stale_or_halted": 2,
-      "incomplete_opening_path": 33,
-      "usable_signal": 2
+      "incomplete_opening_path": 34,
+      "usable_signal": 1
     }
   },
   "signals": [
+    {
+      "ticker": "SNDK",
+      "kind": "opening-1m",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T14:38:00+00:00",
+      "detected_at": "2026-12-28T14:38:10.927481+00:00",
+      "price": 84.33,
+      "trigger": 84.145,
+      "stop": 82.94,
+      "candidate_target": 91.51,
+      "reward_risk": 4.91,
+      "volume_shares": 12357,
+      "day_change_pct": -3.56,
+      "quote": {
+        "bid": 83.97,
+        "ask": 84.39,
+        "at": "2026-12-28T14:38:10.260069+00:00",
+        "trade_price": 84.28,
+        "trade_at": "2026-12-28T14:38:10.255943+00:00",
+        "spread": 0.42
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "SNDK|opening-1m|2026-12-28T14:38:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "AAOI",
       "kind": "opening-1m",
