@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T16:00:12.198488+00:00",
+  "generated_at": "2026-12-28T16:01:11.565431+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -14,19 +14,45 @@
     "eligible_ranked": 105,
     "queried": 195,
     "snapshot_returned": 195,
-    "fresh_quotes": 117,
-    "complete_bars": 21,
-    "missing": 174,
+    "fresh_quotes": 118,
+    "complete_bars": 20,
+    "missing": 175,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 20,
-      "missing_fresh_quote_trade": 78,
-      "missing_recent_bars": 46,
-      "incomplete_30m_path": 50,
+      "no_pattern": 19,
+      "missing_fresh_quote_trade": 77,
+      "incomplete_30m_path": 55,
+      "missing_recent_bars": 43,
       "usable_signal": 1
     }
   },
   "signals": [
+    {
+      "ticker": "CRML",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T16:01:00+00:00",
+      "detected_at": "2026-12-28T16:01:11.565431+00:00",
+      "price": 3.595,
+      "trigger": 3.545,
+      "stop": 3.52,
+      "candidate_target": null,
+      "reward_risk": null,
+      "volume_shares": 9002,
+      "day_change_pct": 22.28,
+      "quote": {
+        "bid": 3.59,
+        "ask": 3.6,
+        "at": "2026-12-28T16:01:10.967658+00:00",
+        "trade_price": 3.595,
+        "trade_at": "2026-12-28T16:01:04.758420+00:00",
+        "spread": 0.01
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "CRML|30m-breakout|2026-12-28T16:01:00+00:00",
+      "email_status": "attempt_reserved"
+    },
     {
       "ticker": "SNDK",
       "kind": "support-reclaim",
@@ -1261,58 +1287,6 @@
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "MSTR|30m-breakout|2026-12-28T15:27:00+00:00",
       "email_status": "not_selected"
-    },
-    {
-      "ticker": "XE",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:26:00+00:00",
-      "detected_at": "2026-12-28T15:26:11.623357+00:00",
-      "price": 10.45,
-      "trigger": 10.415,
-      "stop": 10.37,
-      "candidate_target": 11.185,
-      "reward_risk": 10.64,
-      "volume_shares": 2303,
-      "day_change_pct": -2.93,
-      "quote": {
-        "bid": 10.43,
-        "ask": 10.44,
-        "at": "2026-12-28T15:26:11.019676+00:00",
-        "trade_price": 10.44,
-        "trade_at": "2026-12-28T15:26:10.439377+00:00",
-        "spread": 0.01
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "XE|30m-breakout|2026-12-28T15:26:00+00:00",
-      "email_status": "not_selected"
-    },
-    {
-      "ticker": "NFLX",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:26:00+00:00",
-      "detected_at": "2026-12-28T15:26:11.623357+00:00",
-      "price": 64.85,
-      "trigger": 64.78,
-      "stop": 64.71,
-      "candidate_target": 65.745,
-      "reward_risk": 7.62,
-      "volume_shares": 1196,
-      "day_change_pct": -1.14,
-      "quote": {
-        "bid": 64.81,
-        "ask": 64.83,
-        "at": "2026-12-28T15:26:10.944319+00:00",
-        "trade_price": 64.85,
-        "trade_at": "2026-12-28T15:25:55.189664+00:00",
-        "spread": 0.02
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "NFLX|30m-breakout|2026-12-28T15:26:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1343,10 +1317,10 @@
     "CCL": "2026-12-28T15:28:12.401238+00:00",
     "ASST": "2026-12-28T15:32:11.005739+00:00",
     "NCLH": "2026-12-28T15:35:11.027328+00:00",
-    "CRML": "2026-12-28T15:38:11.274692+00:00",
+    "CRML": "2026-12-28T16:01:11.565431+00:00",
     "NFLX": "2026-12-28T15:38:11.274692+00:00",
     "WMT": "2026-12-28T15:50:11.123871+00:00"
   },
-  "last_digest_attempt": "2026-12-28T15:58:11.265501+00:00",
+  "last_digest_attempt": "2026-12-28T16:01:11.565431+00:00",
   "last_warning_at": null
 }
