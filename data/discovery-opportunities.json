@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T15:46:12.284722+00:00",
+  "generated_at": "2026-12-28T15:47:10.920982+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -14,19 +14,45 @@
     "eligible_ranked": 105,
     "queried": 200,
     "snapshot_returned": 200,
-    "fresh_quotes": 148,
+    "fresh_quotes": 130,
     "complete_bars": 23,
     "missing": 177,
     "halt_list_verified": true,
     "reasons": {
-      "usable_signal": 8,
-      "missing_recent_bars": 65,
-      "missing_fresh_quote_trade": 52,
-      "no_pattern": 15,
-      "incomplete_30m_path": 60
+      "no_pattern": 22,
+      "incomplete_30m_path": 62,
+      "missing_fresh_quote_trade": 70,
+      "usable_signal": 1,
+      "missing_recent_bars": 45
     }
   },
   "signals": [
+    {
+      "ticker": "ASTS",
+      "kind": "support-reclaim",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T15:47:00+00:00",
+      "detected_at": "2026-12-28T15:47:10.920982+00:00",
+      "price": 26.12,
+      "trigger": 26.11,
+      "stop": 26.075,
+      "candidate_target": 29.12,
+      "reward_risk": 39.6,
+      "volume_shares": 728,
+      "day_change_pct": -6.18,
+      "quote": {
+        "bid": 26.12,
+        "ask": 26.15,
+        "at": "2026-12-28T15:47:06.609400+00:00",
+        "trade_price": 26.12,
+        "trade_at": "2026-12-28T15:46:21.850850+00:00",
+        "spread": 0.03
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "ASTS|support-reclaim|2026-12-28T15:47:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "CRML",
       "kind": "30m-breakout",
@@ -1312,32 +1338,6 @@
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "SNDK|30m-breakout|2026-12-28T15:16:00+00:00",
       "email_status": "not_selected"
-    },
-    {
-      "ticker": "APLD",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:16:00+00:00",
-      "detected_at": "2026-12-28T15:16:11.014779+00:00",
-      "price": 11.73,
-      "trigger": 11.72,
-      "stop": 11.69,
-      "candidate_target": 11.855,
-      "reward_risk": 1.75,
-      "volume_shares": 4797,
-      "day_change_pct": -0.17,
-      "quote": {
-        "bid": 11.74,
-        "ask": 11.75,
-        "at": "2026-12-28T15:16:10.370505+00:00",
-        "trade_price": 11.75,
-        "trade_at": "2026-12-28T15:16:02.819978+00:00",
-        "spread": 0.01
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "APLD|30m-breakout|2026-12-28T15:16:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1372,6 +1372,5 @@
     "NFLX": "2026-12-28T15:38:11.274692+00:00"
   },
   "last_digest_attempt": "2026-12-28T15:46:12.284722+00:00",
-  "last_warning_at": null,
-  "updated_at": "2026-12-28T15:46:14.898701+00:00"
+  "last_warning_at": null
 }
