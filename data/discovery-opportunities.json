@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T17:28:11.447904+00:00",
+  "generated_at": "2026-12-28T17:29:11.288798+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -14,20 +14,45 @@
     "eligible_ranked": 102,
     "queried": 198,
     "snapshot_returned": 198,
-    "fresh_quotes": 109,
-    "complete_bars": 13,
-    "missing": 185,
+    "fresh_quotes": 110,
+    "complete_bars": 14,
+    "missing": 184,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 12,
-      "incomplete_30m_path": 54,
+      "no_pattern": 13,
+      "incomplete_30m_path": 43,
       "missing_fresh_quote_trade": 88,
-      "missing_recent_bars": 42,
-      "usable_signal": 1,
-      "stale_or_halted": 1
+      "missing_recent_bars": 53,
+      "usable_signal": 1
     }
   },
   "signals": [
+    {
+      "ticker": "CRML",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T17:29:00+00:00",
+      "detected_at": "2026-12-28T17:29:11.288798+00:00",
+      "price": 3.78,
+      "trigger": 3.775,
+      "stop": 3.725,
+      "candidate_target": null,
+      "reward_risk": null,
+      "volume_shares": 2227,
+      "day_change_pct": 28.57,
+      "quote": {
+        "bid": 3.78,
+        "ask": 3.79,
+        "at": "2026-12-28T17:29:10.904632+00:00",
+        "trade_price": 3.78,
+        "trade_at": "2026-12-28T17:29:10.601347+00:00",
+        "spread": 0.01
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "CRML|30m-breakout|2026-12-28T17:29:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "CRML",
       "kind": "30m-breakout",
@@ -1233,84 +1258,6 @@
       "event_key": "NFLX|30m-breakout|2026-12-28T16:56:00+00:00",
       "email_status": "smtp_accepted",
       "smtp_accepted_at": "2026-12-28T16:56:13.500422+00:00"
-    },
-    {
-      "ticker": "SXTC",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T16:54:00+00:00",
-      "detected_at": "2026-12-28T16:54:11.051829+00:00",
-      "price": 0.92,
-      "trigger": 0.8899,
-      "stop": 0.85,
-      "candidate_target": null,
-      "reward_risk": null,
-      "volume_shares": 7391,
-      "day_change_pct": 112.18,
-      "quote": {
-        "bid": 0.89,
-        "ask": 0.9481,
-        "at": "2026-12-28T16:54:04.908657+00:00",
-        "trade_price": 0.931,
-        "trade_at": "2026-12-28T16:54:02.124461+00:00",
-        "spread": 0.0581
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "SXTC|30m-breakout|2026-12-28T16:54:00+00:00",
-      "email_status": "not_selected"
-    },
-    {
-      "ticker": "SNDK",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T16:54:00+00:00",
-      "detected_at": "2026-12-28T16:54:11.051829+00:00",
-      "price": 86.73,
-      "trigger": 86.68,
-      "stop": 86.55,
-      "candidate_target": 91.51,
-      "reward_risk": 30.0,
-      "volume_shares": 2528,
-      "day_change_pct": -0.81,
-      "quote": {
-        "bid": 86.7,
-        "ask": 86.71,
-        "at": "2026-12-28T16:54:10.592732+00:00",
-        "trade_price": 86.695,
-        "trade_at": "2026-12-28T16:54:09.279591+00:00",
-        "spread": 0.01
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "SNDK|30m-breakout|2026-12-28T16:54:00+00:00",
-      "email_status": "not_selected"
-    },
-    {
-      "ticker": "INTC",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T16:54:00+00:00",
-      "detected_at": "2026-12-28T16:54:11.051829+00:00",
-      "price": 57.08,
-      "trigger": 57.075,
-      "stop": 57.005,
-      "candidate_target": 58.165,
-      "reward_risk": 16.85,
-      "volume_shares": 5711,
-      "day_change_pct": 0.0,
-      "quote": {
-        "bid": 57.06,
-        "ask": 57.07,
-        "at": "2026-12-28T16:54:10.620122+00:00",
-        "trade_price": 57.08,
-        "trade_at": "2026-12-28T16:53:53.959108+00:00",
-        "spread": 0.01
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "INTC|30m-breakout|2026-12-28T16:54:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
