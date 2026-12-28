@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T16:13:11.242252+00:00",
+  "generated_at": "2026-12-28T16:14:12.196240+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -8,26 +8,78 @@
     "roster_source": "NASDAQ Trader explicit common/ordinary names",
     "broad_queried": 5121,
     "broad_returned": 5118,
-    "broad_observed_at": "2026-12-28T16:08:10.000103+00:00",
+    "broad_observed_at": "2026-12-28T16:14:10.000112+00:00",
     "ranked_candidates": 188,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 102,
-    "queried": 199,
-    "snapshot_returned": 199,
-    "fresh_quotes": 120,
-    "complete_bars": 19,
-    "missing": 180,
+    "eligible_ranked": 103,
+    "queried": 196,
+    "snapshot_returned": 196,
+    "fresh_quotes": 143,
+    "complete_bars": 18,
+    "missing": 178,
     "halt_list_verified": true,
     "reasons": {
-      "usable_signal": 4,
-      "missing_recent_bars": 52,
-      "missing_fresh_quote_trade": 78,
-      "no_pattern": 15,
-      "incomplete_30m_path": 49,
+      "no_pattern": 16,
+      "incomplete_30m_path": 55,
+      "missing_fresh_quote_trade": 52,
+      "missing_recent_bars": 70,
+      "usable_signal": 2,
       "stale_or_halted": 1
     }
   },
   "signals": [
+    {
+      "ticker": "ASTS",
+      "kind": "support-reclaim",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T16:14:00+00:00",
+      "detected_at": "2026-12-28T16:14:12.196240+00:00",
+      "price": 25.99,
+      "trigger": 25.98,
+      "stop": 25.96,
+      "candidate_target": 29.12,
+      "reward_risk": 157.0,
+      "volume_shares": 910,
+      "day_change_pct": -6.65,
+      "quote": {
+        "bid": 25.97,
+        "ask": 25.98,
+        "at": "2026-12-28T16:14:08.716704+00:00",
+        "trade_price": 25.975,
+        "trade_at": "2026-12-28T16:14:07.184949+00:00",
+        "spread": 0.01
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "ASTS|support-reclaim|2026-12-28T16:14:00+00:00",
+      "email_status": "not_selected"
+    },
+    {
+      "ticker": "SPCX",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T16:14:00+00:00",
+      "detected_at": "2026-12-28T16:14:12.196240+00:00",
+      "price": 153.925,
+      "trigger": 153.89,
+      "stop": 153.75,
+      "candidate_target": 157.11,
+      "reward_risk": 0.49,
+      "volume_shares": 9059,
+      "day_change_pct": -0.78,
+      "quote": {
+        "bid": 153.83,
+        "ask": 156,
+        "at": "2026-12-28T16:14:10.236019+00:00",
+        "trade_price": 153.925,
+        "trade_at": "2026-12-28T16:13:56.475069+00:00",
+        "spread": 2.17
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "SPCX|30m-breakout|2026-12-28T16:14:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "NVDA",
       "kind": "30m-breakout",
@@ -1289,58 +1341,6 @@
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "SPCX|support-reclaim|2026-12-28T15:41:00+00:00",
       "email_status": "not_selected"
-    },
-    {
-      "ticker": "ASTS",
-      "kind": "support-reclaim",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:39:00+00:00",
-      "detected_at": "2026-12-28T15:39:12.426486+00:00",
-      "price": 26.27,
-      "trigger": 26.215,
-      "stop": 26.21,
-      "candidate_target": 29.12,
-      "reward_risk": null,
-      "volume_shares": 2716,
-      "day_change_pct": -5.64,
-      "quote": {
-        "bid": 26.19,
-        "ask": 26.21,
-        "at": "2026-12-28T15:39:10.161798+00:00",
-        "trade_price": 26.205,
-        "trade_at": "2026-12-28T15:39:09.600018+00:00",
-        "spread": 0.02
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "ASTS|support-reclaim|2026-12-28T15:39:00+00:00",
-      "email_status": "not_selected"
-    },
-    {
-      "ticker": "NCLH",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:39:00+00:00",
-      "detected_at": "2026-12-28T15:39:12.426486+00:00",
-      "price": 17.875,
-      "trigger": 17.87,
-      "stop": 17.8,
-      "candidate_target": 18.785,
-      "reward_risk": 11.31,
-      "volume_shares": 1074,
-      "day_change_pct": -3.17,
-      "quote": {
-        "bid": 17.86,
-        "ask": 17.88,
-        "at": "2026-12-28T15:39:11.667318+00:00",
-        "trade_price": 17.87,
-        "trade_at": "2026-12-28T15:39:03.441771+00:00",
-        "spread": 0.02
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "NCLH|30m-breakout|2026-12-28T15:39:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1379,6 +1379,5 @@
     "SPCX": "2026-12-28T16:10:11.105311+00:00"
   },
   "last_digest_attempt": "2026-12-28T16:13:11.242252+00:00",
-  "last_warning_at": null,
-  "updated_at": "2026-12-28T16:13:14.293927+00:00"
+  "last_warning_at": null
 }
