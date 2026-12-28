@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T16:50:11.132049+00:00",
+  "generated_at": "2026-12-28T16:52:11.858238+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -11,22 +11,48 @@
     "broad_observed_at": "2026-12-28T16:48:10.000090+00:00",
     "ranked_candidates": 187,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 101,
+    "eligible_ranked": 100,
     "queried": 194,
     "snapshot_returned": 194,
-    "fresh_quotes": 115,
-    "complete_bars": 13,
-    "missing": 181,
+    "fresh_quotes": 105,
+    "complete_bars": 14,
+    "missing": 180,
     "halt_list_verified": true,
     "reasons": {
-      "usable_signal": 4,
-      "missing_fresh_quote_trade": 79,
-      "incomplete_30m_path": 47,
-      "no_pattern": 9,
-      "missing_recent_bars": 55
+      "no_pattern": 13,
+      "missing_fresh_quote_trade": 89,
+      "incomplete_30m_path": 45,
+      "missing_recent_bars": 46,
+      "usable_signal": 1
     }
   },
   "signals": [
+    {
+      "ticker": "CRWV",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T16:52:00+00:00",
+      "detected_at": "2026-12-28T16:52:11.858238+00:00",
+      "price": 56.105,
+      "trigger": 56.085,
+      "stop": 56.03,
+      "candidate_target": 58.065,
+      "reward_risk": 1.24,
+      "volume_shares": 962,
+      "day_change_pct": -1.71,
+      "quote": {
+        "bid": 55.99,
+        "ask": 56.94,
+        "at": "2026-12-28T16:52:11.078911+00:00",
+        "trade_price": 56.11,
+        "trade_at": "2026-12-28T16:52:07.116780+00:00",
+        "spread": 0.95
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "CRWV|30m-breakout|2026-12-28T16:52:00+00:00",
+      "email_status": "attempt_reserved"
+    },
     {
       "ticker": "ASTS",
       "kind": "30m-breakout",
@@ -1313,39 +1339,13 @@
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "SPCX|30m-breakout|2026-12-28T16:19:00+00:00",
       "email_status": "not_selected"
-    },
-    {
-      "ticker": "MSTR",
-      "kind": "support-reclaim",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T16:19:00+00:00",
-      "detected_at": "2026-12-28T16:19:11.156995+00:00",
-      "price": 62.45,
-      "trigger": 62.445,
-      "stop": 62.4,
-      "candidate_target": null,
-      "reward_risk": null,
-      "volume_shares": 969,
-      "day_change_pct": -5.08,
-      "quote": {
-        "bid": 62.31,
-        "ask": 66.32,
-        "at": "2026-12-28T16:19:03.745241+00:00",
-        "trade_price": 62.5,
-        "trade_at": "2026-12-28T16:19:09.325127+00:00",
-        "spread": 4.01
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "MSTR|support-reclaim|2026-12-28T16:19:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
     "TMDE": "2026-12-28T14:32:13.190333+00:00",
     "ZEO": "2026-12-28T14:32:13.190333+00:00",
     "FOFO": "2026-12-28T14:32:13.190333+00:00",
-    "CRWV": "2026-12-28T16:30:11.019841+00:00",
+    "CRWV": "2026-12-28T16:52:11.858238+00:00",
     "KSS": "2026-12-28T14:36:11.451583+00:00",
     "RCAT": "2026-12-28T14:40:10.911866+00:00",
     "EOSE": "2026-12-28T14:45:11.679540+00:00",
@@ -1379,6 +1379,6 @@
     "QDEL": "2026-12-28T16:30:11.019841+00:00",
     "SXTC": "2026-12-28T16:38:10.956079+00:00"
   },
-  "last_digest_attempt": "2026-12-28T16:48:12.380681+00:00",
+  "last_digest_attempt": "2026-12-28T16:52:11.858238+00:00",
   "last_warning_at": null
 }
