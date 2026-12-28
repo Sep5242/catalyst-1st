@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T16:40:10.999818+00:00",
+  "generated_at": "2026-12-28T16:41:11.349250+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -9,24 +9,50 @@
     "broad_queried": 5121,
     "broad_returned": 5118,
     "broad_observed_at": "2026-12-28T16:36:10.000143+00:00",
-    "ranked_candidates": 187,
+    "ranked_candidates": 188,
     "rank_source": "movers,most-actives",
     "eligible_ranked": 103,
     "queried": 195,
     "snapshot_returned": 195,
     "fresh_quotes": 104,
-    "complete_bars": 14,
-    "missing": 181,
+    "complete_bars": 13,
+    "missing": 182,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 11,
-      "usable_signal": 3,
+      "no_pattern": 12,
       "missing_fresh_quote_trade": 91,
-      "missing_recent_bars": 36,
-      "incomplete_30m_path": 54
+      "missing_recent_bars": 42,
+      "incomplete_30m_path": 49,
+      "usable_signal": 1
     }
   },
   "signals": [
+    {
+      "ticker": "SPCX",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T16:41:00+00:00",
+      "detected_at": "2026-12-28T16:41:11.349250+00:00",
+      "price": 154.26,
+      "trigger": 154.235,
+      "stop": 154.14,
+      "candidate_target": 157.11,
+      "reward_risk": 4.94,
+      "volume_shares": 22845,
+      "day_change_pct": -0.56,
+      "quote": {
+        "bid": 153.85,
+        "ask": 154.64,
+        "at": "2026-12-28T16:41:10.691890+00:00",
+        "trade_price": 154.27,
+        "trade_at": "2026-12-28T16:41:03.261754+00:00",
+        "spread": 0.79
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "SPCX|30m-breakout|2026-12-28T16:41:00+00:00",
+      "email_status": "attempt_reserved"
+    },
     {
       "ticker": "SXTC",
       "kind": "30m-breakout",
@@ -1312,32 +1338,6 @@
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "XOM|30m-breakout|2026-12-28T16:11:00+00:00",
       "email_status": "not_selected"
-    },
-    {
-      "ticker": "CRML",
-      "kind": "30m-breakout",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T16:10:00+00:00",
-      "detected_at": "2026-12-28T16:10:11.105311+00:00",
-      "price": 3.74,
-      "trigger": 3.71,
-      "stop": 3.695,
-      "candidate_target": null,
-      "reward_risk": null,
-      "volume_shares": 46394,
-      "day_change_pct": 27.21,
-      "quote": {
-        "bid": 3.74,
-        "ask": 3.75,
-        "at": "2026-12-28T16:10:10.480975+00:00",
-        "trade_price": 3.74,
-        "trade_at": "2026-12-28T16:10:09.037836+00:00",
-        "spread": 0.01
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "CRML|30m-breakout|2026-12-28T16:10:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1373,11 +1373,11 @@
     "WMT": "2026-12-28T15:50:11.123871+00:00",
     "XOM": "2026-12-28T16:06:11.603811+00:00",
     "MP": "2026-12-28T16:10:11.105311+00:00",
-    "SPCX": "2026-12-28T16:10:11.105311+00:00",
+    "SPCX": "2026-12-28T16:41:11.349250+00:00",
     "ASTS": "2026-12-28T16:26:12.305571+00:00",
     "QDEL": "2026-12-28T16:30:11.019841+00:00",
     "SXTC": "2026-12-28T16:38:10.956079+00:00"
   },
-  "last_digest_attempt": "2026-12-28T16:38:10.956079+00:00",
+  "last_digest_attempt": "2026-12-28T16:41:11.349250+00:00",
   "last_warning_at": null
 }
