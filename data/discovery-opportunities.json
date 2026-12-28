@@ -51,7 +51,8 @@
       "source": "IEX",
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "MSTR|30m-breakout|2026-12-28T15:28:00+00:00",
-      "email_status": "attempt_reserved"
+      "email_status": "smtp_accepted",
+      "smtp_accepted_at": "2026-12-28T15:28:15.041879+00:00"
     },
     {
       "ticker": "CCL",
@@ -77,7 +78,8 @@
       "source": "IEX",
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "CCL|30m-breakout|2026-12-28T15:28:00+00:00",
-      "email_status": "attempt_reserved"
+      "email_status": "smtp_accepted",
+      "smtp_accepted_at": "2026-12-28T15:28:15.041882+00:00"
     },
     {
       "ticker": "MSTR",
@@ -1363,5 +1365,6 @@
     "CCL": "2026-12-28T15:28:12.401238+00:00"
   },
   "last_digest_attempt": "2026-12-28T15:28:12.401238+00:00",
-  "last_warning_at": null
+  "last_warning_at": null,
+  "updated_at": "2026-12-28T15:28:15.041885+00:00"
 }
