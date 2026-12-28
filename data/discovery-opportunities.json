@@ -1,6 +1,6 @@
 {
   "session_date": "2026-12-28",
-  "generated_at": "2026-12-28T16:26:12.305571+00:00",
+  "generated_at": "2026-12-28T16:29:11.191591+00:00",
   "feed": "IEX single venue; marketwide Alpaca screener ranks are discovery only",
   "status": "ok",
   "coverage": {
@@ -9,25 +9,77 @@
     "broad_queried": 5121,
     "broad_returned": 5118,
     "broad_observed_at": "2026-12-28T16:26:10.000108+00:00",
-    "ranked_candidates": 188,
+    "ranked_candidates": 187,
     "rank_source": "movers,most-actives",
-    "eligible_ranked": 103,
-    "queried": 194,
-    "snapshot_returned": 194,
-    "fresh_quotes": 140,
-    "complete_bars": 14,
-    "missing": 180,
+    "eligible_ranked": 102,
+    "queried": 193,
+    "snapshot_returned": 193,
+    "fresh_quotes": 113,
+    "complete_bars": 16,
+    "missing": 177,
     "halt_list_verified": true,
     "reasons": {
-      "no_pattern": 13,
-      "missing_recent_bars": 60,
-      "missing_fresh_quote_trade": 53,
-      "incomplete_30m_path": 66,
-      "usable_signal": 1,
-      "stale_or_halted": 1
+      "no_pattern": 14,
+      "missing_fresh_quote_trade": 79,
+      "missing_recent_bars": 49,
+      "incomplete_30m_path": 48,
+      "stale_or_halted": 1,
+      "usable_signal": 2
     }
   },
   "signals": [
+    {
+      "ticker": "QDEL",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T16:29:00+00:00",
+      "detected_at": "2026-12-28T16:29:11.191591+00:00",
+      "price": 7.995,
+      "trigger": 7.975,
+      "stop": 7.95,
+      "candidate_target": 8.495,
+      "reward_risk": 8.08,
+      "volume_shares": 882,
+      "day_change_pct": -4.71,
+      "quote": {
+        "bid": 7.99,
+        "ask": 8.01,
+        "at": "2026-12-28T16:29:03.875807+00:00",
+        "trade_price": 7.995,
+        "trade_at": "2026-12-28T16:28:55.339674+00:00",
+        "spread": 0.02
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "QDEL|30m-breakout|2026-12-28T16:29:00+00:00",
+      "email_status": "not_selected"
+    },
+    {
+      "ticker": "CRWV",
+      "kind": "30m-breakout",
+      "status": "Heads-up",
+      "observed_at": "2026-12-28T16:29:00+00:00",
+      "detected_at": "2026-12-28T16:29:11.191591+00:00",
+      "price": 55.705,
+      "trigger": 55.64,
+      "stop": 55.59,
+      "candidate_target": 58.065,
+      "reward_risk": 15.5,
+      "volume_shares": 634,
+      "day_change_pct": -2.41,
+      "quote": {
+        "bid": 55.71,
+        "ask": 55.74,
+        "at": "2026-12-28T16:29:10.406754+00:00",
+        "trade_price": 55.725,
+        "trade_at": "2026-12-28T16:29:02.299290+00:00",
+        "spread": 0.03
+      },
+      "source": "IEX",
+      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
+      "event_key": "CRWV|30m-breakout|2026-12-28T16:29:00+00:00",
+      "email_status": "not_selected"
+    },
     {
       "ticker": "ASTS",
       "kind": "support-reclaim",
@@ -1130,32 +1182,6 @@
       "event_key": "MSTR|support-reclaim|2026-12-28T15:55:00+00:00",
       "email_status": "smtp_accepted",
       "smtp_accepted_at": "2026-12-28T15:55:14.031228+00:00"
-    },
-    {
-      "ticker": "UUUU",
-      "kind": "support-reclaim",
-      "status": "Heads-up",
-      "observed_at": "2026-12-28T15:52:00+00:00",
-      "detected_at": "2026-12-28T15:52:13.391465+00:00",
-      "price": 7.15,
-      "trigger": 7.14,
-      "stop": 7.135,
-      "candidate_target": null,
-      "reward_risk": null,
-      "volume_shares": 1350,
-      "day_change_pct": 5.46,
-      "quote": {
-        "bid": 7.15,
-        "ask": 7.16,
-        "at": "2026-12-28T15:52:11.538802+00:00",
-        "trade_price": 7.14,
-        "trade_at": "2026-12-28T15:52:00.053312+00:00",
-        "spread": 0.01
-      },
-      "source": "IEX",
-      "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
-      "event_key": "UUUU|support-reclaim|2026-12-28T15:52:00+00:00",
-      "email_status": "not_selected"
     }
   ],
   "last_attempt_by_ticker": {
@@ -1195,6 +1221,5 @@
     "ASTS": "2026-12-28T16:26:12.305571+00:00"
   },
   "last_digest_attempt": "2026-12-28T16:26:12.305571+00:00",
-  "last_warning_at": null,
-  "updated_at": "2026-12-28T16:26:14.932929+00:00"
+  "last_warning_at": null
 }
