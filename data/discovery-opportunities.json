@@ -52,7 +52,8 @@
       "source": "IEX",
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "QDEL|30m-breakout|2026-12-28T16:30:00+00:00",
-      "email_status": "attempt_reserved"
+      "email_status": "smtp_accepted",
+      "smtp_accepted_at": "2026-12-28T16:30:13.608529+00:00"
     },
     {
       "ticker": "CRWV",
@@ -78,7 +79,8 @@
       "source": "IEX",
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "CRWV|30m-breakout|2026-12-28T16:30:00+00:00",
-      "email_status": "attempt_reserved"
+      "email_status": "smtp_accepted",
+      "smtp_accepted_at": "2026-12-28T16:30:13.608531+00:00"
     },
     {
       "ticker": "QDEL",
@@ -1247,5 +1249,6 @@
     "QDEL": "2026-12-28T16:30:11.019841+00:00"
   },
   "last_digest_attempt": "2026-12-28T16:30:11.019841+00:00",
-  "last_warning_at": null
+  "last_warning_at": null,
+  "updated_at": "2026-12-28T16:30:13.608534+00:00"
 }
