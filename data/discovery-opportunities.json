@@ -103,7 +103,8 @@
       "source": "IEX",
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "INTC|30m-breakout|2026-12-28T16:33:00+00:00",
-      "email_status": "attempt_reserved"
+      "email_status": "smtp_accepted",
+      "smtp_accepted_at": "2026-12-28T16:33:14.193363+00:00"
     },
     {
       "ticker": "NVDA",
@@ -129,7 +130,8 @@
       "source": "IEX",
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "NVDA|30m-breakout|2026-12-28T16:33:00+00:00",
-      "email_status": "attempt_reserved"
+      "email_status": "smtp_accepted",
+      "smtp_accepted_at": "2026-12-28T16:33:14.193366+00:00"
     },
     {
       "ticker": "NVDA",
@@ -1376,5 +1378,6 @@
     "QDEL": "2026-12-28T16:30:11.019841+00:00"
   },
   "last_digest_attempt": "2026-12-28T16:33:11.353631+00:00",
-  "last_warning_at": null
+  "last_warning_at": null,
+  "updated_at": "2026-12-28T16:33:14.193370+00:00"
 }
