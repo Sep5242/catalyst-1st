@@ -52,7 +52,8 @@
       "source": "IEX",
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "USAR|30m-breakout|2026-12-28T17:12:00+00:00",
-      "email_status": "attempt_reserved"
+      "email_status": "smtp_accepted",
+      "smtp_accepted_at": "2026-12-28T17:12:14.318636+00:00"
     },
     {
       "ticker": "MP",
@@ -78,7 +79,8 @@
       "source": "IEX",
       "note": "Heads-Up only: review the chart and risk; not a Buy recommendation.",
       "event_key": "MP|30m-breakout|2026-12-28T17:12:00+00:00",
-      "email_status": "attempt_reserved"
+      "email_status": "smtp_accepted",
+      "smtp_accepted_at": "2026-12-28T17:12:14.318639+00:00"
     },
     {
       "ticker": "NFLX",
@@ -1380,5 +1382,6 @@
     "F": "2026-12-28T17:02:11.533819+00:00"
   },
   "last_digest_attempt": "2026-12-28T17:12:11.325173+00:00",
-  "last_warning_at": null
+  "last_warning_at": null,
+  "updated_at": "2026-12-28T17:12:14.318644+00:00"
 }
