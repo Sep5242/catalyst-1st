@@ -204,7 +204,9 @@ jobs:
               return out
           
           def send(rows,coverage,now,warning=False):
-              if not rows and not warning: return False
+              if warning:
+                  print("::warning::Discovery coverage limited (log only): "+str(coverage),flush=True);return False
+              if not rows: return False
               sender=os.environ['ALERT_SMTP_USERNAME'].strip(); password=os.environ['ALERT_SMTP_PASSWORD'].strip(); to=os.environ['ALERT_EMAIL_TO'].strip()
               msg=EmailMessage(); msg['From']=sender; msg['To']=to
               msg['Subject']='Catalyst 1st | Discovery coverage limited' if warning else 'Catalyst 1st | EARLY HEADS-UP | '+', '.join(x['ticker'] for x in rows)
