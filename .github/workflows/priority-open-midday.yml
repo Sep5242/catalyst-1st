@@ -97,7 +97,9 @@ jobs:
           def mail(label,body):
               # Operational notices stay in the workflow log, not the inbox.
               if any(x in label.upper() for x in ("MISSED", "UNAVAILABLE", "LATE", "COVERAGE PARTIAL")):
-                  print("::warning::"+label+" | "+body,flush=True);return
+                  print("::warning::"+label+" | status email suppressed",flush=True);return
+              if label != "Midday Heads-Up":
+                  print(label+" | routine snapshot email suppressed",flush=True);return
               m=EmailMessage()
               sender=os.environ["ALERT_SMTP_USERNAME"].strip()
               m["From"]=sender;m["To"]=os.environ["ALERT_EMAIL_TO"].strip();m["Subject"]="Catalyst 1st | "+label
