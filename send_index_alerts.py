@@ -307,18 +307,8 @@ def main():
                 print(f"Skipped live email for {row['ticker']}: signal age {age_seconds:.0f}s.")
         rows = [] if session >= "2026-12-28" else fresh_rows  # Historical baseline only; discovery-first delivers Heads-Ups.
     if not rows:
-        indexes = snapshot["indexes"]
-        if indexes and all(index["early"]["compared"] > 0 for index in indexes):
-            print("Index scan complete; no new qualifying live alerts. Routine status email suppressed.")
-            return
-        scanned = datetime.fromisoformat(snapshot["generated_at"]).astimezone(EASTERN)
-        if scanned.hour * 60 + scanned.minute < 10 * 60 + 6:
-            print("Opening breakout evaluation is still warming up.")
-            return
-        status_hour = scanned.strftime("%Y-%m-%dT%H")
-        if status_hour == last_status_hour:
-            print("A scan status email was already sent this hour.")
-            return
+        print("Index scan status: no fresh qualifying alert or coverage limited. Status email suppressed; check snapshot and logs.")
+        return
     sender = os.environ["ALERT_SMTP_USERNAME"].strip()
     recipient = os.environ["ALERT_EMAIL_TO"].strip()
     password = os.environ["ALERT_SMTP_PASSWORD"].strip()
