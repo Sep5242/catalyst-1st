@@ -1,8 +1,26 @@
 {
-  "generated_at": "2026-12-31T20:39:24.116132+00:00",
+  "generated_at": "2027-01-01T02:03:02.762780+00:00",
   "method": "Rule-based phrase screening; not AI interpretation",
   "disclaimer": "Signals require manual verification in the SEC filing.",
   "filings": [
+    {
+      "ticker": "INTC",
+      "tickers": [
+        "INTC"
+      ],
+      "company": "INTEL CORP",
+      "form": "8-K",
+      "filed": "2026-12-31",
+      "report_date": "2026-12-24",
+      "accession": "0000050863-26-000199",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000199/intc-20261224.htm",
+      "description": "8-K",
+      "discovery": false,
+      "status": "Analyzed",
+      "signals": [],
+      "score": 0,
+      "classification": "No rule-based signal"
+    },
     {
       "ticker": "BZAI",
       "tickers": [
@@ -13066,31 +13084,6 @@
       ],
       "score": 2,
       "classification": "Potential positive"
-    },
-    {
-      "ticker": "INTC",
-      "tickers": [
-        "INTC"
-      ],
-      "company": "INTEL CORP",
-      "form": "8-K",
-      "filed": "2026-07-23",
-      "report_date": "2026-07-23",
-      "accession": "0000050863-26-000155",
-      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000155/intc-20260723.htm",
-      "description": "8-K",
-      "discovery": false,
-      "status": "Analyzed",
-      "signals": [],
-      "score": 0,
-      "earnings_results": true,
-      "earnings_release_url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000155/q226earningsrelease.htm",
-      "earnings_readout": {
-        "reported": "\u25aa Second-quarter revenue was $16.1 billion, up 25% year-over-year (YoY.",
-        "outlook": "Intel's guidance for the third quarter of 2026 includes both GAAP and non-GAAP estimates as follows:.",
-        "question": "How much of the reported growth came from acquisitions, and how much came from the existing business?"
-      },
-      "classification": "No rule-based signal"
     },
     {
       "ticker": "RDW",
