@@ -1,0 +1,81 @@
+name: Provider connectivity | manual read-only check
+on:
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: Provider to check
+        type: choice
+        required: true
+        default: massive
+        options: [massive, finnhub, both]
+      session:
+        description: Completed US market session YYYY-MM-DD
+        type: string
+        default: "2026-12-31"
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Test read-only provider data access
+        env:
+          TEST_PROVIDER: ${{ inputs.provider }}
+          TEST_SESSION: ${{ inputs.session }}
+          MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+        run: |
+          python - <<'PY'
+          import datetime as dt, os, json, sys
+          from urllib import request, error, parse
+          from zoneinfo import ZoneInfo
+          ET = ZoneInfo('America/New_York')
+          D = dt.date.fromisoformat(os.environ['TEST_SESSION']).isoformat()
+          provider = os.environ['TEST_PROVIDER']
+          def fetch(url, headers):
+              try:
+                  req = request.Request(url, headers={'User-Agent':'Catalyst1st-data-check/1.0', **headers})
+                  with request.urlopen(req, timeout=20) as r:
+                      return r.status, json.load(r)
+              except error.HTTPError as e:
+                  return e.code, None
+              except (error.URLError, TimeoutError, ValueError):
+                  return None, None
+          def rows(data):
+              return [r for r in data.get('results', []) if isinstance(r, dict)] if isinstance(data, dict) and isinstance(data.get('results'), list) else []
+          ok = []
+          if provider in ('massive', 'both'):
+              key = os.environ.get('MASSIVE_API_KEY')
+              if not key:
+                  print('Massive key not configured'); ok.append(False)
+              else:
+                  h = {'Authorization':'Bearer '+key}
+                  code, data = fetch('https://api.massive.com/v2/aggs/grouped/locale/us/market/stocks/'+D+'?adjusted=true&include_otc=false', h)
+                  r = rows(data)
+                  usable = sum(all(isinstance(x.get(k), (int,float)) for k in ('o','h','l','c','v')) for x in r)
+                  print(f'Massive daily: HTTP {code}; ticker rows={len(r)}; usable OHLCV={usable}; not common-stock-only')
+                  code2, data2 = fetch(f'https://api.massive.com/v2/aggs/ticker/SPY/range/1/minute/{D}/{D}?adjusted=true&sort=asc&limit=50000', h)
+                  b = rows(data2)
+                  slots = set()
+                  for x in b:
+                      if isinstance(x.get('t'), (int,float)):
+                          t = dt.datetime.fromtimestamp(x['t']/1000, ET)
+                          if t.date().isoformat()==D and 570<=t.hour*60+t.minute<960: slots.add(t.hour*60+t.minute)
+                  print(f'Massive historical minute: HTTP {code2}; rows={len(b)}; regular-session minute slots={len(slots)}')
+                  ok.append(code==200 and usable>0)
+          if provider in ('finnhub','both'):
+              key = os.environ.get('FINNHUB_API_KEY')
+              if not key:
+                  print('Finnhub key not configured'); ok.append(False)
+              else:
+                  h={'X-Finnhub-Token':key}
+                  code,data=fetch('https://finnhub.io/api/v1/quote?symbol=FCX',h)
+                  valid=isinstance(data,dict) and isinstance(data.get('c'),(int,float)) and isinstance(data.get('t'),(int,float)) and data['c']>0 and data['t']>0
+                  stamp=dt.datetime.fromtimestamp(data['t'],ET).isoformat() if valid else 'unknown'
+                  print(f'Finnhub quote: HTTP {code}; valid={valid}; vendor timestamp={stamp}; live freshness untested')
+                  code2,data2=fetch('https://finnhub.io/api/v1/company-news?'+parse.urlencode({'symbol':'FCX','from':D,'to':D}),h)
+                  print(f'Finnhub company news: HTTP {code2}; matches={len(data2) if isinstance(data2,list) else 0}')
+                  ok.append(code==200 and valid)
+          sys.exit(0 if ok and all(ok) else 1)
+          PY
